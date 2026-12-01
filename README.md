@@ -17,15 +17,12 @@ the spec. See `roadmap.md` for the plan.
 | --- | --- | --- |
 | `teacher/` | Teacher AI Functions (`@ai_function`, Bedrock Claude Haiku 4.5) that return label + reasoning; traced runner that measures tokens, cost and latency; stream labeller | 1 |
 | `stream/` | Spam stream (Enron-spam, human labels) and synthetic triage stream (LLM-written emails, ground truth from `triage_rules.py`) | 2 |
-| `filter/` | Verifier (AgentPex fallback: a second AI Function that checks each trace against the docstring rules) | 3 |
+| `filter/` | Two trace filters: a Haiku checker (a second AI Function that checks each trace against the docstring rules) and Microsoft AgentPex with a local open model | 3 |
 | `compile/` | Flan-T5 + LoRA student, 3 setups (labels / + reasoning / + reasoning, filtered), class-scoring confidence, temperature scaling | 4 |
 | `baselines/` | Embeddings, logistic regression, zero-shot Strands Decider (exact-match and semantic caches live in `eval/simulate.py`) | 4 |
 | `eval/` | Stream replay with confidence gate and recompiles, metrics (ECE, risk-coverage, N*), report and figures | 5 |
 | `data/` | Streams and every logged LLM call (`*_traces.jsonl`, `*_votes.jsonl`, `*_label_only.jsonl`, `*_verifier.jsonl`), Bedrock spend ledger | |
 | `results/` | `tables.md`, `summary.json`, `figures/`, cached student outputs (`cache/`) | 5 |
-| `JIT_Compilation_Pipeline.ipynb` | Walks through every phase and shows the results | 6 |
-
-`Real_JIT_Compilation_AIFunctions.ipynb` is the earlier mocked prototype, kept for reference.
 
 ## Reproduce
 
