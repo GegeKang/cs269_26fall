@@ -6,20 +6,37 @@ calls** (the Bedrock budget is spent: $18.60 of the $20 cap, see `data/spend.jso
 change hyperparameters in `common/config.py` or `compile/t5_student.py`, so new results stay
 comparable with the cached ones.
 
-## The jobs
+## Instance
 
 **Everyone uses the same instance: `g6e.xlarge`** (1 x NVIDIA L40S 48 GB, 4 vCPU, ~$1.86/h on demand,
 us-east-1), with the AMI *Deep Learning OSS Nvidia Driver AMI GPU PyTorch (Ubuntu 22.04)* and a
 150 GB gp3 disk. The same setup runs every job, so there is nothing to choose.
 
-| Job | Who | Command | Time | Cost | Produces |
-| --- | --- | --- | --- | --- | --- |
-| 1. Missing stream replays (4 runs) | teammate A | `bash scripts/run_job.sh replays` | ~1 h | ~$2 | `results/cache/B_*_guard20.pkl` |
-| 2. AgentPex trace filter | teammate B | `bash scripts/run_job.sh agentpex` | ~2-3 h | ~$5 | `data/{spam,triage}_agentpex.jsonl`, `data/*_agentpex_meta.json` |
-| 3. Students on AgentPex-filtered traces | whoever is free after Job 2 is merged | `bash scripts/run_job.sh agentpex-students` | ~1-2 h | ~$3 | `results/cache/*filtered_agentpex*` |
+## Who does what
 
-Jobs 1 and 2 can run at the same time. Job 3 needs Job 2's files: start it only after Gege has merged
-Job 2's pull request (the script checks and stops if they are missing).
+| | Wendy | Angelia |
+| --- | --- | --- |
+| GPU work | **Job 2** (AgentPex), then **Job 3** on the same instance | **Job 1** (missing replays) |
+| Instance time / cost | ~3-5 h / ~$8 | ~1 h / ~$2 |
+| Other work | - | After Wendy's results are merged: run `python -m eval.report` and draft the Results section of the report from `results/tables.md` and `results/figures/` |
+| Can start | now | now (report draft after Wendy's pull request is merged) |
+
+Wendy runs Job 3 right after Job 2 **on the same instance**: Job 2's output files are already there, so
+there is no need to wait for a merge or launch a second machine:
+```bash
+SHUTDOWN_WHEN_DONE=0 bash scripts/run_job.sh agentpex           # Job 2 (keep the instance running)
+SHUTDOWN_WHEN_DONE=1 bash scripts/run_job.sh agentpex-students  # Job 3, then stop the instance
+```
+Job 3 is saved to its own branch, which also contains Job 2's commits, so one pull request from the
+Job 3 branch covers both (or open one per branch; either works).
+
+## The jobs
+
+| Job | Command | Time | Cost | Produces |
+| --- | --- | --- | --- | --- |
+| 1. Missing stream replays (4 runs) | `bash scripts/run_job.sh replays` | ~1 h | ~$2 | `results/cache/B_*_guard20.pkl` |
+| 2. AgentPex trace filter | `bash scripts/run_job.sh agentpex` | ~2-3 h | ~$5 | `data/{spam,triage}_agentpex.jsonl`, `data/*_agentpex_meta.json` |
+| 3. Students on AgentPex-filtered traces | `bash scripts/run_job.sh agentpex-students` | ~1-2 h | ~$3 | `results/cache/*filtered_agentpex*` |
 
 Job 2 runs Microsoft AgentPex (`github.com/microsoft/agentpex`, MIT, pinned to commit `2ccae0a`) with a
 local `Qwen/Qwen2.5-32B-Instruct-AWQ` served by vLLM on `127.0.0.1` only; no external API is called.
