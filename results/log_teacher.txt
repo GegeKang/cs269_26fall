@@ -1,0 +1,56 @@
+spam/main: 3000 calls to run
+  200/3000 done
+  400/3000 done
+  600/3000 done
+  800/3000 done
+  1000/3000 done
+  1200/3000 done
+  1400/3000 done
+  1600/3000 done
+  1800/3000 done
+  2000/3000 done
+  2200/3000 done
+  2400/3000 done
+  2600/3000 done
+  2800/3000 done
+  3000/3000 done
+finished with 0 errors []
+triage/main: 3000 calls to run
+  200/3000 done
+  400/3000 done
+  600/3000 done
+  800/3000 done
+  1000/3000 done
+  1200/3000 done
+  1400/3000 done
+  1600/3000 done
+  1800/3000 done
+  2000/3000 done
+  2200/3000 done
+  2400/3000 done
+  2600/3000 done
+  2800/3000 done
+  3000/3000 done
+finished with 0 errors []
+spam/votes: 300 calls to run
+  200/300 done
+finished with 0 errors []
+spam/label_only: 100 calls to run
+finished with 100 errors [(0, "MaxTokensReachedException('Model stopped generating due to maximum token limit. The partial message has been added to the conversation history. You can continue by calling the agent again. For more in"), (2, "MaxTokensReachedException('Model stopped generating due to maximum token limit. The partial message has been added to the conversation history. You can continue by calling the agent again. For more in"), (5, "MaxTokensReachedException('Model stopped generating due to maximum token limit. The partial message has been added to the conversation history. You can continue by calling the agent again. For more in"), (4, "MaxTokensReachedException('Model stopped generating due to maximum token limit. The partial message has been added to the conversation history. You can continue by calling the agent again. For more in"), (1, "MaxTokensReachedException('Model stopped generating due to maximum token limit. The partial message has been added to the conversation history. You can continue by calling the agent again. For more in")]
+triage/votes: 300 calls to run
+  200/300 done
+finished with 0 errors []
+tool_name=<TriageLabel> | replacing with error message due to max_tokens truncation.
+tool_name=<TriageLabel> | replacing with error message due to max_tokens truncation.
+tool_name=<TriageLabel> | replacing with error message due to max_tokens truncation.
+tool_name=<TriageLabel> | replacing with error message due to max_tokens truncation.
+tool_name=<TriageLabel> | replacing with error message due to max_tokens truncation.
+tool_name=<TriageLabel> | replacing with error message due to max_tokens truncation.
+tool_name=<TriageLabel> | replacing with error message due to max_tokens truncation.
+tool_name=<TriageLabel> | replacing with error message due to max_tokens truncation.
+tool_name=<TriageLabel> | replacing with error message due to max_tokens truncation.
+tool_name=<TriageLabel> | replacing with error message due to max_tokens truncation.
+tool_name=<TriageLabel> | replacing with error message due to max_tokens truncation.
+tool_name=<TriageLabel> | replacing with error message due to max_tokens truncation.
+triage/label_only: 100 calls to run
+finished with 87 errors [(4, "MaxTokensReachedException('Model stopped generating due to maximum token limit. The partial message has been added to the conversation history. You can continue by calling the agent again. For more in"), (1, "MaxTokensReachedException('Model stopped generating due to maximum token limit. The partial message has been added to the conversation history. You can continue by calling the agent again. For more in"), (2, "MaxTokensReachedException('Model stopped generating due to maximum token limit. The partial message has been added to the conversation history. You can continue by calling the agent again. For more in"), (3, "MaxTokensReachedException('Model stopped generating due to maximum token limit. The partial message has been added to the conversation history. You can continue by calling the agent again. For more in"), (0, "MaxTokensReachedException('Model stopped generating due to maximum token limit. The partial message has been added to the conversation history. You can continue by calling the agent again. For more in")]

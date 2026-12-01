@@ -1,0 +1,19 @@
+W1130 22:56:43.020000 38620 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 16933.82it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[A] spam labels            N=   10 acc=0.806 train=82s T=0.05 total=163s
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 17464.40it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[A] spam labels            N=  100 acc=0.912 train=93s T=0.57 total=181s
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 17356.00it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[A] spam labels            N= 1000 acc=0.971 train=620s T=1.67 total=731s
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 18513.84it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[A] spam labels_reasoning  N=   10 acc=0.884 train=216s T=0.05 total=314s
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 202/282 [00:00<00:00, 2019.80it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 2355.34it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[A] spam labels_reasoning  N=  100 acc=0.927 train=234s T=0.83 total=340s
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 149/282 [00:00<00:00, 1488.77it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 2188.07it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[A] spam labels_reasoning  N= 1000 acc=0.976 train=4493s T=1.85 total=4598s

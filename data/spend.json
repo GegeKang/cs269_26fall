@@ -1,0 +1,16 @@
+{
+  "total_usd": 18.601062999999975,
+  "by_purpose": {
+    "smoke_test": 0.004803,
+    "triage_generation_pilot": 0.015485,
+    "triage_generation": 2.371405999999999,
+    "teacher_main_spam": 4.817064999999988,
+    "teacher_main_triage": 4.919780000000017,
+    "teacher_votes_spam": 0.46652499999999986,
+    "teacher_votes_triage": 0.49188800000000016,
+    "teacher_label_only_triage": 0.36559500000000006,
+    "teacher_label_only_spam": 0.36662000000000006,
+    "verifier_triage": 2.6097470000000036,
+    "verifier_spam": 2.1721490000000028
+  }
+}

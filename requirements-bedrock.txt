@@ -1,0 +1,3 @@
+# Only for the phases that call AWS Bedrock (teacher/, stream/build_triage.py, filter/verifier.py).
+boto3
+strands-ai-functions

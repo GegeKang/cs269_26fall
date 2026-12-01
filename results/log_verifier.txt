@@ -1,0 +1,8 @@
+spam: 1500 traces to verify
+  500/1500
+  1000/1500
+  1500/1500
+triage: 1500 traces to verify
+  500/1500
+  1000/1500
+  1500/1500

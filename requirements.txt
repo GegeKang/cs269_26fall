@@ -1,0 +1,13 @@
+# GPU jobs (students, baselines, report). Versions as used for the results in results/.
+torch
+transformers==5.24.1
+peft==0.22.0
+accelerate
+sentence-transformers==6.3.0
+sentencepiece
+numpy
+pandas
+scikit-learn
+matplotlib
+datasets
+pydantic

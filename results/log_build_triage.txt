@@ -1,0 +1,3 @@
+label distribution: Counter({'action_needed': 1396, 'ignore': 663, 'fyi': 472, 'urgent': 469})
+1690 already written, 131 batches to go
+triage stream: 3000 calls (missing 0)
