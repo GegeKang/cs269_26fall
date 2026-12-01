@@ -1,63 +1,91 @@
 # Handoff: remaining GPU jobs (run on AWS EC2)
 
 Most of the project is done and cached in this repo, so the remaining jobs only add files.
-Each job below is independent (except Job 3, which needs Job 2's output), resumable (finished
-results in `results/cache/` are skipped), and makes **no Bedrock calls** (the Bedrock budget is
-spent: $18.60 of the $20 cap, see `data/spend.json`). Please do not change hyperparameters in
-`common/config.py` or `compile/t5_student.py`, so new results stay comparable with the cached ones.
+Each job is resumable (finished results in `results/cache/` are skipped) and makes **no Bedrock
+calls** (the Bedrock budget is spent: $18.60 of the $20 cap, see `data/spend.json`). Please do not
+change hyperparameters in `common/config.py` or `compile/t5_student.py`, so new results stay
+comparable with the cached ones.
 
-## Already done (in the repo)
+## The jobs
 
-| What | Where |
-| --- | --- |
-| Both 3,000-call streams, every teacher call (label, reasoning, tokens, cost, latency), votes, labels-only cost probe | `data/` |
-| Haiku checker verdicts on the first 1,500 traces per task | `data/{task}_verifier.jsonl` |
-| Sample-efficiency runs (3 setups x N = 10/100/1000 x 2 tasks), zero-shot Decider, stream replays | `results/cache/` |
-| AgentPex inputs (our traces in AgentPex's format) | `data/agentpex/` |
+**Everyone uses the same instance: `g6e.xlarge`** (1 x NVIDIA L40S 48 GB, 4 vCPU, ~$1.86/h on demand,
+us-east-1), with the AMI *Deep Learning OSS Nvidia Driver AMI GPU PyTorch (Ubuntu 22.04)* and a
+150 GB gp3 disk. The same setup runs every job, so there is nothing to choose.
 
-## Remaining jobs
-
-| Job | Command | Instance | Time | Approx. cost | Adds |
+| Job | Who | Command | Time | Cost | Produces |
 | --- | --- | --- | --- | --- | --- |
-| 1. Missing stream replays (4 runs) | `bash scripts/run_job.sh replays` | `g5.xlarge` (1x A10G 24 GB) | 1-2 h | ~$2 | `results/cache/B_*_guard20.pkl` |
-| 2. AgentPex trace filter | `bash scripts/run_job.sh agentpex` | `g6e.xlarge` (1x L40S 48 GB) | 2-3 h | ~$5 | `data/{spam,triage}_agentpex.jsonl`, `data/*_agentpex_meta.json` |
-| 3. Students trained on AgentPex-filtered traces | `bash scripts/run_job.sh agentpex-students` | `g5.xlarge` | 1-2 h | ~$2 | `results/cache/A_*_filtered_agentpex_*.pkl`, `results/cache/B_*_filtered_agentpex_*` |
+| 1. Missing stream replays (4 runs) | teammate A | `bash scripts/run_job.sh replays` | ~1 h | ~$2 | `results/cache/B_*_guard20.pkl` |
+| 2. AgentPex trace filter | teammate B | `bash scripts/run_job.sh agentpex` | ~2-3 h | ~$5 | `data/{spam,triage}_agentpex.jsonl`, `data/*_agentpex_meta.json` |
+| 3. Students on AgentPex-filtered traces | whoever is free after Job 2 is merged | `bash scripts/run_job.sh agentpex-students` | ~1-2 h | ~$3 | `results/cache/*filtered_agentpex*` |
 
-Job 3 starts after Job 2's files are merged (pull `main` first). Jobs 1 and 2 can run at the same time.
+Jobs 1 and 2 can run at the same time. Job 3 needs Job 2's files: start it only after Gege has merged
+Job 2's pull request (the script checks and stops if they are missing).
 
-AgentPex note: Job 2 uses Microsoft AgentPex (`github.com/microsoft/agentpex`, MIT, pinned to commit
-`2ccae0a`) with a local `Qwen/Qwen2.5-32B-Instruct-AWQ` served by vLLM on `127.0.0.1` only; no
-external API is called. To use a bigger model on a bigger instance, set e.g.
-`AGENTPEX_MODEL=Qwen/Qwen2.5-72B-Instruct N_GPUS=2` (needs 2 x 80 GB).
+Job 2 runs Microsoft AgentPex (`github.com/microsoft/agentpex`, MIT, pinned to commit `2ccae0a`) with a
+local `Qwen/Qwen2.5-32B-Instruct-AWQ` served by vLLM on `127.0.0.1` only; no external API is called.
 
-## Steps
+## One-time setup
 
-1. **AWS prerequisites (once).** Your account needs EC2 permissions and a GPU quota: in Service Quotas,
-   "Running On-Demand G and VT instances" must be at least 4 vCPUs (new accounts often start at 0;
-   request an increase, approval can take hours to days). EC2 usage is covered by the course credits.
-2. **Launch.** AMI: *Deep Learning OSS Nvidia Driver AMI GPU PyTorch (Ubuntu 22.04)*. Instance type from
-   the table. Storage: 100 GB gp3 (150 GB for Job 2). Security group: SSH from your IP only.
-3. **Set up and run** (inside `tmux` so a dropped SSH session does not stop the job):
+1. **Repo access.** Gege adds you as a collaborator on `GegeKang/cs269_26fall` (GitHub, Settings ->
+   Collaborators). Accept the invitation.
+2. **GitHub token for pushing from EC2.** GitHub -> Settings -> Developer settings -> Fine-grained tokens ->
+   Generate: repository access *Only select repositories* -> `GegeKang/cs269_26fall`, permission
+   *Contents: Read and write*. Keep the token; you paste it once on the instance (step 5 below).
+3. **AWS GPU quota.** EC2 console -> Service Quotas -> Amazon EC2 -> "Running On-Demand G and VT
+   instances" must be **at least 4** (vCPUs) in your region. New accounts often have 0: request 4 or 8
+   now, approval can take hours to days. EC2 usage is covered by the course credits.
+
+## Running a job
+
+4. **Launch** a `g6e.xlarge` with the AMI above, 150 GB gp3, and a security group that allows SSH from
+   your IP only. SSH in: `ssh -i <key.pem> ubuntu@<instance-ip>`.
+5. **Set up** (about 10 minutes):
    ```bash
    git clone https://github.com/GegeKang/cs269_26fall && cd cs269_26fall
-   bash scripts/ec2_setup.sh            # Job 2: bash scripts/ec2_setup.sh --vllm
-   tmux new -s job
-   bash scripts/run_job.sh replays      # or agentpex / agentpex-students
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   git config --global credential.helper store
+   git push --dry-run origin HEAD:refs/heads/test-access   # username = your GitHub name, password = the token
+   bash scripts/ec2_setup.sh            # for Job 2:  bash scripts/ec2_setup.sh --vllm
    ```
-   If the instance is interrupted, run the same command again; it continues where it stopped.
-4. **Return the results** on a branch and open a pull request:
+6. **Run inside tmux**, so closing your laptop does not stop the job:
    ```bash
-   git checkout -b results/<job>-<your-name>
-   git add results/cache data
-   git commit -m "Add <job> results"
-   git push -u origin HEAD
+   tmux new -s job
+   SHUTDOWN_WHEN_DONE=1 bash scripts/run_job.sh replays      # or: agentpex / agentpex-students
    ```
-5. **Terminate the instance** in the EC2 console when the job is done (a stopped GPU instance still bills
-   for its disk, and a running one bills by the hour).
+   Detach with `Ctrl-b d`, reattach later with `tmux attach -t job`. If the job is interrupted, run the
+   same command again: it continues where it stopped.
 
-## After all jobs are merged
+## Saving results: automatic
+
+You do not need to copy anything by hand. `run_job.sh` calls `scripts/save_results.sh`:
+
+- **every 30 minutes** while the job runs, and **once more when it ends** (also on errors or Ctrl-C);
+- it commits `results/cache/`, `data/` and the job log (`results/ec2_logs/`) to the branch
+  **`results/<job>-<your-name>`** and pushes it to GitHub;
+- if pushing fails, it writes the same files to `~/cs269_<job>_<name>_<time>.tar.gz` on the instance
+  and prints the `scp` command to copy it to your laptop. Send that file to Gege.
+
+You can also save at any moment by hand: `bash scripts/save_results.sh <job>`.
+
+## When the job is done
+
+7. On GitHub, open a **pull request** from your `results/<job>-<your-name>` branch into `main` and tell Gege.
+8. **Terminate the instance** in the EC2 console (Instances -> select -> Instance state -> Terminate).
+   `SHUTDOWN_WHEN_DONE=1` only *stops* it, which ends the hourly GPU charge but still bills the disk
+   until you terminate.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| `VcpuLimitExceeded` when launching | GPU quota is 0: step 3 |
+| `Cannot push to GitHub from this machine` | redo the `git push --dry-run` line in step 5 with your token; or run with `SKIP_PUSH_CHECK=1` and send the `.tar.gz` instead |
+| `CUDA not available` in setup | wrong AMI: use the *Deep Learning OSS Nvidia Driver* AMI |
+| Job 2: `vLLM failed` | check `agentpex_run/vllm.log`; send it to Gege |
+
+## After all jobs are merged (Gege)
 
 ```bash
-python -m eval.report        # tables (results/tables.md), summary.json and figures
+python -m eval.report        # results/tables.md, results/summary.json, results/figures/
 ```
-then re-run `JIT_Compilation_Pipeline.ipynb` and update `report.md` with the final numbers.

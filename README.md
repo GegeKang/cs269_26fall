@@ -7,7 +7,9 @@ small student (Flan-T5-base + LoRA) trained on the teacher's logged answers, wit
 without the teacher's rationales, gate the student by its calibrated confidence, and
 fall back to the teacher when unsure. The main deliverable is a cost-accuracy curve over
 a time-ordered stream of 3,000 calls per task, compared against the five baselines in
-the spec. See `report.md` for results and `roadmap.md` for the plan.
+the spec. See `roadmap.md` for the plan.
+
+**Teammates: the remaining GPU jobs and how to run them on EC2 are in [`HANDOFF.md`](HANDOFF.md).**
 
 ## Layout
 
