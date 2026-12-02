@@ -14,14 +14,13 @@ us-east-1), with the AMI *Deep Learning OSS Nvidia Driver AMI GPU PyTorch (Ubunt
 
 ## Who does what
 
-| | Wendy | Angelia |
-| --- | --- | --- |
-| GPU work | **Job 2** (AgentPex), then **Job 3** on the same instance | **Job 1** (missing replays) |
-| Instance time / cost | ~3-5 h / ~$8 | ~1 h / ~$2 |
-| Other work | - | After Wendy's results are merged: run `python -m eval.report` and draft the Results section of the report from `results/tables.md` and `results/figures/` |
-| Can start | now | now (report draft after Wendy's pull request is merged) |
+| | Angelia | Gege | Wendy |
+| --- | --- | --- | --- |
+| Work | **Job 2** (AgentPex), then **Job 3** on the same instance | **Job 1** (missing replays) | Draft the Results section of the report (no AWS needed) |
+| Instance time / cost | ~3-5 h / ~$8 | ~1 h / ~$2 | none |
+| Can start | now | now | after Angelia's and Gege's results are merged into `main` |
 
-Wendy runs Job 3 right after Job 2 **on the same instance**: Job 2's output files are already there, so
+Angelia runs Job 3 right after Job 2 **on the same instance**: Job 2's output files are already there, so
 there is no need to wait for a merge or launch a second machine:
 ```bash
 SHUTDOWN_WHEN_DONE=0 bash scripts/run_job.sh agentpex           # Job 2 (keep the instance running)
@@ -29,6 +28,16 @@ SHUTDOWN_WHEN_DONE=1 bash scripts/run_job.sh agentpex-students  # Job 3, then st
 ```
 Job 3 is saved to its own branch, which also contains Job 2's commits, so one pull request from the
 Job 3 branch covers both (or open one per branch; either works).
+
+Wendy works on her own laptop (no GPU or AWS needed):
+```bash
+git clone https://github.com/GegeKang/cs269_26fall && cd cs269_26fall   # or: git pull, once results are merged
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python -m eval.report     # writes results/tables.md, results/summary.json, results/figures/
+```
+then drafts the Results section from `results/tables.md` and `results/figures/` (the roadmap's Phase 6
+lists what the report should cover). The report can already be started from the results in `main` today;
+only the AgentPex rows change once Angelia's results are merged.
 
 ## The jobs
 
