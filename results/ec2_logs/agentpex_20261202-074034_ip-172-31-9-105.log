@@ -21,3 +21,5 @@ vLLM failed:
 [1;36m(APIServer pid=2509)[0;0m     raise RuntimeError("Engine core initialization failed. "
 [1;36m(APIServer pid=2509)[0;0m RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
 job agentpex finished with exit status 1; saving results
+[save] committed to results/agentpex-angelia-cao
+[save] pushed to origin/results/agentpex-angelia-cao
