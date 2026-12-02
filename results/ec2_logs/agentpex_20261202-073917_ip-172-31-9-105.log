@@ -5,3 +5,18 @@ triage augmented: 1500
 [save] pushed to origin/results/agentpex-angelia-cao
 [save] committed to results/agentpex-angelia-cao
 [save] pushed to origin/results/agentpex-angelia-cao
+[save] committed to results/agentpex-angelia-cao
+[save] pushed to origin/results/agentpex-angelia-cao
+Traceback (most recent call last):
+  File "/home/ubuntu/cs269_26fall/filter/agentpex_run.py", line 113, in <module>
+    {"analysis": cmd_analysis, "augment": cmd_augment, "collect": cmd_collect}[a.cmd](a)
+  File "/home/ubuntu/cs269_26fall/filter/agentpex_run.py", line 88, in cmd_collect
+    ev = json.loads(Path(f).read_text())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/json/decoder.py", line 341, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 102 column 2 (char 10110)
+job agentpex finished with exit status 1; saving results
