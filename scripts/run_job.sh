@@ -22,7 +22,7 @@ fi
 WHO=$(git config user.name | tr -cs 'A-Za-z0-9' '-' | sed 's/-*$//' | tr 'A-Z' 'a-z')
 BRANCH="results/${JOB}-${WHO}"
 git checkout -q -B "$BRANCH"
-if ! git push -q --dry-run origin "HEAD:refs/heads/$BRANCH" 2>/dev/null; then
+if ! GIT_TERMINAL_PROMPT=0 git push -q --dry-run origin "HEAD:refs/heads/$BRANCH" 2>/dev/null; then
   echo "Cannot push to GitHub from this machine (see 'Push access' in HANDOFF.md)."
   [ "${SKIP_PUSH_CHECK:-0}" = 1 ] || exit 1
   echo "SKIP_PUSH_CHECK=1: continuing; results will be saved as a .tar.gz in \$HOME instead."

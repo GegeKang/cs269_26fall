@@ -8,9 +8,21 @@ comparable with the cached ones.
 
 ## Instance
 
-**Everyone uses the same instance: `g6e.xlarge`** (1 x NVIDIA L40S 48 GB, 4 vCPU, ~$1.86/h on demand,
-us-east-1), with the AMI *Deep Learning OSS Nvidia Driver AMI GPU PyTorch (Ubuntu 22.04)* and a
-150 GB gp3 disk. The same setup runs every job, so there is nothing to choose.
+**Everyone uses the same setup: `g6e.xlarge`** (1 x NVIDIA L40S 48 GB, 4 vCPU, ~$1.86/h on demand),
+the AMI *Deep Learning OSS Nvidia Driver AMI GPU PyTorch (Ubuntu 22.04)*, and a 150 GB gp3 disk.
+
+**If launching fails with `InsufficientInstanceCapacity`** (AWS has no free g6e in that zone; this
+happened to us in all of us-east-2 on Dec 1): try each availability zone (pick a different subnet in
+the launch form), and if none works, use **`g5.xlarge`** (1 x A10G 24 GB, ~$1.01/h) instead. Jobs 1 and 3
+run unchanged on it; for Job 2 the default 32B model does not fit in 24 GB, so start it with a smaller one:
+```bash
+AGENTPEX_MODEL=Qwen/Qwen2.5-14B-Instruct-AWQ bash scripts/run_job.sh agentpex
+```
+The model and GPU used are recorded in `data/*_agentpex_meta.json`, and the report prices each run at
+the AWS rate of the GPU it actually used, so mixing instance types is fine.
+
+Your AWS account may only allow some regions (ours, in a course organization, only allows us-east-2):
+if launching fails with `UnauthorizedOperation`, try another region.
 
 ## Who does what
 
@@ -106,6 +118,7 @@ You can also save at any moment by hand: `bash scripts/save_results.sh <job>`.
 | Problem | Fix |
 | --- | --- |
 | `VcpuLimitExceeded` when launching | GPU quota is 0: step 3 |
+| `InsufficientInstanceCapacity` | no free GPUs of that type: see \"Instance\" above (other zone, or g5.xlarge) |
 | `Cannot push to GitHub from this machine` | redo the `git push --dry-run` line in step 5 with your token; or run with `SKIP_PUSH_CHECK=1` and send the `.tar.gz` instead |
 | `CUDA not available` in setup | wrong AMI: use the *Deep Learning OSS Nvidia Driver* AMI |
 | Job 2: `vLLM failed` | check `agentpex_run/vllm.log`; send it to Gege |

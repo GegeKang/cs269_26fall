@@ -18,7 +18,8 @@ else
   git commit -q -m "${JOB}: results as of ${STAMP} UTC ($(hostname))" && echo "[save] committed to $BRANCH"
 fi
 
-if git push -q -u origin "HEAD:refs/heads/$BRANCH" 2>/tmp/save_push.err; then
+# Never prompt for credentials (the job runs unattended): without them, fail fast and fall back to the tarball
+if GIT_TERMINAL_PROMPT=0 git push -q -u origin "HEAD:refs/heads/$BRANCH" 2>/tmp/save_push.err; then
   echo "[save] pushed to origin/$BRANCH"
 else
   TAR="$HOME/cs269_${JOB}_${WHO:-unknown}_${STAMP}.tar.gz"
