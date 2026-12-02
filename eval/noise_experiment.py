@@ -3,13 +3,18 @@
 Inputs: data/{task}_noisy_traces.jsonl (filter/inject.py) and, if present, data/{task}_noisy_agentpex.jsonl
 (AgentPex on the noisy traces: VARIANT=noisy bash filter/agentpex_full.sh, on a 48 GB GPU).
 
-Every setup trains the same student (Flan-T5 + LoRA, with reasoning) on the first N calls and is scored
-on the Part A evaluation window (the last 1,000 calls) against ground truth:
+Every setup trains the same student (Flan-T5 + LoRA) on the first N calls and is scored on the Part A
+evaluation window (the last 1,000 calls) against ground truth. With reasoning:
 
   clean           the original traces (reuses Part A's labels_reasoning cache when it exists)
   noisy           the noisy traces, unfiltered
   noisy_agentpex  the noisy traces minus those AgentPex fails (skipped until its scores exist)
   noisy_oracle    the noisy traces minus exactly the injected ones: the best any filter could do
+
+Labels only (our cheapest setup on the real log; is it still the best when traces are bad?):
+
+  clean_labels    the original traces (reuses Part A's labels cache)
+  noisy_labels    the noisy traces, unfiltered
 
 It also prints how many injected traces of each kind AgentPex catches (recall) and how many clean
 traces it wrongly drops. Runs on any CUDA GPU; no LLM or Bedrock calls (run via: bash scripts/run_job.sh noise).
@@ -50,12 +55,12 @@ def filter_report(noisy: list[dict], passed: dict) -> dict:
     return rep
 
 
-def train_and_score(task: str, log, traces: list[dict], out) -> dict:
-    """Train labels_reasoning on the given traces (already filtered) and score the evaluation window."""
+def train_and_score(task: str, log, traces: list[dict], out, setup: str = "labels_reasoning") -> dict:
+    """Train a student (labels_reasoning or labels) on the given, already filtered traces; score the window."""
     if out.exists():
         return pickle.load(open(out, "rb"))
     eval_idx = list(range(len(log.gt)))[EVAL_WINDOW]
-    student, stats = compile_student(task, traces, CompileConfig(setup="labels_reasoning"))
+    student, stats = compile_student(task, traces, CompileConfig(setup=setup))
     probs = student.predict_proba([log.emails[i] for i in eval_idx])
     release(student)
     res = {"stats": stats, "probs": probs, "eval_idx": eval_idx}
@@ -77,20 +82,23 @@ def main():
     as_train = lambda ts: [{"email": log.emails[t["id"]], "label": t["label"], "reasoning": t["reasoning"]} for t in ts]
 
     passed = agentpex_pass(task)
+    # name -> (traces, student setup)
     setups = {
-        "noisy": noisy,
-        "noisy_oracle": [t for t in noisy if not t["injected"]],
-        **({"noisy_agentpex": [t for t in noisy if passed.get(t["id"], True)]} if passed is not None else {}),
+        "noisy": (noisy, "labels_reasoning"),
+        "noisy_oracle": ([t for t in noisy if not t["injected"]], "labels_reasoning"),
+        **({"noisy_agentpex": ([t for t in noisy if passed.get(t["id"], True)], "labels_reasoning")} if passed is not None else {}),
+        "noisy_labels": (noisy, "labels"),
     }
     results = {}
-    clean_cache = CACHE / f"A_{task}_labels_reasoning_{n}.pkl"  # identical config on the original traces
-    results["clean"] = train_and_score(task, log, log.traces(range(n)), clean_cache)
-    for name, ts in setups.items():
-        results[name] = train_and_score(task, log, as_train(ts), CACHE / f"N_{task}_{name}_{n}_{tag}.pkl")
+    # Clean references: identical configs on the original traces, cached by Part A
+    results["clean"] = train_and_score(task, log, log.traces(range(n)), CACHE / f"A_{task}_labels_reasoning_{n}.pkl")
+    results["clean_labels"] = train_and_score(task, log, log.traces(range(n)), CACHE / f"A_{task}_labels_{n}.pkl", "labels")
+    for name, (ts, setup) in setups.items():
+        results[name] = train_and_score(task, log, as_train(ts), CACHE / f"N_{task}_{name}_{n}_{tag}.pkl", setup)
         print(f"[N] {task} {name:15s} trained on {len(ts)}", flush=True)
 
     gt = log.gt[list(range(len(log.gt)))[EVAL_WINDOW]]
-    rows = {name: {"n_train_pool": len(setups[name]) if name in setups else n,
+    rows = {name: {"n_train_pool": len(setups[name][0]) if name in setups else n,
                    "accuracy": float((r["probs"].argmax(1) == gt).mean())} for name, r in results.items()}
     summary = {"task": task, "injection": meta, "setups": rows,
                "agentpex_filter": filter_report(noisy, passed) if passed is not None else None}

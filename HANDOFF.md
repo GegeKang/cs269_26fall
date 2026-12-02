@@ -145,7 +145,8 @@ You can also save at any moment by hand: `bash scripts/save_results.sh <job>`.
 Our teacher is ~98% accurate, so the real log has too few bad traces to tell filters apart. `filter/inject.py`
 corrupts 30% of the first 1,000 traces (100 each of `flip_label`, `swap_trace`, `spec_violation`; seed 0;
 already in `data/{spam,triage}_noisy_traces.jsonl`). We then train the same student on clean, noisy,
-noisy minus what AgentPex fails, and noisy minus exactly the injected traces (oracle).
+noisy minus what AgentPex fails, and noisy minus exactly the injected traces (oracle), plus a
+labels-only student on clean and on noisy traces (is labels-only still the best choice when traces are bad?).
 
 **Run it all on one EC2 `g6e.xlarge` (~4-5 h, ~$8-9 for both tasks):** set up with `--vllm` as for Job 2, then
 ```bash
