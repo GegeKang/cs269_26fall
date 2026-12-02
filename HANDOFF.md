@@ -18,7 +18,7 @@ us-east-1), with the AMI *Deep Learning OSS Nvidia Driver AMI GPU PyTorch (Ubunt
 | --- | --- | --- | --- |
 | Work | **Job 2** (AgentPex), then **Job 3** on the same instance | **Job 1** (missing replays) | Draft the Results section of the report (no AWS needed) |
 | Instance time / cost | ~3-5 h / ~$8 | ~1 h / ~$2 | none |
-| Can start | now | now | after Angelia's and Gege's results are merged into `main` |
+| Can start | now | now | now (the AgentPex rows are filled in after Angelia's results are merged) |
 
 Angelia runs Job 3 right after Job 2 **on the same instance**: Job 2's output files are already there, so
 there is no need to wait for a merge or launch a second machine:
