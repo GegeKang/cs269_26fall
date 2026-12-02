@@ -85,7 +85,11 @@ def cmd_collect(args):
     traces = json.loads(Path(args.input).read_text())["traces"]
     rows = {}
     for f in glob.glob(str(Path(args.eval_dir) / "test_eval_*.json")):
-        ev = json.loads(Path(f).read_text())
+        try:
+            ev = json.loads(Path(f).read_text())
+        except json.JSONDecodeError:
+            print(f"skipping unreadable eval file: {f}", flush=True)
+            continue
         tid = str(ev.get("trace_id", ""))
         if not tid.startswith("ours_"):
             continue
