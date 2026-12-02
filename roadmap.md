@@ -2,6 +2,9 @@
 
 Nov 11, 2026 · Yiwen Cao, Ruiyang Wang, Gezheng Kang
 
+> This is the original plan (Nov 11). For what we actually built, results so far, challenges and current
+> status, see [`README.md`](README.md); for the remaining GPU jobs, see [`HANDOFF.md`](HANDOFF.md).
+
 The main deliverable is a **cost–accuracy curve over a time-ordered stream of a few thousand calls**: when compiling pays off, how much accuracy is kept against the LLM and ground truth, and how well the compiled function's confidence predicts its errors. Our track is "Distill the reasoning": compile at 10, 100 and 1,000 examples with labels only vs. labels plus teacher rationales, and compare against the five baselines in the spec. The deadline is early December (planned here for Dec 1), with Thanksgiving (Nov 26) in the compiling week.
 
 ## How the system fits together
