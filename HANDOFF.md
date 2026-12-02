@@ -118,7 +118,7 @@ You can also save at any moment by hand: `bash scripts/save_results.sh <job>`.
 | Problem | Fix |
 | --- | --- |
 | `VcpuLimitExceeded` when launching | GPU quota is 0: step 3 |
-| `InsufficientInstanceCapacity` | no free GPUs of that type: see \"Instance\" above (other zone, or g5.xlarge) |
+| `InsufficientInstanceCapacity` | no free GPUs of that type: see "Instance" above (other zone, or g5.xlarge) |
 | `Cannot push to GitHub from this machine` | redo the `git push --dry-run` line in step 5 with your token; or run with `SKIP_PUSH_CHECK=1` and send the `.tar.gz` instead |
 | `CUDA not available` in setup | wrong AMI: use the *Deep Learning OSS Nvidia Driver* AMI |
 | Job 2: `vLLM failed` | check `agentpex_run/vllm.log`; send it to Gege |
