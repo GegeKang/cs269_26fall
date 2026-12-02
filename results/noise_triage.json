@@ -1,0 +1,36 @@
+{
+ "task": "triage",
+ "injection": {
+  "rate": 0.3,
+  "n": 1000,
+  "seed": 0,
+  "kinds": {
+   "spec_violation": 100,
+   "swap_trace": 100,
+   "flip_label": 100
+  }
+ },
+ "setups": {
+  "clean": {
+   "n_train_pool": 1000,
+   "accuracy": 0.866
+  },
+  "clean_labels": {
+   "n_train_pool": 1000,
+   "accuracy": 0.846
+  },
+  "noisy": {
+   "n_train_pool": 1000,
+   "accuracy": 0.842
+  },
+  "noisy_oracle": {
+   "n_train_pool": 700,
+   "accuracy": 0.879
+  },
+  "noisy_labels": {
+   "n_train_pool": 1000,
+   "accuracy": 0.854
+  }
+ },
+ "agentpex_filter": null
+}

@@ -1,0 +1,36 @@
+{
+ "task": "spam",
+ "injection": {
+  "rate": 0.3,
+  "n": 1000,
+  "seed": 0,
+  "kinds": {
+   "spec_violation": 100,
+   "swap_trace": 100,
+   "flip_label": 100
+  }
+ },
+ "setups": {
+  "clean": {
+   "n_train_pool": 1000,
+   "accuracy": 0.978
+  },
+  "clean_labels": {
+   "n_train_pool": 1000,
+   "accuracy": 0.969
+  },
+  "noisy": {
+   "n_train_pool": 1000,
+   "accuracy": 0.96
+  },
+  "noisy_oracle": {
+   "n_train_pool": 700,
+   "accuracy": 0.956
+  },
+  "noisy_labels": {
+   "n_train_pool": 1000,
+   "accuracy": 0.943
+  }
+ },
+ "agentpex_filter": null
+}
