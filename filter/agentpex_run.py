@@ -16,7 +16,7 @@ Normally run through filter/agentpex_full.sh, which starts vLLM, runs these step
 and writes data/{task}_agentpex.jsonl. Direct use (AgentPex venv, AGENTPEX_SRC=<agentpex>/src):
   python filter/agentpex_run.py analysis --input data/agentpex/spam_traces.json --work agentpex_run/spam
   python filter/agentpex_run.py augment  --input ... --work ... --shards 24 --shard 3
-  python filter/agentpex_run.py collect  --input ... --work ... --eval-dir <AgentPex eval dir> --out data/spam_agentpex.jsonl
+  python filter/agentpex_run.py collect  --input ... --work ... --eval-dir <eval dir> [<older eval dir> ...] --out data/spam_agentpex.jsonl
 """
 import argparse
 import glob
@@ -81,26 +81,36 @@ def cmd_augment(args):
 
 
 def cmd_collect(args):
-    """Read AgentPex eval outputs and write one row per trace with every score it produced."""
+    """Read AgentPex eval outputs and write one row per trace with every score it produced.
+
+    Several eval dirs may be given (newest first): a trace's first readable result wins, so the
+    results of an interrupted or partly corrupted run can be completed from earlier runs.
+    """
     traces = json.loads(Path(args.input).read_text())["traces"]
-    rows = {}
-    for f in glob.glob(str(Path(args.eval_dir) / "test_eval_*.json")):
-        try:
-            ev = json.loads(Path(f).read_text())
-        except json.JSONDecodeError:
-            print(f"skipping unreadable eval file: {f}", flush=True)
-            continue
-        tid = str(ev.get("trace_id", ""))
-        if not tid.startswith("ours_"):
-            continue
-        idx = int(tid.split("_")[1])
-        scores = {k[: -len("_score")]: v for k, v in ev.items() if k.endswith("_score") and isinstance(v, (int, float))}
-        reasons = {k[: -len("_reasoning")]: str(v)[:400] for k, v in ev.items() if k.endswith("_reasoning")}
-        rows[idx] = {"id": int(traces[idx]["trace_id"]), "agentpex_scores": scores, "agentpex_reasoning": reasons}
+    rows, unreadable = {}, 0
+    for eval_dir in args.eval_dir:
+        for f in sorted(glob.glob(str(Path(eval_dir) / "test_eval_*.json"))):
+            try:
+                ev = json.loads(Path(f).read_text())
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                unreadable += 1
+                print(f"skipping unreadable eval file: {f}", flush=True)
+                continue
+            tid = str(ev.get("trace_id", ""))
+            if not tid.startswith("ours_"):
+                continue
+            idx = int(tid.split("_")[1])
+            if idx in rows:
+                continue  # already have it from a newer dir
+            scores = {k[: -len("_score")]: v for k, v in ev.items() if k.endswith("_score") and isinstance(v, (int, float))}
+            reasons = {k[: -len("_reasoning")]: str(v)[:400] for k, v in ev.items() if k.endswith("_reasoning")}
+            rows[idx] = {"id": int(traces[idx]["trace_id"]), "agentpex_scores": scores, "agentpex_reasoning": reasons}
     with open(args.out, "w") as f:
         for idx in sorted(rows):
             f.write(json.dumps(rows[idx]) + "\n")
-    print(f"collected {len(rows)} / {len(traces)} evaluated traces -> {args.out}")
+    # Unscored traces count as passing downstream (eval/simulate.py), so make the gap loud
+    print(f"collected {len(rows)} / {len(traces)} evaluated traces -> {args.out} "
+          f"({len(traces) - len(rows)} missing, {unreadable} unreadable files)")
 
 
 if __name__ == "__main__":
@@ -111,7 +121,7 @@ if __name__ == "__main__":
     ap.add_argument("--shards", type=int, default=1)
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--out")
-    ap.add_argument("--eval-dir", help="AgentPex eval output dir (collect)")
+    ap.add_argument("--eval-dir", nargs="+", help="AgentPex eval output dir(s), newest first (collect)")
     a = ap.parse_args()
     a.input = str(Path(a.input).resolve())
     {"analysis": cmd_analysis, "augment": cmd_augment, "collect": cmd_collect}[a.cmd](a)
