@@ -8,7 +8,8 @@
 > git pull origin main
 > SHUTDOWN_WHEN_DONE=1 bash scripts/run_job.sh noise     # ~4-5 h, ~$8-9; NOISE_TASKS=spam for half
 > ```
-> Then open a pull request from `results/noise-<your-name>`. Details: [Noise experiment](#noise-experiment-does-agentpex-filtering-help-when-the-log-has-bad-traces) below.
+> **No pull request needed:** the job pushes its results to a new branch, `results/noise-<your-name>`,
+> automatically; just tell Gege when it is done. Details: [Noise experiment](#noise-experiment-does-agentpex-filtering-help-when-the-log-has-bad-traces) below.
 
 Most of the project is done and cached in this repo, so the remaining jobs only add files.
 Each job is resumable (finished results in `results/cache/` are skipped) and makes **no Bedrock
@@ -154,7 +155,7 @@ SHUTDOWN_WHEN_DONE=1 bash scripts/run_job.sh noise     # NOISE_TASKS=spam for sp
 Order per run: the `noisy` and `noisy_oracle` students (both tasks), then AgentPex on the noisy traces, then the
 `noisy_agentpex` students. Resumable like the other jobs. Results go to the branch `results/noise-<name>`:
 `results/noise_{spam,triage}.json` (accuracy per setup and what AgentPex catches per corruption kind),
-`results/cache/N_*.pkl` and `data/*_noisy_agentpex*`. Open a pull request when done.
+`results/cache/N_*.pkl` and `data/*_noisy_agentpex*`. No pull request: Gege merges the branch.
 On a `g5.xlarge`, add `AGENTPEX_MODEL=Qwen/Qwen2.5-14B-Instruct-AWQ` (as for Job 2).
 
 ## After all jobs are merged (Gege)
