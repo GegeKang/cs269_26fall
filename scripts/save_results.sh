@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 JOB=${1:?usage: save_results.sh <job>}
 WHO=$(git config user.name | tr -cs 'A-Za-z0-9' '-' | sed 's/-*$//' | tr 'A-Z' 'a-z')
 BRANCH="results/${JOB}-${WHO:-unknown}"
-PATHS="results/cache data results/ec2_logs"
+PATHS="results/cache data results/ec2_logs $(ls results/noise_*.json 2>/dev/null | tr '\n' ' ')"  # only existing files: one missing path makes git add add nothing
 STAMP=$(date -u +%Y%m%d-%H%M%S)
 
 git add -A $PATHS 2>/dev/null

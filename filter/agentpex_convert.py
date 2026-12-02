@@ -9,6 +9,8 @@ AgentPex then extracts specifications from the system prompt and tool schema and
 each trace against them. It never sees ground truth.
 
 Usage: python -m filter.agentpex_convert --task spam --limit 1500   -> data/agentpex/{task}_traces.json
+       python -m filter.agentpex_convert --task spam --variant noisy  -> reads data/spam_noisy_traces.jsonl
+                                                                     (filter/inject.py), writes data/agentpex/spam_noisy_traces.json
 """
 import argparse
 import json
@@ -46,9 +48,10 @@ def tool_definition(task: str) -> dict:
     }}
 
 
-def convert(task: str, limit: int | None) -> dict:
+def convert(task: str, limit: int | None, variant: str = "") -> dict:
     stream = {r["id"]: r["email"] for r in read_jsonl(DATA_DIR / f"{task}_stream.jsonl")}
-    traces = sorted(read_jsonl(DATA_DIR / f"{task}_traces.jsonl"), key=lambda t: t["id"])
+    name = f"{task}_{variant}" if variant else task
+    traces = sorted(read_jsonl(DATA_DIR / f"{name}_traces.jsonl"), key=lambda t: t["id"])
     if limit:
         traces = traces[:limit]
     name = SCHEMAS[task].__name__
@@ -74,11 +77,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", required=True, choices=["spam", "triage"])
     ap.add_argument("--limit", type=int, default=1500)
+    ap.add_argument("--variant", default="", help="e.g. noisy: read data/{task}_{variant}_traces.jsonl")
     args = ap.parse_args()
     out_dir = DATA_DIR / "agentpex"
     out_dir.mkdir(exist_ok=True)
-    data = convert(args.task, args.limit)
-    path = out_dir / f"{args.task}_traces.json"
+    data = convert(args.task, args.limit, args.variant)
+    name = f"{args.task}_{args.variant}" if args.variant else args.task
+    path = out_dir / f"{name}_traces.json"
     path.write_text(json.dumps(data, indent=1))
     print(f"wrote {len(data['traces'])} traces to {path}")
 

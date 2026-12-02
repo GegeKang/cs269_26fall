@@ -188,6 +188,10 @@ Here f is the fallback rate, c_LLM the teacher's cost per call and c_student the
 - Results: the cost–accuracy curve over the stream, N* for each setup and baseline, accuracy vs. ground truth and teacher, escalation rate, ECE and risk–coverage curves.
 - Course ties: rationales carry more information about the hidden mechanism θ per example (Lecture 4); filtering removes "bad bits" from teacher errors (Lecture 4); distillation as compression with cross-entropy (Lecture 3); turning per-call LLM work into one trained model, transductive to inductive (Lecture 8); fallback as economic-aware execution (Lectures 2 and 8).
 - Limitations: synthetic triage data, one base model, only two tasks, a simulated rather than live stream.
+  Also: the triage AgentPex rows were rebuilt by hand. Parallel AgentPex eval workers wrote to the same
+  `test_eval_*` filenames, overwriting or corrupting each other, and `collect` read only the latest eval folder
+  (`small-branch`, 939 usable rows). The rows were rebuilt by merging the `small-branch`, `tall-crystal` and
+  `calm-star` folders (newest wins), parsing corrupted files leniently. The 939-row version is backed up on the instance.
 
 **Suggested split for 3 people (share the last row):**
 

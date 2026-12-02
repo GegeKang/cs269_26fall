@@ -1,0 +1,1 @@
+{"rate": 0.3, "n": 1000, "seed": 0, "kinds": {"spec_violation": 100, "swap_trace": 100, "flip_label": 100}}

@@ -5,13 +5,13 @@
 # Results are saved automatically (scripts/save_results.sh): every 30 minutes while the job runs,
 # and once more when it ends, fails or is interrupted. They go to the branch results/<job>-<your-name>.
 #
-# Usage: bash scripts/run_job.sh replays | agentpex | agentpex-students
+# Usage: bash scripts/run_job.sh replays | agentpex | agentpex-students | noise
 # Optional: SHUTDOWN_WHEN_DONE=1  stop the instance after the final save (you still terminate it later)
 #           SKIP_PUSH_CHECK=1     run even if pushing to GitHub does not work (results then go to a .tar.gz)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 JOB=${1:-}
-case "$JOB" in replays|agentpex|agentpex-students) ;; *) echo "usage: $0 replays | agentpex | agentpex-students"; exit 1 ;; esac
+case "$JOB" in replays|agentpex|agentpex-students|noise) ;; *) echo "usage: $0 replays | agentpex | agentpex-students | noise"; exit 1 ;; esac
 
 # ---- pre-flight: fail now, not after hours of GPU time ----
 if [ -z "$(git config user.name)" ] || [ -z "$(git config user.email)" ]; then
@@ -64,6 +64,16 @@ case "$JOB" in
       for tau in 0.9 0.95 0.99; do
         $PY -m eval.run_students --task $task --setups filtered_agentpex --part B --tau $tau --min-holdout 20
       done
+    done ;;
+  noise)              # Noise experiment (HANDOFF.md): students on injected-noise traces, AgentPex on them, then
+                      # the AgentPex-filtered student. Students first, so their results are saved even if AgentPex fails.
+    for task in ${NOISE_TASKS:-spam triage}; do
+      [ -f data/${task}_noisy_traces.jsonl ] || $PY -m filter.inject --task $task
+      $PY -m eval.noise_experiment --task $task
+    done
+    VARIANT=noisy TASKS="${NOISE_TASKS:-spam triage}" bash filter/agentpex_full.sh   # vLLM exits with it, freeing the GPU
+    for task in ${NOISE_TASKS:-spam triage}; do
+      $PY -m eval.noise_experiment --task $task   # adds noisy_agentpex; finished setups are cached
     done ;;
 esac
 echo "job $JOB done"

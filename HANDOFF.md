@@ -1,5 +1,15 @@
 # Handoff: remaining GPU jobs (run on AWS EC2)
 
+> [!IMPORTANT]
+> **NEW (Dec 2), Angelia: one more job, the noise experiment.** `git pull` first: it also fixes the
+> parallel-eval bug that lost ~400 triage evals (AgentPex eval files are now named by trace id).
+> On your g6e (or a new one, set up with `bash scripts/ec2_setup.sh --vllm`):
+> ```bash
+> git pull origin main
+> SHUTDOWN_WHEN_DONE=1 bash scripts/run_job.sh noise     # ~4-5 h, ~$8-9; NOISE_TASKS=spam for half
+> ```
+> Then open a pull request from `results/noise-<your-name>`. Details: [Noise experiment](#noise-experiment-does-agentpex-filtering-help-when-the-log-has-bad-traces) below.
+
 Most of the project is done and cached in this repo, so the remaining jobs only add files.
 Each job is resumable (finished results in `results/cache/` are skipped) and makes **no Bedrock
 calls** (the Bedrock budget is spent: $18.60 of the $20 cap, see `data/spend.json`). Please do not
@@ -28,8 +38,8 @@ if launching fails with `UnauthorizedOperation`, try another region.
 
 | | Angelia | Gege | Wendy |
 | --- | --- | --- | --- |
-| Work | **Job 2** (AgentPex), then **Job 3** on the same instance | **Job 1** (missing replays) | Draft the Results section of the report (no AWS needed) |
-| Instance time / cost | ~3-5 h / ~$8 | ~1 h / ~$2 | none |
+| Work | **Job 2** (AgentPex), then **Job 3** on the same instance (done); **NEW: noise experiment** (`run_job.sh noise`) | **Job 1** (missing replays, done) | Draft the Results section of the report (no AWS needed) |
+| Instance time / cost | ~3-5 h / ~$8, plus ~4-5 h / ~$8-9 for the noise experiment | ~1 h / ~$2 | none |
 | Can start | now | now | now (the AgentPex rows are filled in after Angelia's results are merged) |
 
 Angelia runs Job 3 right after Job 2 **on the same instance**: Job 2's output files are already there, so
@@ -50,6 +60,12 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requi
 then drafts the Results section from `results/tables.md` and `results/figures/` (the roadmap's Phase 6
 lists what the report should cover). The report can already be started from the results in `main` today;
 only the AgentPex rows change once Angelia's results are merged.
+
+**Note for the report (triage AgentPex data):** about 400 triage eval files were lost because parallel
+AgentPex workers wrote to the same `test_eval_*` filenames. `collect` read only the latest eval folder
+(`small-branch`, 939 usable rows), so Angelia rebuilt the triage rows by hand: she merged `small-branch`,
+`tall-crystal` and `calm-star` (newest first) and parsed corrupted files leniently. The 939-row version is
+backed up on the instance. Mention this under Limitations (see `roadmap.md`, Phase 6).
 
 ## The jobs
 
@@ -122,6 +138,24 @@ You can also save at any moment by hand: `bash scripts/save_results.sh <job>`.
 | `Cannot push to GitHub from this machine` | redo the `git push --dry-run` line in step 5 with your token; or run with `SKIP_PUSH_CHECK=1` and send the `.tar.gz` instead |
 | `CUDA not available` in setup | wrong AMI: use the *Deep Learning OSS Nvidia Driver* AMI |
 | Job 2: `vLLM failed` | check `agentpex_run/vllm.log`; send it to Gege |
+
+## Noise experiment: does AgentPex filtering help when the log has bad traces?
+
+Our teacher is ~98% accurate, so the real log has too few bad traces to tell filters apart. `filter/inject.py`
+corrupts 30% of the first 1,000 traces (100 each of `flip_label`, `swap_trace`, `spec_violation`; seed 0;
+already in `data/{spam,triage}_noisy_traces.jsonl`). We then train the same student on clean, noisy,
+noisy minus what AgentPex fails, and noisy minus exactly the injected traces (oracle).
+
+**Run it all on one EC2 `g6e.xlarge` (~4-5 h, ~$8-9 for both tasks):** set up with `--vllm` as for Job 2, then
+```bash
+bash scripts/ec2_setup.sh --vllm
+SHUTDOWN_WHEN_DONE=1 bash scripts/run_job.sh noise     # NOISE_TASKS=spam for spam only (~half the time)
+```
+Order per run: the `noisy` and `noisy_oracle` students (both tasks), then AgentPex on the noisy traces, then the
+`noisy_agentpex` students. Resumable like the other jobs. Results go to the branch `results/noise-<name>`:
+`results/noise_{spam,triage}.json` (accuracy per setup and what AgentPex catches per corruption kind),
+`results/cache/N_*.pkl` and `data/*_noisy_agentpex*`. Open a pull request when done.
+On a `g5.xlarge`, add `AGENTPEX_MODEL=Qwen/Qwen2.5-14B-Instruct-AWQ` (as for Job 2).
 
 ## After all jobs are merged (Gege)
 
