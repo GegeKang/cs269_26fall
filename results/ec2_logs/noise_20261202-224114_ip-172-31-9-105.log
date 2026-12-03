@@ -138,3 +138,6 @@ Saved forbidden_edges.json
 Analysis generation completed successfully
 Saved shared_state.json
 analysis done: /home/ubuntu/cs269_26fall/agentpex_run/triage_noisy/artifacts/triage_noisy_traces-6e65741a-1796259918
+[save] committed to results/noise-angelia-cao
+[save] pushed to origin/results/noise-angelia-cao
+triage_noisy augmented: 1000
