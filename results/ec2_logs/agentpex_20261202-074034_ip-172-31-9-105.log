@@ -1,0 +1,25 @@
+job agentpex on branch results/agentpex-angelia-cao, log results/ec2_logs/agentpex_20261202-074034_ip-172-31-9-105.log
+vLLM failed:
+[1;36m(APIServer pid=2509)[0;0m     return cls(
+[1;36m(APIServer pid=2509)[0;0m            ^^^^
+[1;36m(APIServer pid=2509)[0;0m   File "/home/ubuntu/cs269_26fall/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/async_llm.py", line 134, in __init__
+[1;36m(APIServer pid=2509)[0;0m     self.engine_core = EngineCoreClient.make_async_mp_client(
+[1;36m(APIServer pid=2509)[0;0m                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(APIServer pid=2509)[0;0m   File "/home/ubuntu/cs269_26fall/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 102, in make_async_mp_client
+[1;36m(APIServer pid=2509)[0;0m     return AsyncMPClient(*client_args)
+[1;36m(APIServer pid=2509)[0;0m            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(APIServer pid=2509)[0;0m   File "/home/ubuntu/cs269_26fall/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 769, in __init__
+[1;36m(APIServer pid=2509)[0;0m     super().__init__(
+[1;36m(APIServer pid=2509)[0;0m   File "/home/ubuntu/cs269_26fall/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/core_client.py", line 448, in __init__
+[1;36m(APIServer pid=2509)[0;0m     with launch_core_engines(vllm_config, executor_class,
+[1;36m(APIServer pid=2509)[0;0m          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(APIServer pid=2509)[0;0m   File "/home/ubuntu/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 144, in __exit__
+[1;36m(APIServer pid=2509)[0;0m     next(self.gen)
+[1;36m(APIServer pid=2509)[0;0m   File "/home/ubuntu/cs269_26fall/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 732, in launch_core_engines
+[1;36m(APIServer pid=2509)[0;0m     wait_for_engine_startup(
+[1;36m(APIServer pid=2509)[0;0m   File "/home/ubuntu/cs269_26fall/.venv-vllm/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+[1;36m(APIServer pid=2509)[0;0m     raise RuntimeError("Engine core initialization failed. "
+[1;36m(APIServer pid=2509)[0;0m RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+job agentpex finished with exit status 1; saving results
+[save] committed to results/agentpex-angelia-cao
+[save] pushed to origin/results/agentpex-angelia-cao

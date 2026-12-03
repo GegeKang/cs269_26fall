@@ -1,0 +1,1 @@
+{"model": "Qwen/Qwen2.5-32B-Instruct-AWQ", "gpu_name": "NVIDIA L40S", "n_gpus": 1, "wall_seconds": 8705, "gpu_hours": 2.4181}

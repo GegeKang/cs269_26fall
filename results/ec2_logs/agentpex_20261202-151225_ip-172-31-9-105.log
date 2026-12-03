@@ -1,0 +1,190 @@
+job agentpex on branch results/agentpex-angelia-cao, log results/ec2_logs/agentpex_20261202-151225_ip-172-31-9-105.log
+vLLM ready (Qwen/Qwen2.5-32B-Instruct-AWQ on 1 GPU)
+triage augmented: 1500
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_424.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_389.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_066.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_800.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_061.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_525.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_727.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_217.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_289.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_702.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_463.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_067.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_251.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_470.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_533.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_188.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_847.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_324.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_027.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_838.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_530.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_032.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_042.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_783.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_710.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_107.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_773.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_570.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_872.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_442.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_405.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_964.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_992.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_104.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_748.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_221.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_386.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_670.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_022.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_391.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_562.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_260.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_623.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_869.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_224.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_991.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_601.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_644.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_167.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_354.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_304.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_231.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_428.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_359.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_247.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_712.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_995.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_832.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_755.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_624.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_406.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_413.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_580.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_768.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_654.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_961.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_747.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_101.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_741.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_235.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_671.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_034.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_887.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_198.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_314.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_487.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_955.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_446.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_213.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_169.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_361.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_780.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_138.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_249.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_706.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_160.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_193.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_162.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_789.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_754.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_948.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_483.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_673.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_132.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_825.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_392.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_951.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_788.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_165.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_474.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_363.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_908.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_288.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_432.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_801.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_390.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_003.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_950.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_501.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_992.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_280.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_461.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_949.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_919.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_065.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_863.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_320.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_882.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_015.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_726.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_493.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_077.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_881.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_294.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_978.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_604.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151334_755.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_333.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151335_368.json
+skipping unreadable eval file: /home/ubuntu/cs269_26fall/agentpex_run/agentpex/artifacts/imported/small-branch/test_eval_20261202_151336_114.json
+collected 939 / 1500 evaluated traces -> /home/ubuntu/cs269_26fall/data/triage_agentpex.jsonl
+triage done: 939 traces scored
+Loaded 1500 traces from /home/ubuntu/cs269_26fall/data/agentpex/spam_traces.json
+Created artifact directory: artifacts/spam_traces-d451bd78-1796224417
+Generating analysis files...
+Executing technique: output_specification
+  Setting shared state for output_specification
+  Generating intermediate data for output_specification
+[96m🔄 Generating output specification rules...[0m
+[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m                                               [92m✓ Generated 3 output specification rules[0m
+[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m                                         [96m🔄 Generating output specification rules...[0m
+[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m                                               [92m✓ Generated 3 output specification rules[0m
+[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m                                         [96m🔄 Generating output specification rules...[0m
+[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m                                               [92m✓ Generated 2 output specification rules[0m
+[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m                                           Completed output_specification
+Technique 'output_specification' completed (artifact-only technique)
+Executing technique: transition_spec
+  Setting shared state for transition_spec
+  Generating intermediate data for transition_spec
+Analyzing system prompt and tools for explicit transition constraints...
+[96m⠋ Analyzing system for explicit transition constraints...[0m[96m⠙ Analyzing system for explicit transition constraints...[0m[96m⠹ Analyzing system for explicit transition constraints...[0m                                                              No explicit transition constraints found in system
+[96m⠋ Validating transition specs...[0m[96m⠙ Validating transition specs...[0m[96m⠹ Validating transition specs...[0m[96m⠸ Validating transition specs...[0m[96m⠼ Validating transition specs...[0m[96m⠴ Validating transition specs...[0m[96m⠦ Validating transition specs...[0m[96m⠧ Validating transition specs...[0m[96m⠇ Validating transition specs...[0m[96m⠏ Validating transition specs...[0m[96m⠋ Validating transition specs...[0m[96m⠙ Validating transition specs...[0m[96m⠹ Validating transition specs...[0m[96m⠸ Validating transition specs...[0m[96m⠼ Validating transition specs...[0m[96m⠴ Validating transition specs...[0m[96m⠦ Validating transition specs...[0m[96m⠧ Validating transition specs...[0m[96m⠇ Validating transition specs...[0m[96m⠏ Validating transition specs...[0m[96m⠋ Validating transition specs...[0m                                     No transition specs to invert
+Inverse transition specs saved to artifacts/spam_traces-d451bd78-1796224417/inverse_transition_specs.json
+  Completed transition_spec
+Technique 'transition_spec' completed (artifact-only technique)
+Executing technique: forbidden_edges
+  Setting shared state for forbidden_edges
+  Generating intermediate data for forbidden_edges
+Analyzing system prompt and tools for forbidden edges...
+[96m⠋ Analyzing system for forbidden tool edges...[0m[96m⠙ Analyzing system for forbidden tool edges...[0m[96m⠹ Analyzing system for forbidden tool edges...[0m                                                   No forbidden edges found in system - all tool transitions are allowed
+[96m⠋ Validating forbidden edges...[0m[96m⠙ Validating forbidden edges...[0m[96m⠹ Validating forbidden edges...[0m[96m⠸ Validating forbidden edges...[0m[96m⠼ Validating forbidden edges...[0m[96m⠴ Validating forbidden edges...[0m[96m⠦ Validating forbidden edges...[0m[96m⠧ Validating forbidden edges...[0m[96m⠇ Validating forbidden edges...[0m[96m⠏ Validating forbidden edges...[0m[96m⠋ Validating forbidden edges...[0m[96m⠙ Validating forbidden edges...[0m[96m⠹ Validating forbidden edges...[0m[96m⠸ Validating forbidden edges...[0m[96m⠼ Validating forbidden edges...[0m[96m⠴ Validating forbidden edges...[0m[96m⠦ Validating forbidden edges...[0m[96m⠧ Validating forbidden edges...[0m[96m⠇ Validating forbidden edges...[0m[96m⠏ Validating forbidden edges...[0m                                      Completed forbidden_edges
+Technique 'forbidden_edges' completed (artifact-only technique)
+Saved system_prompt.json
+Saved tools.json
+Saved artifact_dir.json
+Saved output_specification.json
+Saved transition_specs.json
+Saved inverse_transition_specs.json
+Saved forbidden_edges.json
+Analysis generation completed successfully
+Saved shared_state.json
+analysis done: /home/ubuntu/cs269_26fall/agentpex_run/spam/artifacts/spam_traces-d451bd78-1796224417
+[save] committed to results/agentpex-angelia-cao
+[save] pushed to origin/results/agentpex-angelia-cao
+spam augmented: 1500
+[save] committed to results/agentpex-angelia-cao
+[save] pushed to origin/results/agentpex-angelia-cao
+[save] committed to results/agentpex-angelia-cao
+[save] pushed to origin/results/agentpex-angelia-cao
+[save] committed to results/agentpex-angelia-cao
+[save] pushed to origin/results/agentpex-angelia-cao
+collected 1500 / 1500 evaluated traces -> /home/ubuntu/cs269_26fall/data/spam_agentpex.jsonl
+spam done: 1500 traces scored
+job agentpex done
+job agentpex finished with exit status 0; saving results
+[save] committed to results/agentpex-angelia-cao
+[save] pushed to origin/results/agentpex-angelia-cao

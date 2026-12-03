@@ -1,0 +1,5 @@
+job agentpex on branch results/agentpex-angelia-cao, log results/ec2_logs/agentpex_20261202-042423_ip-172-31-9-105.log
+filter/agentpex_full.sh: line 28: uv: command not found
+job agentpex finished with exit status 127; saving results
+[save] committed to results/agentpex-angelia-cao
+[save] pushed to origin/results/agentpex-angelia-cao
