@@ -27,10 +27,21 @@
    "n_train_pool": 700,
    "accuracy": 0.879
   },
+  "noisy_agentpex": {
+   "n_train_pool": 292,
+   "accuracy": 0.754
+  },
   "noisy_labels": {
    "n_train_pool": 1000,
    "accuracy": 0.854
   }
  },
- "agentpex_filter": null
+ "agentpex_filter": {
+  "recall_flip_label": 0.89,
+  "recall_swap_trace": 0.99,
+  "recall_spec_violation": 0.77,
+  "recall_all": 0.8833333333333333,
+  "false_drop_clean": 0.6328571428571429,
+  "unscored": 0
+ }
 }

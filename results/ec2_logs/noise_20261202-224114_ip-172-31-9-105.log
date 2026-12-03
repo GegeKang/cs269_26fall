@@ -145,3 +145,47 @@ triage_noisy augmented: 1000
 [save] pushed to origin/results/noise-angelia-cao
 [save] committed to results/noise-angelia-cao
 [save] pushed to origin/results/noise-angelia-cao
+[save] committed to results/noise-angelia-cao
+[save] pushed to origin/results/noise-angelia-cao
+collected 1000 / 1000 evaluated traces -> /home/ubuntu/cs269_26fall/data/triage_noisy_agentpex.jsonl (0 missing, 0 unreadable files)
+triage_noisy done: 1000 traces scored
+[N] spam noisy           trained on 1000
+[N] spam noisy_oracle    trained on 700
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 4238.90it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[N] spam noisy_agentpex  trained on 305
+[N] spam noisy_labels    trained on 1000
+
+spam: Counter({'spec_violation': 100, 'swap_trace': 100, 'flip_label': 100}) injected into the first 1000 traces
+| Setup | Traces used | Accuracy (last 1,000 calls) |
+| --- | --- | --- |
+| clean | 1000 | 97.8% |
+| clean_labels | 1000 | 96.9% |
+| noisy | 1000 | 96.0% |
+| noisy_oracle | 700 | 95.6% |
+| noisy_agentpex | 305 | 94.9% |
+| noisy_labels | 1000 | 94.3% |
+
+AgentPex on the noisy traces: {'recall_flip_label': 0.93, 'recall_swap_trace': 0.98, 'recall_spec_violation': 0.95, 'recall_all': 0.953, 'false_drop_clean': 0.584, 'unscored': 0}
+-> /home/ubuntu/cs269_26fall/results/noise_spam.json
+[N] triage noisy           trained on 1000
+[N] triage noisy_oracle    trained on 700
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 4272.30it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[N] triage noisy_agentpex  trained on 292
+[N] triage noisy_labels    trained on 1000
+
+triage: Counter({'spec_violation': 100, 'swap_trace': 100, 'flip_label': 100}) injected into the first 1000 traces
+| Setup | Traces used | Accuracy (last 1,000 calls) |
+| --- | --- | --- |
+| clean | 1000 | 86.6% |
+| clean_labels | 1000 | 84.6% |
+| noisy | 1000 | 84.2% |
+| noisy_oracle | 700 | 87.9% |
+| noisy_agentpex | 292 | 75.4% |
+| noisy_labels | 1000 | 85.4% |
+
+AgentPex on the noisy traces: {'recall_flip_label': 0.89, 'recall_swap_trace': 0.99, 'recall_spec_violation': 0.77, 'recall_all': 0.883, 'false_drop_clean': 0.633, 'unscored': 0}
+-> /home/ubuntu/cs269_26fall/results/noise_triage.json
+job noise done
+job noise finished with exit status 0; saving results
