@@ -89,3 +89,6 @@ Saved shared_state.json
 analysis done: /home/ubuntu/cs269_26fall/agentpex_run/spam_noisy/artifacts/spam_noisy_traces-d451bd78-1796252959
 [save] committed to results/noise-angelia-cao
 [save] pushed to origin/results/noise-angelia-cao
+[save] committed to results/noise-angelia-cao
+[save] pushed to origin/results/noise-angelia-cao
+spam_noisy augmented: 1000
