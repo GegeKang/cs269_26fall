@@ -43,6 +43,8 @@ class TaskLog:
     agentpex_pass: np.ndarray = None
     agentpex_cost: np.ndarray = None    # GPU time of the local AgentPex model, priced per trace
     labels: tuple = ()
+    agentpex_meta: dict = None          # model and GPU of the AgentPex run (data/{task}_agentpex_meta.json)
+    agentpex_cost_recorded: bool = True # False when the saved GPU time cannot cover the scored traces
 
     def traces(self, idx) -> list[dict]:
         return [{"email": self.emails[i], "label": self.labels[self.teacher[i]], "reasoning": self.reasoning[i],
@@ -59,11 +61,14 @@ def load_task(task: str) -> TaskLog:
     apx = {r["id"]: r for r in read_jsonl(DATA_DIR / f"{task}_agentpex.jsonl")}
     apx_meta = DATA_DIR / f"{task}_agentpex_meta.json"
     # AgentPex runs on our own GPUs: price its wall-clock GPU time (n_gpus x hours) per evaluated trace
-    apx_cost_each = 0.0
+    apx_cost_each, m, recorded = 0.0, None, True
     if apx_meta.exists() and apx:
         import json as _json
         m = _json.loads(apx_meta.read_text())
         apx_cost_each = m["gpu_hours"] * 3600 * gpu_price_per_second(m.get("gpu_name")) / max(1, len(apx))
+        # An LLM judge needs well over 0.5 s per trace. Less than that means the saved time covers only part of
+        # the run (triage: the meta file kept only the last 12 s restart), so the cost is unknown, not ~0.
+        recorded = m["gpu_hours"] * 3600 >= 0.5 * len(apx)
     stream = [r for r in stream if r["id"] in tr]  # (all ids, once labelling is complete)
     # Labels-only teacher cost, measured on a subset: ratio vs. the same calls with reasoning
     lo_ids = [r["id"] for r in lo if r["id"] in tr]
@@ -84,6 +89,8 @@ def load_task(task: str) -> TaskLog:
         agentpex_pass=np.array([apx[r["id"]]["agentpex_scores"].get("aggregation_eval", 100) >= AGENTPEX_PASS if r["id"] in apx else True for r in stream]),
         agentpex_cost=np.array([apx_cost_each if r["id"] in apx else 0.0 for r in stream]),
         labels=labels,
+        agentpex_meta=m,
+        agentpex_cost_recorded=recorded,
     )
 
 

@@ -21,7 +21,8 @@
     "student_seconds_per_call": {
       "labels": 0.0405680633460482,
       "labels_reasoning": 0.04128501039619247,
-      "filtered": 0.042634802684187886
+      "filtered": 0.042634802684187886,
+      "filtered_agentpex": 0.05526089126651641
     },
     "sample_efficiency": {
       "labels@10": {
@@ -31,7 +32,7 @@
         "accuracy_vs_gt": 0.874,
         "agreement_with_teacher": 0.867,
         "ece": 0.12261510139703745,
-        "aurc": 0.0867690041992686,
+        "aurc": 0.11116198293453751,
         "temperature": 0.05000000000000001,
         "train_seconds": 29.711199865676463,
         "train_cost_usd": 0.056781404187737236,
@@ -77,7 +78,7 @@
         "accuracy_vs_gt": 0.952,
         "agreement_with_teacher": 0.949,
         "ece": 0.04788348919153209,
-        "aurc": 0.03659743568014467,
+        "aurc": 0.05969891570890627,
         "temperature": 0.05000000000000001,
         "train_seconds": 28.903941597789526,
         "train_cost_usd": 0.055238643942442205,
@@ -169,7 +170,7 @@
         "accuracy_vs_gt": 0.905,
         "agreement_with_teacher": 0.9,
         "ece": 0.09582999330759058,
-        "aurc": 0.08033317996372255,
+        "aurc": 0.0830341092461424,
         "temperature": 0.05000000000000001,
         "train_seconds": 56.64543673489243,
         "train_cost_usd": 0.10825572353779442,
@@ -307,7 +308,7 @@
         "accuracy_vs_gt": 0.905,
         "agreement_with_teacher": 0.9,
         "ece": 0.0958306064009667,
-        "aurc": 0.08033317996372255,
+        "aurc": 0.0830341092461424,
         "temperature": 0.05000000000000001,
         "train_seconds": 56.01001339778304,
         "train_cost_usd": 0.10704135893798536,
@@ -438,12 +439,150 @@
           }
         }
       },
+      "filtered_agentpex@10": {
+        "setup": "filtered_agentpex",
+        "n": 10,
+        "n_train": 6,
+        "accuracy_vs_gt": 0.904,
+        "agreement_with_teacher": 0.895,
+        "ece": 0.0953303340077401,
+        "aurc": 0.10395047888252473,
+        "temperature": 0.05000000000000001,
+        "train_seconds": 60.85618084399903,
+        "train_cost_usd": 0.03145926459741172,
+        "gpu_name": "NVIDIA L40S",
+        "single_call_seconds": 0.055816957100129606,
+        "tau_sweep": {
+          "0.6": {
+            "coverage": 1.0,
+            "accuracy_answered": 0.904,
+            "accuracy_with_fallback": 0.904
+          },
+          "0.7": {
+            "coverage": 0.997,
+            "accuracy_answered": 0.9067201604814443,
+            "accuracy_with_fallback": 0.907
+          },
+          "0.8": {
+            "coverage": 0.996,
+            "accuracy_answered": 0.9066265060240963,
+            "accuracy_with_fallback": 0.907
+          },
+          "0.9": {
+            "coverage": 0.995,
+            "accuracy_answered": 0.9065326633165829,
+            "accuracy_with_fallback": 0.907
+          },
+          "0.95": {
+            "coverage": 0.995,
+            "accuracy_answered": 0.9065326633165829,
+            "accuracy_with_fallback": 0.907
+          },
+          "0.99": {
+            "coverage": 0.993,
+            "accuracy_answered": 0.9073514602215509,
+            "accuracy_with_fallback": 0.908
+          }
+        }
+      },
+      "filtered_agentpex@100": {
+        "setup": "filtered_agentpex",
+        "n": 100,
+        "n_train": 63,
+        "accuracy_vs_gt": 0.944,
+        "agreement_with_teacher": 0.941,
+        "ece": 0.04075944709777836,
+        "aurc": 0.008366705662281166,
+        "temperature": 1.3063376127816644,
+        "train_seconds": 59.82899893800641,
+        "train_cost_usd": 0.03092826861767498,
+        "gpu_name": "NVIDIA L40S",
+        "single_call_seconds": 0.05526089126651641,
+        "tau_sweep": {
+          "0.6": {
+            "coverage": 0.993,
+            "accuracy_answered": 0.9476334340382678,
+            "accuracy_with_fallback": 0.947
+          },
+          "0.7": {
+            "coverage": 0.977,
+            "accuracy_answered": 0.9508700102354145,
+            "accuracy_with_fallback": 0.95
+          },
+          "0.8": {
+            "coverage": 0.965,
+            "accuracy_answered": 0.9564766839378238,
+            "accuracy_with_fallback": 0.954
+          },
+          "0.9": {
+            "coverage": 0.943,
+            "accuracy_answered": 0.9618239660657476,
+            "accuracy_with_fallback": 0.958
+          },
+          "0.95": {
+            "coverage": 0.914,
+            "accuracy_answered": 0.9682713347921226,
+            "accuracy_with_fallback": 0.964
+          },
+          "0.99": {
+            "coverage": 0.877,
+            "accuracy_answered": 0.9783352337514253,
+            "accuracy_with_fallback": 0.971
+          }
+        }
+      },
+      "filtered_agentpex@1000": {
+        "setup": "filtered_agentpex",
+        "n": 1000,
+        "n_train": 654,
+        "accuracy_vs_gt": 0.971,
+        "agreement_with_teacher": 0.97,
+        "ece": 0.009229597330093375,
+        "aurc": 0.0018723079418543566,
+        "temperature": 2.707935689039737,
+        "train_seconds": 195.04152344299655,
+        "train_cost_usd": 0.10082563197983793,
+        "gpu_name": "NVIDIA L40S",
+        "single_call_seconds": 0.05514359513351034,
+        "tau_sweep": {
+          "0.6": {
+            "coverage": 0.989,
+            "accuracy_answered": 0.9777553083923155,
+            "accuracy_with_fallback": 0.973
+          },
+          "0.7": {
+            "coverage": 0.975,
+            "accuracy_answered": 0.9815384615384616,
+            "accuracy_with_fallback": 0.974
+          },
+          "0.8": {
+            "coverage": 0.952,
+            "accuracy_answered": 0.9894957983193278,
+            "accuracy_with_fallback": 0.98
+          },
+          "0.9": {
+            "coverage": 0.923,
+            "accuracy_answered": 0.991332611050921,
+            "accuracy_with_fallback": 0.981
+          },
+          "0.95": {
+            "coverage": 0.897,
+            "accuracy_answered": 0.9933110367892977,
+            "accuracy_with_fallback": 0.981
+          },
+          "0.99": {
+            "coverage": 0.786,
+            "accuracy_answered": 0.9987277353689568,
+            "accuracy_with_fallback": 0.982
+          }
+        }
+      },
       "logreg@10": {
         "setup": "logreg",
         "n": 10,
         "accuracy_vs_gt": 0.871,
         "agreement_with_teacher": 0.868,
-        "ece": 0.2638865391612053,
+        "ece": 0.26388653975725174,
         "aurc": 0.03384845288244595
       },
       "logreg@100": {
@@ -451,7 +590,7 @@
         "n": 100,
         "accuracy_vs_gt": 0.929,
         "agreement_with_teacher": 0.924,
-        "ece": 0.13419776022434235,
+        "ece": 0.1341977617144585,
         "aurc": 0.010163764565562639
       },
       "logreg@1000": {
@@ -459,7 +598,7 @@
         "n": 1000,
         "accuracy_vs_gt": 0.961,
         "agreement_with_teacher": 0.956,
-        "ece": 0.040032790839672115,
+        "ece": 0.04003286886215207,
         "aurc": 0.004078864851150279
       }
     },
@@ -481,7 +620,8 @@
         "student_accuracy_when_answering": null,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": null
+        "empirical_break_even_calls": null,
+        "cost_known": true
       },
       {
         "name": "exact_cache",
@@ -500,7 +640,8 @@
         "student_accuracy_when_answering": null,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": null
+        "empirical_break_even_calls": null,
+        "cost_known": true
       },
       {
         "name": "semantic_cache@0.9",
@@ -519,13 +660,14 @@
         "student_accuracy_when_answering": 0.996078431372549,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 940
+        "empirical_break_even_calls": 940,
+        "cost_known": true
       },
       {
         "name": "logreg@0.9",
-        "total_cost_usd": 1.6824530150772987,
+        "total_cost_usd": 1.682538246591001,
         "always_llm_cost_usd": 3.6954537559174354,
-        "savings_pct": 54.4723564086486,
+        "savings_pct": 54.470050020331186,
         "accuracy_vs_gt": 0.98,
         "agreement_with_teacher": 0.996,
         "escalation_rate_after_first_compile": 0.4123745819397993,
@@ -536,12 +678,13 @@
         "median_latency_last_1000_s": 0.028621031660004518,
         "student_answered": 1757,
         "student_accuracy_when_answering": 0.9954467842914058,
-        "train_cost_usd": 1.9517059749664946e-05,
+        "train_cost_usd": 0.00010474857345171686,
         "n_compiles": 6,
         "empirical_break_even_calls": 116,
-        "formula_break_even_calls": 19.310539868015148,
+        "cost_known": true,
+        "formula_break_even_calls": 19.437912760939597,
         "c_student_usd": 5.469797161689752e-05,
-        "ece_on_answered": 0.028293961649532684
+        "ece_on_answered": 0.028293963786750975
       },
       {
         "name": "decider@0.9",
@@ -561,6 +704,7 @@
         "train_cost_usd": 0.0,
         "n_compiles": 0,
         "empirical_break_even_calls": 1,
+        "cost_known": true,
         "ece_on_answered": 0.03400066188637618
       },
       {
@@ -581,6 +725,7 @@
         "train_cost_usd": 0.4655276276805748,
         "n_compiles": 6,
         "empirical_break_even_calls": 204,
+        "cost_known": true,
         "formula_break_even_calls": 688.5601267901146,
         "c_student_usd": 7.753007661689211e-05,
         "ece_on_answered": 0.013978831628667976
@@ -603,6 +748,7 @@
         "train_cost_usd": 0.785361288423919,
         "n_compiles": 6,
         "empirical_break_even_calls": 406,
+        "cost_known": true,
         "formula_break_even_calls": 820.5995365056099,
         "c_student_usd": 7.890024209050116e-05,
         "ece_on_answered": 0.0028522917641079504
@@ -625,9 +771,33 @@
         "train_cost_usd": 0.8402444440214584,
         "n_compiles": 6,
         "empirical_break_even_calls": 1531,
+        "cost_known": true,
         "formula_break_even_calls": 979.662447137357,
         "c_student_usd": 8.147984512978127e-05,
         "ece_on_answered": 1.4683106355217745e-05
+      },
+      {
+        "name": "t5_filtered_agentpex@0.9",
+        "total_cost_usd": 5.527968744183373,
+        "always_llm_cost_usd": 3.6954537559174354,
+        "savings_pct": -49.588362060588054,
+        "accuracy_vs_gt": 0.98,
+        "agreement_with_teacher": 0.9953333333333333,
+        "escalation_rate_after_first_compile": 0.0845,
+        "escalation_rate_last_1000": 0.073,
+        "accuracy_vs_gt_last_1000": 0.985,
+        "mean_latency_s": 2.645770927511011,
+        "mean_latency_last_1000_s": 0.5380958912665165,
+        "median_latency_last_1000_s": 0.05526089126651641,
+        "student_answered": 1831,
+        "student_accuracy_when_answering": 0.9945385035499726,
+        "train_cost_usd": 0.49158802844556354,
+        "n_compiles": 6,
+        "empirical_break_even_calls": null,
+        "cost_known": true,
+        "formula_break_even_calls": 3661.4884627001957,
+        "c_student_usd": 2.8566810735274176e-05,
+        "ece_on_answered": 0.0018921043624127165
       }
     ],
     "sweeps": [
@@ -648,7 +818,8 @@
         "student_accuracy_when_answering": 0.9923273657289002,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 437
+        "empirical_break_even_calls": 437,
+        "cost_known": true
       },
       {
         "name": "semantic_cache@0.85",
@@ -667,7 +838,8 @@
         "student_accuracy_when_answering": 0.9968253968253968,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 611
+        "empirical_break_even_calls": 611,
+        "cost_known": true
       },
       {
         "name": "semantic_cache@0.9",
@@ -686,7 +858,8 @@
         "student_accuracy_when_answering": 0.996078431372549,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 940
+        "empirical_break_even_calls": 940,
+        "cost_known": true
       },
       {
         "name": "semantic_cache@0.95",
@@ -705,13 +878,14 @@
         "student_accuracy_when_answering": 0.994413407821229,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 1559
+        "empirical_break_even_calls": 1559,
+        "cost_known": true
       },
       {
         "name": "logreg@0.6",
-        "total_cost_usd": 0.5072179156543262,
+        "total_cost_usd": 0.5072701357908853,
         "always_llm_cost_usd": 3.6954537559174354,
-        "savings_pct": 86.27454301539747,
+        "savings_pct": 86.27312992406935,
         "accuracy_vs_gt": 0.966,
         "agreement_with_teacher": 0.97,
         "escalation_rate_after_first_compile": 0.09163879598662207,
@@ -722,17 +896,18 @@
         "median_latency_last_1000_s": 0.028621031660004518,
         "student_answered": 2716,
         "student_accuracy_when_answering": 0.9709131075110456,
-        "train_cost_usd": 1.4165556898418193e-05,
+        "train_cost_usd": 6.638569345749501e-05,
         "n_compiles": 6,
         "empirical_break_even_calls": 11,
-        "formula_break_even_calls": 12.136657340075423,
+        "cost_known": true,
+        "formula_break_even_calls": 12.185725456808504,
         "c_student_usd": 5.4697971616897536e-05
       },
       {
         "name": "logreg@0.7",
-        "total_cost_usd": 0.763589026609062,
+        "total_cost_usd": 0.7636481104569667,
         "always_llm_cost_usd": 3.6954537559174354,
-        "savings_pct": 79.33706989604872,
+        "savings_pct": 79.33547107079458,
         "accuracy_vs_gt": 0.976,
         "agreement_with_teacher": 0.9833333333333333,
         "escalation_rate_after_first_compile": 0.16120401337792642,
@@ -743,17 +918,18 @@
         "median_latency_last_1000_s": 0.028621031660004518,
         "student_answered": 2508,
         "student_accuracy_when_answering": 0.9852472089314195,
-        "train_cost_usd": 1.4893925294745712e-05,
+        "train_cost_usd": 7.397777319937531e-05,
         "n_compiles": 6,
         "empirical_break_even_calls": 59,
-        "formula_break_even_calls": 13.200213871168877,
+        "cost_known": true,
+        "formula_break_even_calls": 13.26059309773009,
         "c_student_usd": 5.469797161689752e-05
       },
       {
         "name": "logreg@0.8",
-        "total_cost_usd": 1.110204101921072,
+        "total_cost_usd": 1.1102723806312207,
         "always_llm_cost_usd": 3.6954537559174354,
-        "savings_pct": 69.95757015919004,
+        "savings_pct": 69.95572251842226,
         "accuracy_vs_gt": 0.9813333333333333,
         "agreement_with_teacher": 0.992,
         "escalation_rate_after_first_compile": 0.2561872909698997,
@@ -764,17 +940,18 @@
         "median_latency_last_1000_s": 0.028621031660004518,
         "student_answered": 2224,
         "student_accuracy_when_answering": 0.9941546762589928,
-        "train_cost_usd": 1.612054331279877e-05,
+        "train_cost_usd": 8.439925346109601e-05,
         "n_compiles": 6,
         "empirical_break_even_calls": 109,
-        "formula_break_even_calls": 14.994294813677183,
+        "cost_known": true,
+        "formula_break_even_calls": 15.073546392144339,
         "c_student_usd": 5.4697971616897536e-05
       },
       {
         "name": "logreg@0.9",
-        "total_cost_usd": 1.6824530150772987,
+        "total_cost_usd": 1.682538246591001,
         "always_llm_cost_usd": 3.6954537559174354,
-        "savings_pct": 54.4723564086486,
+        "savings_pct": 54.470050020331186,
         "accuracy_vs_gt": 0.98,
         "agreement_with_teacher": 0.996,
         "escalation_rate_after_first_compile": 0.4123745819397993,
@@ -785,17 +962,18 @@
         "median_latency_last_1000_s": 0.028621031660004518,
         "student_answered": 1757,
         "student_accuracy_when_answering": 0.9954467842914058,
-        "train_cost_usd": 1.9517059749664946e-05,
+        "train_cost_usd": 0.00010474857345171686,
         "n_compiles": 6,
         "empirical_break_even_calls": 116,
-        "formula_break_even_calls": 19.310539868015148,
+        "cost_known": true,
+        "formula_break_even_calls": 19.437912760939597,
         "c_student_usd": 5.469797161689752e-05
       },
       {
         "name": "logreg@0.95",
-        "total_cost_usd": 2.209038757616728,
+        "total_cost_usd": 2.2091886102583964,
         "always_llm_cost_usd": 3.6954537559174354,
-        "savings_pct": 40.22280067557465,
+        "savings_pct": 40.21874562167422,
         "accuracy_vs_gt": 0.979,
         "agreement_with_teacher": 0.9983333333333333,
         "escalation_rate_after_first_compile": 0.5548494983277592,
@@ -806,17 +984,18 @@
         "median_latency_last_1000_s": 0.028621031660004518,
         "student_answered": 1331,
         "student_accuracy_when_answering": 0.9954921111945906,
-        "train_cost_usd": 1.926272721870595e-05,
+        "train_cost_usd": 0.00016911536888736817,
         "n_compiles": 6,
         "empirical_break_even_calls": 449,
-        "formula_break_even_calls": 26.175385610924724,
+        "cost_known": true,
+        "formula_break_even_calls": 26.478948330806688,
         "c_student_usd": 5.469797161689754e-05
       },
       {
         "name": "logreg@0.99",
-        "total_cost_usd": 3.0462460250794954,
+        "total_cost_usd": 3.0463872674814936,
         "always_llm_cost_usd": 3.6954537559174354,
-        "savings_pct": 17.567740627206618,
+        "savings_pct": 17.563918568771374,
         "accuracy_vs_gt": 0.979,
         "agreement_with_teacher": 0.9996666666666667,
         "escalation_rate_after_first_compile": 0.7806020066889632,
@@ -827,10 +1006,11 @@
         "median_latency_last_1000_s": 1.7421210316600046,
         "student_answered": 656,
         "student_accuracy_when_answering": 0.9969512195121951,
-        "train_cost_usd": 2.349384691656774e-05,
+        "train_cost_usd": 0.00016473624891498022,
         "n_compiles": 6,
         "empirical_break_even_calls": 1250,
-        "formula_break_even_calls": 59.96284724114332,
+        "cost_known": true,
+        "formula_break_even_calls": 60.61808074808695,
         "c_student_usd": 5.469797161689754e-05
       },
       {
@@ -850,7 +1030,8 @@
         "student_accuracy_when_answering": 0.9140431552882915,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 1
+        "empirical_break_even_calls": 1,
+        "cost_known": true
       },
       {
         "name": "decider@0.7",
@@ -869,7 +1050,8 @@
         "student_accuracy_when_answering": 0.9351043643263757,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 1
+        "empirical_break_even_calls": 1,
+        "cost_known": true
       },
       {
         "name": "decider@0.8",
@@ -888,7 +1070,8 @@
         "student_accuracy_when_answering": 0.9623519458544839,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 1
+        "empirical_break_even_calls": 1,
+        "cost_known": true
       },
       {
         "name": "decider@0.9",
@@ -907,7 +1090,8 @@
         "student_accuracy_when_answering": 0.9856591285162714,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 1
+        "empirical_break_even_calls": 1,
+        "cost_known": true
       },
       {
         "name": "decider@0.95",
@@ -926,7 +1110,8 @@
         "student_accuracy_when_answering": 0.9945750452079566,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 1
+        "empirical_break_even_calls": 1,
+        "cost_known": true
       },
       {
         "name": "decider@0.99",
@@ -945,7 +1130,8 @@
         "student_accuracy_when_answering": null,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": null
+        "empirical_break_even_calls": null,
+        "cost_known": true
       },
       {
         "name": "t5_labels@0.9",
@@ -965,6 +1151,7 @@
         "train_cost_usd": 0.4655276276805748,
         "n_compiles": 6,
         "empirical_break_even_calls": 204,
+        "cost_known": true,
         "formula_break_even_calls": 688.5601267901146,
         "c_student_usd": 7.753007661689211e-05
       },
@@ -986,6 +1173,7 @@
         "train_cost_usd": 0.4533623974728501,
         "n_compiles": 6,
         "empirical_break_even_calls": 205,
+        "cost_known": true,
         "formula_break_even_calls": 680.5205904834896,
         "c_student_usd": 7.753007661689211e-05
       },
@@ -1007,6 +1195,7 @@
         "train_cost_usd": 0.5623668731980853,
         "n_compiles": 6,
         "empirical_break_even_calls": 204,
+        "cost_known": true,
         "formula_break_even_calls": 957.4566737448401,
         "c_student_usd": 7.753007661689212e-05
       },
@@ -1028,6 +1217,7 @@
         "train_cost_usd": 0.785361288423919,
         "n_compiles": 6,
         "empirical_break_even_calls": 406,
+        "cost_known": true,
         "formula_break_even_calls": 820.5995365056099,
         "c_student_usd": 7.890024209050116e-05
       },
@@ -1049,6 +1239,7 @@
         "train_cost_usd": 1.0435791417399627,
         "n_compiles": 6,
         "empirical_break_even_calls": 439,
+        "cost_known": true,
         "formula_break_even_calls": 1135.8304401914818,
         "c_student_usd": 7.890024209050116e-05
       },
@@ -1070,6 +1261,7 @@
         "train_cost_usd": 1.6610449799163058,
         "n_compiles": 6,
         "empirical_break_even_calls": null,
+        "cost_known": true,
         "formula_break_even_calls": 2361.664995193632,
         "c_student_usd": 7.890024209050118e-05
       },
@@ -1091,6 +1283,7 @@
         "train_cost_usd": 0.8402444440214584,
         "n_compiles": 6,
         "empirical_break_even_calls": 1531,
+        "cost_known": true,
         "formula_break_even_calls": 979.662447137357,
         "c_student_usd": 8.147984512978127e-05
       },
@@ -1112,8 +1305,97 @@
         "train_cost_usd": 0.8621530100616316,
         "n_compiles": 6,
         "empirical_break_even_calls": 1266,
+        "cost_known": true,
         "formula_break_even_calls": 1066.547810040671,
         "c_student_usd": 8.147984512978127e-05
+      },
+      {
+        "name": "t5_filtered@0.99",
+        "total_cost_usd": 3.284934014269339,
+        "always_llm_cost_usd": 3.6954537559174354,
+        "savings_pct": 11.108777670150571,
+        "accuracy_vs_gt": 0.98,
+        "agreement_with_teacher": 0.9953333333333333,
+        "escalation_rate_after_first_compile": 0.3582758620689655,
+        "escalation_rate_last_1000": 0.423,
+        "accuracy_vs_gt_last_1000": 0.984,
+        "mean_latency_s": 2.4167849759280484,
+        "mean_latency_last_1000_s": 3.050830802684188,
+        "median_latency_last_1000_s": 0.042634802684187886,
+        "student_answered": 1861,
+        "student_accuracy_when_answering": 0.9951638903815153,
+        "train_cost_usd": 0.30434246339312887,
+        "n_compiles": 6,
+        "empirical_break_even_calls": 2005,
+        "cost_known": true,
+        "formula_break_even_calls": 687.1365274739817,
+        "c_student_usd": 8.147984512978126e-05
+      },
+      {
+        "name": "t5_filtered_agentpex@0.9",
+        "total_cost_usd": 5.527968744183373,
+        "always_llm_cost_usd": 3.6954537559174354,
+        "savings_pct": -49.588362060588054,
+        "accuracy_vs_gt": 0.98,
+        "agreement_with_teacher": 0.9953333333333333,
+        "escalation_rate_after_first_compile": 0.0845,
+        "escalation_rate_last_1000": 0.073,
+        "accuracy_vs_gt_last_1000": 0.985,
+        "mean_latency_s": 2.645770927511011,
+        "mean_latency_last_1000_s": 0.5380958912665165,
+        "median_latency_last_1000_s": 0.05526089126651641,
+        "student_answered": 1831,
+        "student_accuracy_when_answering": 0.9945385035499726,
+        "train_cost_usd": 0.49158802844556354,
+        "n_compiles": 6,
+        "empirical_break_even_calls": null,
+        "cost_known": true,
+        "formula_break_even_calls": 3661.4884627001957,
+        "c_student_usd": 2.8566810735274176e-05
+      },
+      {
+        "name": "t5_filtered_agentpex@0.95",
+        "total_cost_usd": 5.7336046685565245,
+        "always_llm_cost_usd": 3.6954537559174354,
+        "savings_pct": -55.1529270086373,
+        "accuracy_vs_gt": 0.9803333333333333,
+        "agreement_with_teacher": 0.997,
+        "escalation_rate_after_first_compile": 0.123,
+        "escalation_rate_last_1000": 0.095,
+        "accuracy_vs_gt_last_1000": 0.984,
+        "mean_latency_s": 2.780830594177677,
+        "mean_latency_last_1000_s": 0.7331228912665165,
+        "median_latency_last_1000_s": 0.05526089126651641,
+        "student_answered": 1754,
+        "student_accuracy_when_answering": 0.9977194982896237,
+        "train_cost_usd": 0.5135057754187362,
+        "n_compiles": 6,
+        "empirical_break_even_calls": null,
+        "cost_known": true,
+        "formula_break_even_calls": 3842.350576443739,
+        "c_student_usd": 2.8566810735274173e-05
+      },
+      {
+        "name": "t5_filtered_agentpex@0.99",
+        "total_cost_usd": 6.192531344459915,
+        "always_llm_cost_usd": 3.6954537559174354,
+        "savings_pct": -67.57160969864589,
+        "accuracy_vs_gt": 0.98,
+        "agreement_with_teacher": 0.9986666666666667,
+        "escalation_rate_after_first_compile": 0.2165,
+        "escalation_rate_last_1000": 0.196,
+        "accuracy_vs_gt_last_1000": 0.983,
+        "mean_latency_s": 3.126806927511011,
+        "mean_latency_last_1000_s": 1.2954068912665166,
+        "median_latency_last_1000_s": 0.05526089126651641,
+        "student_answered": 1567,
+        "student_accuracy_when_answering": 0.9987236758136566,
+        "train_cost_usd": 0.533181760122191,
+        "n_compiles": 6,
+        "empirical_break_even_calls": null,
+        "cost_known": true,
+        "formula_break_even_calls": 4328.361696807645,
+        "c_student_usd": 2.8566810735274176e-05
       }
     ],
     "stream_unguarded": [
@@ -1135,6 +1417,7 @@
         "train_cost_usd": 0.5405220011896144,
         "n_compiles": 6,
         "empirical_break_even_calls": 109,
+        "cost_known": true,
         "formula_break_even_calls": 628.6612666153328,
         "c_student_usd": 7.753007661689211e-05,
         "tau": 0.9
@@ -1157,6 +1440,7 @@
         "train_cost_usd": 0.49868321728772586,
         "n_compiles": 6,
         "empirical_break_even_calls": 112,
+        "cost_known": true,
         "formula_break_even_calls": 612.0701932249408,
         "c_student_usd": 7.753007661689212e-05,
         "tau": 0.95
@@ -1179,6 +1463,7 @@
         "train_cost_usd": 0.48256282247317334,
         "n_compiles": 6,
         "empirical_break_even_calls": 113,
+        "cost_known": true,
         "formula_break_even_calls": 602.2831375698293,
         "c_student_usd": 7.753007661689211e-05,
         "tau": 0.99
@@ -1201,6 +1486,7 @@
         "train_cost_usd": 0.7423017704086998,
         "n_compiles": 6,
         "empirical_break_even_calls": 202,
+        "cost_known": true,
         "formula_break_even_calls": 633.594428262509,
         "c_student_usd": 7.890024209050116e-05,
         "tau": 0.9
@@ -1223,6 +1509,7 @@
         "train_cost_usd": 0.7443765699250002,
         "n_compiles": 6,
         "empirical_break_even_calls": 203,
+        "cost_known": true,
         "formula_break_even_calls": 635.0519067608066,
         "c_student_usd": 7.890024209050116e-05,
         "tau": 0.95
@@ -1245,6 +1532,7 @@
         "train_cost_usd": 1.2265676934092822,
         "n_compiles": 6,
         "empirical_break_even_calls": 205,
+        "cost_known": true,
         "formula_break_even_calls": 1377.512294038193,
         "c_student_usd": 7.890024209050118e-05,
         "tau": 0.99
@@ -1262,6 +1550,21 @@
         "error_rate_after": 0.01432469304229195,
         "share_discarded": 0.02266666666666667,
         "cost_usd": 2.172149
+      },
+      "agentpex": {
+        "n_checked": 1500,
+        "teacher_errors": 35,
+        "rejected": 253,
+        "rejected_that_were_wrong": 20,
+        "precision_of_rejections": 0.07905138339920949,
+        "recall_of_teacher_errors": 0.5714285714285714,
+        "error_rate_before": 0.023333333333333334,
+        "error_rate_after": 0.012028869286287089,
+        "share_discarded": 0.16866666666666666,
+        "cost_usd": 4.500084099999999,
+        "model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+        "gpu_name": "NVIDIA L40S",
+        "auc_score_detects_error": 0.7419307654802536
       }
     },
     "compiles": {
@@ -1269,37 +1572,37 @@
         {
           "at": 10,
           "n_pool": 10,
-          "train_seconds": 0.0006511249957839027,
+          "train_seconds": 0.0028832999523729086,
           "trusted": true
         },
         {
           "at": 100,
           "n_pool": 100,
-          "train_seconds": 0.0009625829989090562,
+          "train_seconds": 0.004690100031439215,
           "trusted": true
         },
         {
           "at": 1000,
           "n_pool": 770,
-          "train_seconds": 0.0017954169888980687,
+          "train_seconds": 0.009902900026645511,
           "trusted": true
         },
         {
           "at": 1500,
           "n_pool": 909,
-          "train_seconds": 0.0020688329968834296,
+          "train_seconds": 0.010153900017030537,
           "trusted": true
         },
         {
           "at": 2000,
           "n_pool": 1028,
-          "train_seconds": 0.0023567909956909716,
+          "train_seconds": 0.01441020000493154,
           "trusted": true
         },
         {
           "at": 2500,
           "n_pool": 1139,
-          "train_seconds": 0.0023776660091243684,
+          "train_seconds": 0.01276990002952516,
           "trusted": true
         }
       ],
@@ -1470,6 +1773,255 @@
           "n_train": 354,
           "n_holdout": 89
         }
+      ],
+      "t5_filtered_agentpex@0.9": [
+        {
+          "at": 10,
+          "n_pool": 10,
+          "train_seconds": 59.2239222950011,
+          "trusted": false,
+          "temperature": 0.05000000000000001,
+          "n_train": 6,
+          "n_holdout": 2,
+          "gpu_name": "NVIDIA L40S"
+        },
+        {
+          "at": 100,
+          "n_pool": 100,
+          "train_seconds": 58.912778284000524,
+          "trusted": false,
+          "temperature": 1.3063376127816644,
+          "n_train": 63,
+          "n_holdout": 16,
+          "gpu_name": "NVIDIA L40S"
+        },
+        {
+          "at": 1000,
+          "n_pool": 1000,
+          "train_seconds": 194.7434638890045,
+          "trusted": true,
+          "temperature": 2.707935689039737,
+          "n_train": 654,
+          "n_holdout": 163,
+          "gpu_name": "NVIDIA L40S"
+        },
+        {
+          "at": 1500,
+          "n_pool": 1054,
+          "train_seconds": 203.13067401399894,
+          "trusted": true,
+          "temperature": 2.707935689039737,
+          "n_train": 686,
+          "n_holdout": 172,
+          "gpu_name": "NVIDIA L40S"
+        },
+        {
+          "at": 2000,
+          "n_pool": 1096,
+          "train_seconds": 213.61960887000168,
+          "trusted": true,
+          "temperature": 2.4401257918272163,
+          "n_train": 720,
+          "n_holdout": 180,
+          "gpu_name": "NVIDIA L40S"
+        },
+        {
+          "at": 2500,
+          "n_pool": 1128,
+          "train_seconds": 221.31898972699855,
+          "trusted": true,
+          "temperature": 2.90261275804745,
+          "n_train": 746,
+          "n_holdout": 186,
+          "gpu_name": "NVIDIA L40S"
+        }
+      ]
+    },
+    "paired_tests_part_a": [
+      {
+        "only_a_right": 71,
+        "only_b_right": 40,
+        "diff_points": 3.1000000000000028,
+        "p_value": 0.004195534185394854,
+        "a": "labels_reasoning",
+        "b": "labels",
+        "n": 10
+      },
+      {
+        "only_a_right": 0,
+        "only_b_right": 0,
+        "diff_points": 0.0,
+        "p_value": 1.0,
+        "a": "filtered",
+        "b": "labels_reasoning",
+        "n": 10
+      },
+      {
+        "only_a_right": 31,
+        "only_b_right": 32,
+        "diff_points": -0.10000000000000009,
+        "p_value": 1.0,
+        "a": "filtered_agentpex",
+        "b": "labels_reasoning",
+        "n": 10
+      },
+      {
+        "only_a_right": 11,
+        "only_b_right": 33,
+        "diff_points": -2.199999999999991,
+        "p_value": 0.0012600338162656044,
+        "a": "labels_reasoning",
+        "b": "labels",
+        "n": 100
+      },
+      {
+        "only_a_right": 35,
+        "only_b_right": 21,
+        "diff_points": 1.3999999999999901,
+        "p_value": 0.08142681460950621,
+        "a": "filtered",
+        "b": "labels_reasoning",
+        "n": 100
+      },
+      {
+        "only_a_right": 37,
+        "only_b_right": 23,
+        "diff_points": 1.3999999999999901,
+        "p_value": 0.09246098107292373,
+        "a": "filtered_agentpex",
+        "b": "labels_reasoning",
+        "n": 100
+      },
+      {
+        "only_a_right": 20,
+        "only_b_right": 11,
+        "diff_points": 0.9000000000000008,
+        "p_value": 0.14961278438568115,
+        "a": "labels_reasoning",
+        "b": "labels",
+        "n": 1000
+      },
+      {
+        "only_a_right": 5,
+        "only_b_right": 1,
+        "diff_points": 0.40000000000000036,
+        "p_value": 0.21875,
+        "a": "filtered",
+        "b": "labels_reasoning",
+        "n": 1000
+      },
+      {
+        "only_a_right": 8,
+        "only_b_right": 15,
+        "diff_points": -0.7000000000000006,
+        "p_value": 0.21003961563110352,
+        "a": "filtered_agentpex",
+        "b": "labels_reasoning",
+        "n": 1000
+      }
+    ],
+    "noise_experiment": {
+      "task": "spam",
+      "injection": {
+        "rate": 0.3,
+        "n": 1000,
+        "seed": 0,
+        "kinds": {
+          "spec_violation": 100,
+          "swap_trace": 100,
+          "flip_label": 100
+        }
+      },
+      "setups": {
+        "clean": {
+          "n_train_pool": 1000,
+          "accuracy": 0.978
+        },
+        "clean_labels": {
+          "n_train_pool": 1000,
+          "accuracy": 0.969
+        },
+        "noisy": {
+          "n_train_pool": 1000,
+          "accuracy": 0.96
+        },
+        "noisy_oracle": {
+          "n_train_pool": 700,
+          "accuracy": 0.956
+        },
+        "noisy_agentpex": {
+          "n_train_pool": 305,
+          "accuracy": 0.949
+        },
+        "noisy_labels": {
+          "n_train_pool": 1000,
+          "accuracy": 0.943
+        }
+      },
+      "agentpex_filter": {
+        "recall_flip_label": 0.93,
+        "recall_swap_trace": 0.98,
+        "recall_spec_violation": 0.95,
+        "recall_all": 0.9533333333333334,
+        "false_drop_clean": 0.5842857142857143,
+        "unscored": 0
+      },
+      "agentpex_meta": {
+        "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+        "gpu_name": "NVIDIA A10G",
+        "n_gpus": 1,
+        "wall_seconds": 6959,
+        "gpu_hours": 1.9331
+      },
+      "paired_tests": [
+        {
+          "only_a_right": 9,
+          "only_b_right": 27,
+          "diff_points": -1.8000000000000016,
+          "p_value": 0.00393317302223295,
+          "a": "noisy",
+          "b": "clean"
+        },
+        {
+          "only_a_right": 24,
+          "only_b_right": 28,
+          "diff_points": -0.40000000000000036,
+          "p_value": 0.6778086391424605,
+          "a": "noisy_oracle",
+          "b": "noisy"
+        },
+        {
+          "only_a_right": 25,
+          "only_b_right": 36,
+          "diff_points": -1.100000000000001,
+          "p_value": 0.20003136851310316,
+          "a": "noisy_agentpex",
+          "b": "noisy"
+        },
+        {
+          "only_a_right": 34,
+          "only_b_right": 41,
+          "diff_points": -0.7000000000000006,
+          "p_value": 0.48868297090314333,
+          "a": "noisy_agentpex",
+          "b": "noisy_oracle"
+        },
+        {
+          "only_a_right": 22,
+          "only_b_right": 48,
+          "diff_points": -2.6000000000000023,
+          "p_value": 0.002547564898253958,
+          "a": "noisy_labels",
+          "b": "clean_labels"
+        },
+        {
+          "only_a_right": 14,
+          "only_b_right": 31,
+          "diff_points": -1.7000000000000015,
+          "p_value": 0.016094360031274846,
+          "a": "noisy_labels",
+          "b": "noisy"
+        }
       ]
     }
   },
@@ -1503,7 +2055,8 @@
     "student_seconds_per_call": {
       "labels": 0.04023817700023453,
       "labels_reasoning": 0.04126974077274402,
-      "filtered": 0.041622052590052284
+      "filtered": 0.041622052590052284,
+      "filtered_agentpex": 0.054698205333261286
     },
     "sample_efficiency": {
       "labels@10": {
@@ -1513,7 +2066,7 @@
         "accuracy_vs_gt": 0.634,
         "agreement_with_teacher": 0.688,
         "ece": 0.3628958878517151,
-        "aurc": 0.33441306566017714,
+        "aurc": 0.3480908274822151,
         "temperature": 0.05000000000000001,
         "train_seconds": 28.757290146313608,
         "train_cost_usd": 0.054958376724066005,
@@ -1651,7 +2204,7 @@
         "accuracy_vs_gt": 0.639,
         "agreement_with_teacher": 0.703,
         "ece": 0.3597203451395035,
-        "aurc": 0.32653255445587004,
+        "aurc": 0.33756491993469473,
         "temperature": 0.05000000000000001,
         "train_seconds": 55.48212782293558,
         "train_cost_usd": 0.1060325109504991,
@@ -1881,7 +2434,7 @@
         "accuracy_vs_gt": 0.849,
         "agreement_with_teacher": 0.89,
         "ece": 0.121127776414156,
-        "aurc": 0.0767962684610663,
+        "aurc": 0.07065139520741724,
         "temperature": 0.529780089638808,
         "train_seconds": 164.9763513347134,
         "train_cost_usd": 0.31528813810634115,
@@ -1920,12 +2473,150 @@
           }
         }
       },
+      "filtered_agentpex@10": {
+        "setup": "filtered_agentpex",
+        "n": 10,
+        "n_train": 7,
+        "accuracy_vs_gt": 0.658,
+        "agreement_with_teacher": 0.682,
+        "ece": 0.30596623024344455,
+        "aurc": 0.20329370478296876,
+        "temperature": 49.99999999999999,
+        "train_seconds": 58.963579310999194,
+        "train_cost_usd": 0.030480894749380417,
+        "gpu_name": "NVIDIA L40S",
+        "single_call_seconds": 0.05502012536671828,
+        "tau_sweep": {
+          "0.6": {
+            "coverage": 0.0,
+            "accuracy_answered": null,
+            "accuracy_with_fallback": 0.888
+          },
+          "0.7": {
+            "coverage": 0.0,
+            "accuracy_answered": null,
+            "accuracy_with_fallback": 0.888
+          },
+          "0.8": {
+            "coverage": 0.0,
+            "accuracy_answered": null,
+            "accuracy_with_fallback": 0.888
+          },
+          "0.9": {
+            "coverage": 0.0,
+            "accuracy_answered": null,
+            "accuracy_with_fallback": 0.888
+          },
+          "0.95": {
+            "coverage": 0.0,
+            "accuracy_answered": null,
+            "accuracy_with_fallback": 0.888
+          },
+          "0.99": {
+            "coverage": 0.0,
+            "accuracy_answered": null,
+            "accuracy_with_fallback": 0.888
+          }
+        }
+      },
+      "filtered_agentpex@100": {
+        "setup": "filtered_agentpex",
+        "n": 100,
+        "n_train": 66,
+        "accuracy_vs_gt": 0.647,
+        "agreement_with_teacher": 0.666,
+        "ece": 0.12096435436606404,
+        "aurc": 0.24201781874243658,
+        "temperature": 2.1237857762684493,
+        "train_seconds": 58.49366564200318,
+        "train_cost_usd": 0.030237975488824422,
+        "gpu_name": "NVIDIA L40S",
+        "single_call_seconds": 0.054698205333261286,
+        "tau_sweep": {
+          "0.6": {
+            "coverage": 0.807,
+            "accuracy_answered": 0.6951672862453532,
+            "accuracy_with_fallback": 0.723
+          },
+          "0.7": {
+            "coverage": 0.65,
+            "accuracy_answered": 0.7384615384615385,
+            "accuracy_with_fallback": 0.782
+          },
+          "0.8": {
+            "coverage": 0.474,
+            "accuracy_answered": 0.7721518987341772,
+            "accuracy_with_fallback": 0.823
+          },
+          "0.9": {
+            "coverage": 0.291,
+            "accuracy_answered": 0.7972508591065293,
+            "accuracy_with_fallback": 0.855
+          },
+          "0.95": {
+            "coverage": 0.168,
+            "accuracy_answered": 0.8273809523809523,
+            "accuracy_with_fallback": 0.873
+          },
+          "0.99": {
+            "coverage": 0.018,
+            "accuracy_answered": 0.7777777777777778,
+            "accuracy_with_fallback": 0.885
+          }
+        }
+      },
+      "filtered_agentpex@1000": {
+        "setup": "filtered_agentpex",
+        "n": 1000,
+        "n_train": 627,
+        "accuracy_vs_gt": 0.809,
+        "agreement_with_teacher": 0.849,
+        "ece": 0.08891961154341702,
+        "aurc": 0.10850381731265682,
+        "temperature": 2.1237857762684493,
+        "train_seconds": 183.23743681999622,
+        "train_cost_usd": 0.09472357497833693,
+        "gpu_name": "NVIDIA L40S",
+        "single_call_seconds": 0.054853587266795026,
+        "tau_sweep": {
+          "0.6": {
+            "coverage": 0.934,
+            "accuracy_answered": 0.8340471092077087,
+            "accuracy_with_fallback": 0.832
+          },
+          "0.7": {
+            "coverage": 0.868,
+            "accuracy_answered": 0.8467741935483871,
+            "accuracy_with_fallback": 0.84
+          },
+          "0.8": {
+            "coverage": 0.797,
+            "accuracy_answered": 0.8619824341279799,
+            "accuracy_with_fallback": 0.855
+          },
+          "0.9": {
+            "coverage": 0.665,
+            "accuracy_answered": 0.8842105263157894,
+            "accuracy_with_fallback": 0.869
+          },
+          "0.95": {
+            "coverage": 0.532,
+            "accuracy_answered": 0.8947368421052632,
+            "accuracy_with_fallback": 0.874
+          },
+          "0.99": {
+            "coverage": 0.289,
+            "accuracy_answered": 0.9065743944636678,
+            "accuracy_with_fallback": 0.887
+          }
+        }
+      },
       "logreg@10": {
         "setup": "logreg",
         "n": 10,
         "accuracy_vs_gt": 0.562,
         "agreement_with_teacher": 0.613,
-        "ece": 0.07219937470555306,
+        "ece": 0.07219937172532079,
         "aurc": 0.32512791821351394
       },
       "logreg@100": {
@@ -1933,7 +2624,7 @@
         "n": 100,
         "accuracy_vs_gt": 0.666,
         "agreement_with_teacher": 0.712,
-        "ece": 0.048083944886922816,
+        "ece": 0.04808394068479539,
         "aurc": 0.2595584702701946
       },
       "logreg@1000": {
@@ -1941,7 +2632,7 @@
         "n": 1000,
         "accuracy_vs_gt": 0.754,
         "agreement_with_teacher": 0.785,
-        "ece": 0.021623760759830486,
+        "ece": 0.02162383162975312,
         "aurc": 0.13112038906614942
       }
     },
@@ -1963,7 +2654,8 @@
         "student_accuracy_when_answering": null,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": null
+        "empirical_break_even_calls": null,
+        "cost_known": true
       },
       {
         "name": "exact_cache",
@@ -1982,7 +2674,8 @@
         "student_accuracy_when_answering": null,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": null
+        "empirical_break_even_calls": null,
+        "cost_known": true
       },
       {
         "name": "semantic_cache@0.9",
@@ -2001,29 +2694,31 @@
         "student_accuracy_when_answering": 0.7430830039525692,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 155
+        "empirical_break_even_calls": 155,
+        "cost_known": true
       },
       {
         "name": "logreg@0.9",
-        "total_cost_usd": 3.17151352312551,
+        "total_cost_usd": 3.1736716212599476,
         "always_llm_cost_usd": 3.98595667577363,
-        "savings_pct": 20.432814977599968,
+        "savings_pct": 20.3786724389328,
         "accuracy_vs_gt": 0.8873333333333333,
         "agreement_with_teacher": 0.9936666666666667,
         "escalation_rate_after_first_compile": 0.7846153846153846,
         "escalation_rate_last_1000": 0.683,
         "accuracy_vs_gt_last_1000": 0.886,
-        "mean_latency_s": 5.621562742679227,
-        "mean_latency_last_1000_s": 4.773648444159759,
-        "median_latency_last_1000_s": 1.681410444159759,
+        "mean_latency_s": 5.620244409345893,
+        "mean_latency_last_1000_s": 4.76969344415976,
+        "median_latency_last_1000_s": 1.673410444159759,
         "student_answered": 644,
         "student_accuracy_when_answering": 0.9254658385093167,
-        "train_cost_usd": 0.00016611473520687368,
+        "train_cost_usd": 0.0022269900667765694,
         "n_compiles": 6,
         "empirical_break_even_calls": 138,
-        "formula_break_even_calls": 49.80427068824751,
+        "cost_known": true,
+        "formula_break_even_calls": 57.38076568990702,
         "c_student_usd": 1.4162182171984262e-05,
-        "ece_on_answered": 0.02767801192236241
+        "ece_on_answered": 0.027840335269152083
       },
       {
         "name": "decider@0.9",
@@ -2043,6 +2738,7 @@
         "train_cost_usd": 0.0,
         "n_compiles": 0,
         "empirical_break_even_calls": 71,
+        "cost_known": true,
         "ece_on_answered": 0.06944272151898723
       },
       {
@@ -2063,6 +2759,7 @@
         "train_cost_usd": 0.9220433426449282,
         "n_compiles": 6,
         "empirical_break_even_calls": 319,
+        "cost_known": true,
         "formula_break_even_calls": 1775.3280277087283,
         "c_student_usd": 7.689962715600374e-05,
         "ece_on_answered": 0.045418313421513035
@@ -2085,6 +2782,7 @@
         "train_cost_usd": 1.6059944457688677,
         "n_compiles": 6,
         "empirical_break_even_calls": 2896,
+        "cost_known": true,
         "formula_break_even_calls": 2094.1220605917897,
         "c_student_usd": 7.887106014346638e-05,
         "ece_on_answered": 0.062198775392004135
@@ -2107,9 +2805,33 @@
         "train_cost_usd": 1.6736669719270119,
         "n_compiles": 6,
         "empirical_break_even_calls": null,
+        "cost_known": true,
         "formula_break_even_calls": 4476.0270140637285,
         "c_student_usd": 7.95443671720999e-05,
         "ece_on_answered": 0.06152498241774784
+      },
+      {
+        "name": "t5_filtered_agentpex@0.9",
+        "total_cost_usd": null,
+        "always_llm_cost_usd": 3.98595667577363,
+        "savings_pct": null,
+        "accuracy_vs_gt": 0.8893333333333333,
+        "agreement_with_teacher": 0.98,
+        "escalation_rate_after_first_compile": 0.265,
+        "escalation_rate_last_1000": 0.254,
+        "accuracy_vs_gt_last_1000": 0.893,
+        "mean_latency_s": 3.678400136888841,
+        "mean_latency_last_1000_s": 1.939375205333261,
+        "median_latency_last_1000_s": 0.054698205333261286,
+        "student_answered": 1470,
+        "student_accuracy_when_answering": 0.9224489795918367,
+        "train_cost_usd": 0.5230230552357766,
+        "n_compiles": 6,
+        "empirical_break_even_calls": null,
+        "cost_known": false,
+        "formula_break_even_calls": null,
+        "c_student_usd": 2.8275933368110905e-05,
+        "ece_on_answered": 0.054276094225799154
       }
     ],
     "sweeps": [
@@ -2130,7 +2852,8 @@
         "student_accuracy_when_answering": 0.7084664536741214,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 36
+        "empirical_break_even_calls": 36,
+        "cost_known": true
       },
       {
         "name": "semantic_cache@0.85",
@@ -2149,7 +2872,8 @@
         "student_accuracy_when_answering": 0.7327327327327328,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 128
+        "empirical_break_even_calls": 128,
+        "cost_known": true
       },
       {
         "name": "semantic_cache@0.9",
@@ -2168,7 +2892,8 @@
         "student_accuracy_when_answering": 0.7430830039525692,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 155
+        "empirical_break_even_calls": 155,
+        "cost_known": true
       },
       {
         "name": "semantic_cache@0.95",
@@ -2187,118 +2912,124 @@
         "student_accuracy_when_answering": 0.8,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": null
+        "empirical_break_even_calls": null,
+        "cost_known": true
       },
       {
         "name": "logreg@0.6",
-        "total_cost_usd": 1.1810856718941325,
+        "total_cost_usd": 1.173628475107901,
         "always_llm_cost_usd": 3.98595667577363,
-        "savings_pct": 70.36882816432278,
-        "accuracy_vs_gt": 0.8086666666666666,
-        "agreement_with_teacher": 0.8803333333333333,
-        "escalation_rate_after_first_compile": 0.2839464882943144,
-        "escalation_rate_last_1000": 0.183,
-        "accuracy_vs_gt_last_1000": 0.803,
-        "mean_latency_s": 2.092346409345893,
-        "mean_latency_last_1000_s": 1.2588814441597593,
+        "savings_pct": 70.55591491394941,
+        "accuracy_vs_gt": 0.807,
+        "agreement_with_teacher": 0.879,
+        "escalation_rate_after_first_compile": 0.2819397993311037,
+        "escalation_rate_last_1000": 0.179,
+        "accuracy_vs_gt_last_1000": 0.799,
+        "mean_latency_s": 2.0662414093458934,
+        "mean_latency_last_1000_s": 1.1901484441597594,
         "median_latency_last_1000_s": 0.007410444159759209,
-        "student_answered": 2141,
-        "student_accuracy_when_answering": 0.7921531994395142,
-        "train_cost_usd": 9.806723333054429e-05,
+        "student_answered": 2147,
+        "student_accuracy_when_answering": 0.7913367489520261,
+        "train_cost_usd": 0.0005353620399617486,
         "n_compiles": 6,
         "empirical_break_even_calls": 22,
-        "formula_break_even_calls": 14.382012164379956,
-        "c_student_usd": 1.4162182171984265e-05
+        "cost_known": true,
+        "formula_break_even_calls": 14.80647626268249,
+        "c_student_usd": 1.4162182171984264e-05
       },
       {
         "name": "logreg@0.7",
-        "total_cost_usd": 1.752840758664518,
+        "total_cost_usd": 1.7519909010521646,
         "always_llm_cost_usd": 3.98595667577363,
-        "savings_pct": 56.02459080104501,
+        "savings_pct": 56.04591209682121,
         "accuracy_vs_gt": 0.8416666666666667,
         "agreement_with_teacher": 0.928,
-        "escalation_rate_after_first_compile": 0.4280936454849498,
-        "escalation_rate_last_1000": 0.311,
-        "accuracy_vs_gt_last_1000": 0.844,
-        "mean_latency_s": 3.0998694093458936,
-        "mean_latency_last_1000_s": 2.1669334441597594,
+        "escalation_rate_after_first_compile": 0.4277591973244147,
+        "escalation_rate_last_1000": 0.312,
+        "accuracy_vs_gt_last_1000": 0.845,
+        "mean_latency_s": 3.0999364093458937,
+        "mean_latency_last_1000_s": 2.1729744441597596,
         "median_latency_last_1000_s": 0.007410444159759209,
-        "student_answered": 1710,
-        "student_accuracy_when_answering": 0.8350877192982457,
-        "train_cost_usd": 0.00012554964942585988,
+        "student_answered": 1711,
+        "student_accuracy_when_answering": 0.8351841028638223,
+        "train_cost_usd": 0.0007340340800893803,
         "n_compiles": 6,
         "empirical_break_even_calls": 104,
-        "formula_break_even_calls": 18.112650362046683,
+        "cost_known": true,
+        "formula_break_even_calls": 18.917365694707,
         "c_student_usd": 1.4162182171984267e-05
       },
       {
         "name": "logreg@0.8",
-        "total_cost_usd": 2.475942073170972,
+        "total_cost_usd": 2.4772863001618317,
         "always_llm_cost_usd": 3.98595667577363,
-        "savings_pct": 37.88336716704481,
+        "savings_pct": 37.84964309274591,
         "accuracy_vs_gt": 0.8723333333333333,
         "agreement_with_teacher": 0.9703333333333334,
         "escalation_rate_after_first_compile": 0.6096989966555184,
         "escalation_rate_last_1000": 0.476,
         "accuracy_vs_gt_last_1000": 0.877,
-        "mean_latency_s": 4.398918742679227,
-        "mean_latency_last_1000_s": 3.4109974441597597,
+        "mean_latency_s": 4.398104076012561,
+        "mean_latency_last_1000_s": 3.4085534441597596,
         "median_latency_last_1000_s": 0.007410444159759209,
         "student_answered": 1167,
         "student_accuracy_when_answering": 0.8877463581833762,
-        "train_cost_usd": 0.00014442067722880488,
+        "train_cost_usd": 0.0014035777155801447,
         "n_compiles": 6,
         "empirical_break_even_calls": 113,
-        "formula_break_even_calls": 26.814421630003682,
+        "cost_known": true,
+        "formula_break_even_calls": 29.310707905253356,
         "c_student_usd": 1.4162182171984262e-05
       },
       {
         "name": "logreg@0.9",
-        "total_cost_usd": 3.17151352312551,
+        "total_cost_usd": 3.1736716212599476,
         "always_llm_cost_usd": 3.98595667577363,
-        "savings_pct": 20.432814977599968,
+        "savings_pct": 20.3786724389328,
         "accuracy_vs_gt": 0.8873333333333333,
         "agreement_with_teacher": 0.9936666666666667,
         "escalation_rate_after_first_compile": 0.7846153846153846,
         "escalation_rate_last_1000": 0.683,
         "accuracy_vs_gt_last_1000": 0.886,
-        "mean_latency_s": 5.621562742679227,
-        "mean_latency_last_1000_s": 4.773648444159759,
-        "median_latency_last_1000_s": 1.681410444159759,
+        "mean_latency_s": 5.620244409345893,
+        "mean_latency_last_1000_s": 4.76969344415976,
+        "median_latency_last_1000_s": 1.673410444159759,
         "student_answered": 644,
         "student_accuracy_when_answering": 0.9254658385093167,
-        "train_cost_usd": 0.00016611473520687368,
+        "train_cost_usd": 0.0022269900667765694,
         "n_compiles": 6,
         "empirical_break_even_calls": 138,
-        "formula_break_even_calls": 49.80427068824751,
+        "cost_known": true,
+        "formula_break_even_calls": 57.38076568990702,
         "c_student_usd": 1.4162182171984262e-05
       },
       {
         "name": "logreg@0.95",
-        "total_cost_usd": 3.531081284263765,
+        "total_cost_usd": 3.531185241766607,
         "always_llm_cost_usd": 3.98595667577363,
-        "savings_pct": 11.411950216984712,
+        "savings_pct": 11.409342122835719,
         "accuracy_vs_gt": 0.89,
         "agreement_with_teacher": 0.9986666666666667,
-        "escalation_rate_after_first_compile": 0.8749163879598663,
-        "escalation_rate_last_1000": 0.8,
+        "escalation_rate_after_first_compile": 0.874247491638796,
+        "escalation_rate_last_1000": 0.798,
         "accuracy_vs_gt_last_1000": 0.887,
-        "mean_latency_s": 6.269532076012561,
-        "mean_latency_last_1000_s": 5.70596544415976,
-        "median_latency_last_1000_s": 2.3999104441597594,
-        "student_answered": 374,
-        "student_accuracy_when_answering": 0.93048128342246,
-        "train_cost_usd": 0.00016263117720243623,
+        "mean_latency_s": 6.26739907601256,
+        "mean_latency_last_1000_s": 5.69956644415976,
+        "median_latency_last_1000_s": 2.3834104441597592,
+        "student_answered": 376,
+        "student_accuracy_when_answering": 0.9308510638297872,
+        "train_cost_usd": 0.002942646328980724,
         "n_compiles": 6,
         "empirical_break_even_calls": 1062,
-        "formula_break_even_calls": 89.08564529369438,
-        "c_student_usd": 1.4162182171984265e-05
+        "cost_known": true,
+        "formula_break_even_calls": 106.74753851008136,
+        "c_student_usd": 1.4162182171984267e-05
       },
       {
         "name": "logreg@0.99",
-        "total_cost_usd": 3.9369237585321852,
+        "total_cost_usd": 3.939639915215306,
         "always_llm_cost_usd": 3.98595667577363,
-        "savings_pct": 1.230141750899194,
+        "savings_pct": 1.1619985947121436,
         "accuracy_vs_gt": 0.89,
         "agreement_with_teacher": 1.0,
         "escalation_rate_after_first_compile": 0.9769230769230769,
@@ -2309,10 +3040,11 @@
         "median_latency_last_1000_s": 3.697910444159759,
         "student_answered": 69,
         "student_accuracy_when_answering": 0.927536231884058,
-        "train_cost_usd": 0.00016957981469523575,
+        "train_cost_usd": 0.002885736497814974,
         "n_compiles": 6,
         "empirical_break_even_calls": 1810,
-        "formula_break_even_calls": 821.3018569534553,
+        "cost_known": true,
+        "formula_break_even_calls": 985.9271610574797,
         "c_student_usd": 1.4162182171984265e-05
       },
       {
@@ -2332,7 +3064,8 @@
         "student_accuracy_when_answering": 0.866433871671759,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 1
+        "empirical_break_even_calls": 1,
+        "cost_known": true
       },
       {
         "name": "decider@0.7",
@@ -2351,7 +3084,8 @@
         "student_accuracy_when_answering": 0.9101251422070534,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 1
+        "empirical_break_even_calls": 1,
+        "cost_known": true
       },
       {
         "name": "decider@0.8",
@@ -2370,7 +3104,8 @@
         "student_accuracy_when_answering": 0.9463636363636364,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 3
+        "empirical_break_even_calls": 3,
+        "cost_known": true
       },
       {
         "name": "decider@0.9",
@@ -2389,7 +3124,8 @@
         "student_accuracy_when_answering": 0.990506329113924,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": 71
+        "empirical_break_even_calls": 71,
+        "cost_known": true
       },
       {
         "name": "decider@0.95",
@@ -2408,7 +3144,8 @@
         "student_accuracy_when_answering": 1.0,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": null
+        "empirical_break_even_calls": null,
+        "cost_known": true
       },
       {
         "name": "decider@0.99",
@@ -2427,7 +3164,8 @@
         "student_accuracy_when_answering": null,
         "train_cost_usd": 0.0,
         "n_compiles": 0,
-        "empirical_break_even_calls": null
+        "empirical_break_even_calls": null,
+        "cost_known": true
       },
       {
         "name": "t5_labels@0.9",
@@ -2447,6 +3185,7 @@
         "train_cost_usd": 0.9220433426449282,
         "n_compiles": 6,
         "empirical_break_even_calls": 319,
+        "cost_known": true,
         "formula_break_even_calls": 1775.3280277087283,
         "c_student_usd": 7.689962715600374e-05
       },
@@ -2468,6 +3207,7 @@
         "train_cost_usd": 1.0519454617902635,
         "n_compiles": 6,
         "empirical_break_even_calls": 531,
+        "cost_known": true,
         "formula_break_even_calls": 2151.043673936612,
         "c_student_usd": 7.689962715600375e-05
       },
@@ -2489,6 +3229,7 @@
         "train_cost_usd": 1.1729459319649884,
         "n_compiles": 6,
         "empirical_break_even_calls": null,
+        "cost_known": true,
         "formula_break_even_calls": 5338.378281418262,
         "c_student_usd": 7.689962715600375e-05
       },
@@ -2510,6 +3251,7 @@
         "train_cost_usd": 1.6059944457688677,
         "n_compiles": 6,
         "empirical_break_even_calls": 2896,
+        "cost_known": true,
         "formula_break_even_calls": 2094.1220605917897,
         "c_student_usd": 7.887106014346638e-05
       },
@@ -2531,7 +3273,30 @@
         "train_cost_usd": 1.997275012533615,
         "n_compiles": 6,
         "empirical_break_even_calls": null,
+        "cost_known": true,
         "formula_break_even_calls": 3350.9622114215463,
+        "c_student_usd": 7.887106014346636e-05
+      },
+      {
+        "name": "t5_labels_reasoning@0.99",
+        "total_cost_usd": 4.473532202576655,
+        "always_llm_cost_usd": 3.98595667577363,
+        "savings_pct": -12.23233382757205,
+        "accuracy_vs_gt": 0.8903333333333333,
+        "agreement_with_teacher": 0.999,
+        "escalation_rate_after_first_compile": 0.7741379310344828,
+        "escalation_rate_last_1000": 0.727,
+        "accuracy_vs_gt_last_1000": 0.888,
+        "mean_latency_s": 5.636151082746985,
+        "mean_latency_last_1000_s": 5.380537740772744,
+        "median_latency_last_1000_s": 1.897769740772744,
+        "student_answered": 655,
+        "student_accuracy_when_answering": 0.9541984732824428,
+        "train_cost_usd": 0.39849512816065036,
+        "n_compiles": 6,
+        "empirical_break_even_calls": null,
+        "cost_known": true,
+        "formula_break_even_calls": 1993.8320413745896,
         "c_student_usd": 7.887106014346636e-05
       },
       {
@@ -2552,8 +3317,119 @@
         "train_cost_usd": 1.6736669719270119,
         "n_compiles": 6,
         "empirical_break_even_calls": null,
+        "cost_known": true,
         "formula_break_even_calls": 4476.0270140637285,
         "c_student_usd": 7.95443671720999e-05
+      },
+      {
+        "name": "t5_filtered@0.95",
+        "total_cost_usd": 4.817227109799037,
+        "always_llm_cost_usd": 3.98595667577363,
+        "savings_pct": -20.85497915915171,
+        "accuracy_vs_gt": 0.8923333333333333,
+        "agreement_with_teacher": 0.9766666666666667,
+        "escalation_rate_after_first_compile": 0.241,
+        "escalation_rate_last_1000": 0.253,
+        "accuracy_vs_gt_last_1000": 0.9,
+        "mean_latency_s": 3.5515647017267016,
+        "mean_latency_last_1000_s": 1.8808020525900524,
+        "median_latency_last_1000_s": 0.041622052590052284,
+        "student_answered": 1518,
+        "student_accuracy_when_answering": 0.9189723320158103,
+        "train_cost_usd": 0.3010923754547211,
+        "n_compiles": 6,
+        "empirical_break_even_calls": null,
+        "cost_known": true,
+        "formula_break_even_calls": 3137.7987324472915,
+        "c_student_usd": 7.95443671720999e-05
+      },
+      {
+        "name": "t5_filtered@0.99",
+        "total_cost_usd": 5.562705968274155,
+        "always_llm_cost_usd": 3.98595667577363,
+        "savings_pct": -39.557612406675126,
+        "accuracy_vs_gt": 0.896,
+        "agreement_with_teacher": 0.9906666666666667,
+        "escalation_rate_after_first_compile": 0.4195,
+        "escalation_rate_last_1000": 0.37,
+        "accuracy_vs_gt_last_1000": 0.898,
+        "mean_latency_s": 4.498696035060035,
+        "mean_latency_last_1000_s": 2.8834040525900524,
+        "median_latency_last_1000_s": 0.041622052590052284,
+        "student_answered": 1161,
+        "student_accuracy_when_answering": 0.9457364341085271,
+        "train_cost_usd": 0.34491223392986,
+        "n_compiles": 6,
+        "empirical_break_even_calls": null,
+        "cost_known": true,
+        "formula_break_even_calls": 4240.830435832022,
+        "c_student_usd": 7.954436717209992e-05
+      },
+      {
+        "name": "t5_filtered_agentpex@0.9",
+        "total_cost_usd": null,
+        "always_llm_cost_usd": 3.98595667577363,
+        "savings_pct": null,
+        "accuracy_vs_gt": 0.8893333333333333,
+        "agreement_with_teacher": 0.98,
+        "escalation_rate_after_first_compile": 0.265,
+        "escalation_rate_last_1000": 0.254,
+        "accuracy_vs_gt_last_1000": 0.893,
+        "mean_latency_s": 3.678400136888841,
+        "mean_latency_last_1000_s": 1.939375205333261,
+        "median_latency_last_1000_s": 0.054698205333261286,
+        "student_answered": 1470,
+        "student_accuracy_when_answering": 0.9224489795918367,
+        "train_cost_usd": 0.5230230552357766,
+        "n_compiles": 6,
+        "empirical_break_even_calls": null,
+        "cost_known": false,
+        "formula_break_even_calls": null,
+        "c_student_usd": 2.8275933368110905e-05
+      },
+      {
+        "name": "t5_filtered_agentpex@0.95",
+        "total_cost_usd": null,
+        "always_llm_cost_usd": 3.98595667577363,
+        "savings_pct": null,
+        "accuracy_vs_gt": 0.8896666666666667,
+        "agreement_with_teacher": 0.9866666666666667,
+        "escalation_rate_after_first_compile": 0.371,
+        "escalation_rate_last_1000": 0.325,
+        "accuracy_vs_gt_last_1000": 0.896,
+        "mean_latency_s": 4.120411470222174,
+        "mean_latency_last_1000_s": 2.223604205333261,
+        "median_latency_last_1000_s": 0.054698205333261286,
+        "student_answered": 1258,
+        "student_accuracy_when_answering": 0.9220985691573926,
+        "train_cost_usd": 0.5623114531018633,
+        "n_compiles": 6,
+        "empirical_break_even_calls": null,
+        "cost_known": false,
+        "formula_break_even_calls": null,
+        "c_student_usd": 2.8275933368110905e-05
+      },
+      {
+        "name": "t5_filtered_agentpex@0.99",
+        "total_cost_usd": null,
+        "always_llm_cost_usd": 3.98595667577363,
+        "savings_pct": null,
+        "accuracy_vs_gt": 0.8913333333333333,
+        "agreement_with_teacher": 0.996,
+        "escalation_rate_after_first_compile": 0.5935,
+        "escalation_rate_last_1000": 0.561,
+        "accuracy_vs_gt_last_1000": 0.889,
+        "mean_latency_s": 5.254046470222174,
+        "mean_latency_last_1000_s": 4.1584412053332604,
+        "median_latency_last_1000_s": 1.1441982053332613,
+        "student_answered": 813,
+        "student_accuracy_when_answering": 0.95079950799508,
+        "train_cost_usd": 0.5908803474424502,
+        "n_compiles": 6,
+        "empirical_break_even_calls": null,
+        "cost_known": false,
+        "formula_break_even_calls": null,
+        "c_student_usd": 2.8275933368110902e-05
       }
     ],
     "stream_unguarded": [
@@ -2575,6 +3451,7 @@
         "train_cost_usd": 0.6558757066626101,
         "n_compiles": 6,
         "empirical_break_even_calls": 54,
+        "cost_known": true,
         "formula_break_even_calls": 873.633449616348,
         "c_student_usd": 7.689962715600375e-05,
         "tau": 0.9
@@ -2597,6 +3474,7 @@
         "train_cost_usd": 0.6951996231125461,
         "n_compiles": 6,
         "empirical_break_even_calls": 55,
+        "cost_known": true,
         "formula_break_even_calls": 1068.7998456128923,
         "c_student_usd": 7.689962715600375e-05,
         "tau": 0.95
@@ -2619,6 +3497,7 @@
         "train_cost_usd": 0.7366506377378271,
         "n_compiles": 6,
         "empirical_break_even_calls": 55,
+        "cost_known": true,
         "formula_break_even_calls": 1407.7976676471337,
         "c_student_usd": 7.689962715600375e-05,
         "tau": 0.99
@@ -2641,6 +3520,7 @@
         "train_cost_usd": 1.2988202604159713,
         "n_compiles": 6,
         "empirical_break_even_calls": 183,
+        "cost_known": true,
         "formula_break_even_calls": 1435.8714216624235,
         "c_student_usd": 7.887106014346636e-05,
         "tau": 0.9
@@ -2663,6 +3543,7 @@
         "train_cost_usd": 1.2739460993299467,
         "n_compiles": 6,
         "empirical_break_even_calls": 184,
+        "cost_known": true,
         "formula_break_even_calls": 1395.3507908685447,
         "c_student_usd": 7.887106014346636e-05,
         "tau": 0.95
@@ -2685,6 +3566,7 @@
         "train_cost_usd": 0.9204014092575344,
         "n_compiles": 6,
         "empirical_break_even_calls": 185,
+        "cost_known": true,
         "formula_break_even_calls": 1018.5062340676616,
         "c_student_usd": 7.887106014346636e-05,
         "tau": 0.99
@@ -2702,6 +3584,21 @@
         "error_rate_after": 0.056210335448776065,
         "share_discarded": 0.26466666666666666,
         "cost_usd": 2.5159890000000003
+      },
+      "agentpex": {
+        "n_checked": 1498,
+        "teacher_errors": 159,
+        "rejected": 325,
+        "rejected_that_were_wrong": 60,
+        "precision_of_rejections": 0.18461538461538463,
+        "recall_of_teacher_errors": 0.37735849056603776,
+        "error_rate_before": 0.10614152202937249,
+        "error_rate_after": 0.08439897698209718,
+        "share_discarded": 0.21695594125500667,
+        "cost_usd": null,
+        "model": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+        "gpu_name": "NVIDIA L40S",
+        "auc_score_detects_error": 0.6019605356480242
       }
     },
     "compiles": {
@@ -2709,37 +3606,37 @@
         {
           "at": 10,
           "n_pool": 10,
-          "train_seconds": 0.0017438329959986731,
+          "train_seconds": 0.007890900014899671,
           "trusted": true
         },
         {
           "at": 100,
           "n_pool": 100,
-          "train_seconds": 0.003844584003672935,
+          "train_seconds": 0.015394599991850555,
           "trusted": true
         },
         {
           "at": 1000,
           "n_pool": 987,
-          "train_seconds": 0.011610791989369318,
+          "train_seconds": 0.07230900001013651,
           "trusted": true
         },
         {
           "at": 1500,
           "n_pool": 1333,
-          "train_seconds": 0.01975520799169317,
+          "train_seconds": 0.2494728000019677,
           "trusted": true
         },
         {
           "at": 2000,
           "n_pool": 1673,
-          "train_seconds": 0.023201959003927186,
+          "train_seconds": 0.3164452000055462,
           "trusted": true
         },
         {
           "at": 2500,
           "n_pool": 2015,
-          "train_seconds": 0.026764124995679595,
+          "train_seconds": 0.5037730000331067,
           "trusted": true
         }
       ],
@@ -2909,6 +3806,255 @@
           "temperature": 1.4497114269414384,
           "n_train": 864,
           "n_holdout": 216
+        }
+      ],
+      "t5_filtered_agentpex@0.9": [
+        {
+          "at": 10,
+          "n_pool": 10,
+          "train_seconds": 59.26403288199799,
+          "trusted": false,
+          "temperature": 49.99999999999999,
+          "n_train": 7,
+          "n_holdout": 2,
+          "gpu_name": "NVIDIA L40S"
+        },
+        {
+          "at": 100,
+          "n_pool": 100,
+          "train_seconds": 58.789084992000426,
+          "trusted": false,
+          "temperature": 2.1237857762684493,
+          "n_train": 66,
+          "n_holdout": 16,
+          "gpu_name": "NVIDIA L40S"
+        },
+        {
+          "at": 1000,
+          "n_pool": 1000,
+          "train_seconds": 184.63853275300062,
+          "trusted": true,
+          "temperature": 2.1237857762684493,
+          "n_train": 627,
+          "n_holdout": 157,
+          "gpu_name": "NVIDIA L40S"
+        },
+        {
+          "at": 1500,
+          "n_pool": 1171,
+          "train_seconds": 212.44020096599706,
+          "trusted": true,
+          "temperature": 1.724481130202879,
+          "n_train": 720,
+          "n_holdout": 180,
+          "gpu_name": "NVIDIA L40S"
+        },
+        {
+          "at": 2000,
+          "n_pool": 1276,
+          "train_seconds": 238.48607488299604,
+          "trusted": true,
+          "temperature": 1.913747239258156,
+          "n_train": 804,
+          "n_holdout": 201,
+          "gpu_name": "NVIDIA L40S"
+        },
+        {
+          "at": 2500,
+          "n_pool": 1362,
+          "train_seconds": 258.14080477000243,
+          "trusted": true,
+          "temperature": 2.3568765670583613,
+          "n_train": 873,
+          "n_holdout": 218,
+          "gpu_name": "NVIDIA L40S"
+        }
+      ]
+    },
+    "paired_tests_part_a": [
+      {
+        "only_a_right": 24,
+        "only_b_right": 19,
+        "diff_points": 0.5000000000000004,
+        "p_value": 0.542384011856484,
+        "a": "labels_reasoning",
+        "b": "labels",
+        "n": 10
+      },
+      {
+        "only_a_right": 176,
+        "only_b_right": 75,
+        "diff_points": 10.099999999999998,
+        "p_value": 1.5699409303869212e-10,
+        "a": "filtered",
+        "b": "labels_reasoning",
+        "n": 10
+      },
+      {
+        "only_a_right": 119,
+        "only_b_right": 100,
+        "diff_points": 1.9000000000000017,
+        "p_value": 0.22377658364650563,
+        "a": "filtered_agentpex",
+        "b": "labels_reasoning",
+        "n": 10
+      },
+      {
+        "only_a_right": 41,
+        "only_b_right": 74,
+        "diff_points": -3.300000000000003,
+        "p_value": 0.00268570100596285,
+        "a": "labels_reasoning",
+        "b": "labels",
+        "n": 100
+      },
+      {
+        "only_a_right": 77,
+        "only_b_right": 62,
+        "diff_points": 1.5000000000000013,
+        "p_value": 0.23493150329059706,
+        "a": "filtered",
+        "b": "labels_reasoning",
+        "n": 100
+      },
+      {
+        "only_a_right": 137,
+        "only_b_right": 221,
+        "diff_points": -8.399999999999997,
+        "p_value": 1.0544949749461652e-05,
+        "a": "filtered_agentpex",
+        "b": "labels_reasoning",
+        "n": 100
+      },
+      {
+        "only_a_right": 39,
+        "only_b_right": 19,
+        "diff_points": 2.0000000000000018,
+        "p_value": 0.011928139715763175,
+        "a": "labels_reasoning",
+        "b": "labels",
+        "n": 1000
+      },
+      {
+        "only_a_right": 28,
+        "only_b_right": 45,
+        "diff_points": -1.7000000000000015,
+        "p_value": 0.060370037339928545,
+        "a": "filtered",
+        "b": "labels_reasoning",
+        "n": 1000
+      },
+      {
+        "only_a_right": 38,
+        "only_b_right": 95,
+        "diff_points": -5.699999999999994,
+        "p_value": 8.249999988962805e-07,
+        "a": "filtered_agentpex",
+        "b": "labels_reasoning",
+        "n": 1000
+      }
+    ],
+    "noise_experiment": {
+      "task": "triage",
+      "injection": {
+        "rate": 0.3,
+        "n": 1000,
+        "seed": 0,
+        "kinds": {
+          "spec_violation": 100,
+          "swap_trace": 100,
+          "flip_label": 100
+        }
+      },
+      "setups": {
+        "clean": {
+          "n_train_pool": 1000,
+          "accuracy": 0.866
+        },
+        "clean_labels": {
+          "n_train_pool": 1000,
+          "accuracy": 0.846
+        },
+        "noisy": {
+          "n_train_pool": 1000,
+          "accuracy": 0.842
+        },
+        "noisy_oracle": {
+          "n_train_pool": 700,
+          "accuracy": 0.879
+        },
+        "noisy_agentpex": {
+          "n_train_pool": 292,
+          "accuracy": 0.754
+        },
+        "noisy_labels": {
+          "n_train_pool": 1000,
+          "accuracy": 0.854
+        }
+      },
+      "agentpex_filter": {
+        "recall_flip_label": 0.89,
+        "recall_swap_trace": 0.99,
+        "recall_spec_violation": 0.77,
+        "recall_all": 0.8833333333333333,
+        "false_drop_clean": 0.6328571428571429,
+        "unscored": 0
+      },
+      "agentpex_meta": {
+        "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+        "gpu_name": "NVIDIA A10G",
+        "n_gpus": 1,
+        "wall_seconds": 6639,
+        "gpu_hours": 1.8442
+      },
+      "paired_tests": [
+        {
+          "only_a_right": 57,
+          "only_b_right": 81,
+          "diff_points": -2.400000000000002,
+          "p_value": 0.04984808080916123,
+          "a": "noisy",
+          "b": "clean"
+        },
+        {
+          "only_a_right": 69,
+          "only_b_right": 32,
+          "diff_points": 3.7000000000000033,
+          "p_value": 0.00029596019615458444,
+          "a": "noisy_oracle",
+          "b": "noisy"
+        },
+        {
+          "only_a_right": 45,
+          "only_b_right": 133,
+          "diff_points": -8.799999999999997,
+          "p_value": 2.73492113556604e-11,
+          "a": "noisy_agentpex",
+          "b": "noisy"
+        },
+        {
+          "only_a_right": 22,
+          "only_b_right": 147,
+          "diff_points": -12.5,
+          "p_value": 6.892766865026335e-24,
+          "a": "noisy_agentpex",
+          "b": "noisy_oracle"
+        },
+        {
+          "only_a_right": 75,
+          "only_b_right": 67,
+          "diff_points": 0.8000000000000007,
+          "p_value": 0.5570709871103278,
+          "a": "noisy_labels",
+          "b": "clean_labels"
+        },
+        {
+          "only_a_right": 38,
+          "only_b_right": 26,
+          "diff_points": 1.200000000000001,
+          "p_value": 0.16864291143970336,
+          "a": "noisy_labels",
+          "b": "noisy"
         }
       ]
     }
