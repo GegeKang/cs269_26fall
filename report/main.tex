@@ -1,0 +1,403 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+% Marks text the team still has to confirm. Remove before submitting.
+\newcommand{\confirm}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+\title{Distilling Agent Reasoning into Compiled AI Functions}
+
+\author{
+\IEEEauthorblockN{Yiwen Cao}
+\IEEEauthorblockA{UCLA\\angeliacao@g.ucla.edu}
+\and
+\IEEEauthorblockN{Ruiyang Wang}
+\IEEEauthorblockA{UCLA\\ruiyangwang1210@g.ucla.edu}
+\and
+\IEEEauthorblockN{Gezheng Kang}
+\IEEEauthorblockA{UCLA\\gzkang@ucla.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+An AI Function is a Python function whose body is a prompt, so every call pays for a large language model (LLM),
+even after the function has answered thousands of similar inputs. We compile such a function \emph{just in time}
+into a small student model (Flan-T5-base with LoRA), trained on the LLM's own logged answers. A calibrated
+confidence gate lets the student answer the calls it is sure about and sends the rest to the LLM, whose answers
+become new training data. We ask whether training on the LLM's \emph{reasoning}, and filtering bad traces with a
+checker or Microsoft AgentPex, makes compiling pay off sooner. On two email tasks with 3,000 calls each, a
+labels-only student cuts total cost by 61\% (spam) and 22\% (triage), breaks even after 204 and 319 calls, and
+stays within 1.3 points of the teacher's accuracy. Reasoning helps the student at some data sizes (+2.0 points on
+triage with 1,000 traces, $p=0.01$) but does not pay for its extra cost in the full system, and a calibration guard
+against cold-start overconfidence adds 2--6 points of accuracy. In a controlled noise experiment, a perfect filter
+recovers 3.7 points on triage, but AgentPex removes 58--63\% of the \emph{correct} traces along with the bad ones
+and leaves the student worse than no filter at all.
+\end{abstract}
+
+\begin{IEEEkeywords}
+knowledge distillation, LLM cost, selective prediction, calibration, trace filtering
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+
+AI Functions (the Strands \texttt{@ai\_function} decorator~\cite{strands}) turn a docstring into a working
+function: each call sends its input to an LLM and parses a typed answer. This is flexible, but every call pays full
+LLM cost and latency. With Claude Haiku 4.5 as the LLM, our calls cost about \$0.0016 and take a median of
+3.5--4.4\,s, even when the function has already answered the same kind of question thousands of times. The
+library's \texttt{ai\_compile} can replace the LLM with generated code, but only when the task can be written as
+code. Judging whether an email is spam, or how urgent it is, usually cannot.
+
+We study a different kind of compilation: replace the LLM with a \emph{small trained model} once enough calls have
+been logged. The LLM is the teacher, its logged answers are the training set, and the student takes over the calls
+it is confident about. We ask four questions:
+\begin{enumerate}
+\item After how many calls $N^*$ does compiling become cheaper overall, counting data collection and GPU time?
+\item How much accuracy is kept, against ground truth and against the teacher?
+\item Does training on the teacher's reasoning, not only its labels, make the student better or cheaper?
+\item Does removing bad teacher traces before training help, with a cheap LLM checker or with AgentPex~\cite{agentpex}?
+\end{enumerate}
+
+Our contributions are: (i) a closed-loop compile pipeline with a calibrated confidence gate, periodic recompiles
+and a calibration guard that fixes a cold-start failure; (ii) a cost-complete offline evaluation on two tasks
+against five baselines, with every LLM call and GPU second priced; and (iii) a controlled noise experiment that
+separates what a trace filter catches from what it wrongly throws away.
+
+% ---------------------------------------------------------------------------
+\section{Related Work}
+
+\textbf{Distilling reasoning.} Distilling Step-by-Step~\cite{hsieh2023} trains a small T5 on both the teacher's
+labels and its rationales as two tasks, and reports better accuracy with less data. Fine-tune-CoT~\cite{ho2023}
+fine-tunes small models on teacher reasoning. We use the multi-task formulation of~\cite{hsieh2023}, but measure the
+whole cost of getting the rationales, and test it inside a deployed loop rather than a fixed training set.
+Classical distillation~\cite{hinton2015} matches a teacher's soft outputs; we only have the teacher's text output.
+
+\textbf{LLM cascades and caching.} FrugalGPT~\cite{frugalgpt} routes queries through models of increasing cost and
+stops when an answer is judged reliable. Semantic caches~\cite{gptcache} reuse answers to similar past queries. Our
+system is a two-level cascade whose cheap level is trained from the expensive one as the stream goes on.
+
+\textbf{Calibration and selective prediction.} We fit a temperature on held-out calls~\cite{guo2017} so that the
+confidence threshold $\tau$ means what it says, and report risk--coverage curves and AURC~\cite{geifman2019}.
+
+\textbf{Checking agent traces.} AgentPex~\cite{agentpex} extracts specifications from an agent's prompt and tool
+schema and scores traces against them. We use it, and a simple LLM checker, as filters on training data.
+
+% ---------------------------------------------------------------------------
+\section{Method}
+
+\begin{figure}[t]
+\centering
+\setlength{\fboxsep}{6pt}
+\fbox{\parbox{0.92\columnwidth}{\small
+\textbf{Run time (every call).} New call $\rightarrow$ student (label + confidence) $\rightarrow$ if calibrated
+confidence $\ge\tau$: return the student's answer; else call the teacher (label + reasoning) and return its answer.\\[4pt]
+\textbf{Build time (at calls 10, 100, 1,000, then every 500).} Teacher answers $\rightarrow$ trace log $\rightarrow$
+optional trace filter $\rightarrow$ train LoRA student, fit temperature $\rightarrow$ replace the student.}}
+\caption{The compile loop. Only teacher answers enter the training set, never the student's own.
+\confirm{Replace with the pipeline diagram from slide 3 if space allows.}}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Teacher and trace log}
+Each task is an AI Function on AWS Bedrock with Claude Haiku 4.5 and a closed output type with two fields,
+\texttt{reasoning} and \texttt{label}. Every call is logged with its input, output, token counts, dollar cost and
+latency. A label-only variant of each function (no reasoning field) was run on a subset to measure the cheaper
+per-call price that a labels-only system would pay: 0.79$\times$ (spam) and 0.81$\times$ (triage) the price of a call
+with reasoning.
+
+\subsection{Student}
+The student is Flan-T5-base~\cite{flant5} with LoRA~\cite{lora} (rank 16, $\alpha=32$, learning rate $5\times10^{-4}$,
+batch 8, 8 epochs, 200--1,000 steps). We compare four training setups:
+\begin{itemize}
+\item \textbf{labels}: email $\rightarrow$ label;
+\item \textbf{labels + reasoning}: email $\rightarrow$ label, plus $\lambda\,\times$ (email $\rightarrow$ teacher
+reasoning), $\lambda=1$, as in~\cite{hsieh2023};
+\item \textbf{Haiku-filtered}: as labels + reasoning, on the traces a Haiku checker passes;
+\item \textbf{AgentPex-filtered}: as labels + reasoning, on the traces AgentPex passes.
+\end{itemize}
+At inference only the label is scored, in one forward pass: the confidence is the softmax over the class names'
+sequence scores. After each compile, a temperature is fitted on 20\% of the logged traces held out from training.
+
+\subsection{Confidence gate, recompiles and calibration guard}
+The student compiles at calls 10, 100 and 1,000, then every 500 calls, from all teacher answers logged so far.
+Between compiles it answers a call when its calibrated confidence is at least $\tau$ (0.90 in our main results);
+otherwise the call goes to the teacher. Early on we found a \emph{cold-start overconfidence trap}: a student whose
+temperature was fitted on two held-out labels can report near-100\% confidence, answer every call, and stop new
+labels from arriving. The \textbf{calibration guard} does not trust a student whose temperature was fitted on fewer
+than 20 held-out labels; all its calls go to the teacher.
+
+\subsection{Trace filters}
+The \textbf{Haiku checker} is a second AI Function that checks each trace against the task's docstring rules.
+\textbf{AgentPex}~\cite{agentpex} (MIT licence, commit \texttt{2ccae0a}) was run locally with
+Qwen2.5-32B-Instruct-AWQ on vLLM, on one L40S GPU. Each call was converted into a single-step agent trace, and only
+the evaluators that apply to single-step traces were run. A trace passes if its aggregate score is at least 70, a
+threshold fixed before we looked at results.
+
+% ---------------------------------------------------------------------------
+\section{Experimental Setup}
+
+\subsection{Tasks and streams}
+Each task is a time-ordered stream of 3,000 calls with ground truth.
+\textbf{Spam} uses Enron-spam emails with human labels~\cite{metsis2006,setfit_enron}; it is easy for the teacher
+(97.9\% accuracy). \textbf{Email triage} uses LLM-written synthetic work emails with four labels (\emph{urgent},
+\emph{action\_needed}, \emph{fyi}, \emph{ignore}) decided by six ordered rules in code, for example ``a client email
+with a deadline within two days is urgent''. Because the rules are code, every email has an exact right answer. The
+teacher gets 89.0\% on triage.
+
+\subsection{Offline replay}
+The teacher labelled each stream once. Every strategy is then replayed from that log: when a strategy would call the
+LLM, it receives the logged answer and pays the logged cost and latency. All strategies therefore see the same
+teacher answers, and rerunning the evaluation costs nothing. The total Bedrock spend for the project was \$18.60.
+
+\subsection{Costing}
+Teacher calls are priced at their logged Bedrock token cost. All GPU time (student training and inference, AgentPex)
+is priced at the AWS on-demand rate of the GPU it ran on: \$6.88/h for an H100 (a share of a p5.48xlarge, used
+for most students), \$1.86/h for an L40S (g6e.xlarge: AgentPex and its students) and \$1.01/h for an A10G (g5.xlarge:
+AgentPex in the noise experiment). The break-even point $N^*$ is measured on the replay as the call after which the
+strategy stays cheaper than always calling the LLM.
+
+\subsection{Baselines}
+Always call the LLM; exact-match cache; semantic cache (nearest neighbour on sentence embeddings~\cite{sbert},
+similarity $\ge0.90$); logistic regression on the same embeddings, recompiled on the same schedule and gated the
+same way; and the zero-shot Strands Decider (\texttt{strands-decider-2B-qwen3.5-v1-2610}~\cite{decider}), not trained
+on our data.
+
+\subsection{Experiments}
+\textbf{Part A (sample efficiency)} trains each setup once on the first 10, 100 and 1,000 traces and scores the
+student alone (no gate) on calls 2,000--2,999. Paired differences are tested with an exact McNemar
+test~\cite{mcnemar1947}. \textbf{Part B (stream replay)} runs the full gated loop at
+$\tau\in\{0.90,0.95,0.99\}$, with and without the calibration guard.
+\textbf{Noise experiment.} Our teacher makes few errors, so the real log cannot show whether a filter helps. We
+corrupted 30\% of the first 1,000 traces (seed 0), 100 of each kind: \emph{flip\_label} (wrong label, reasoning
+kept, so they contradict), \emph{swap\_trace} (label and reasoning from another email: consistent but wrong) and
+\emph{spec\_violation} (reasoning replaced by a short sentence that cites nothing). We train on clean traces, noisy
+traces, noisy traces minus AgentPex rejects, and noisy traces minus exactly the injected ones (an oracle filter), and
+score on the last 1,000 calls. AgentPex here used Qwen2.5-14B-Instruct-AWQ on an A10G.
+
+% ---------------------------------------------------------------------------
+\section{Results}
+
+\begin{table*}[t]
+\centering
+\caption{Stream replay, 3,000 calls per task, $\tau=0.90$ with the calibration guard. Savings are relative to always
+calling the LLM. Escalation is the share of the last 1,000 calls sent to the teacher.}
+\label{tab:main}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Spam} & & \multicolumn{4}{c}{Triage} \\
+\cmidrule{2-5}\cmidrule{7-10}
+Strategy & Cost & Savings & Accuracy & $N^*$ & & Cost & Savings & Accuracy & $N^*$ \\
+\midrule
+Always LLM (teacher)            & \$3.70 & 0\%    & 97.9\% & --    & & \$3.99 & 0\%    & 89.0\% & -- \\
+Exact-match cache               & \$3.70 & 0\%    & 97.9\% & never & & \$3.99 & 0\%    & 89.0\% & never \\
+Semantic cache                  & \$3.55 & 4\%    & 97.9\% & 940   & & \$3.69 & 7\%    & 88.5\% & 155 \\
+Logistic regression             & \$1.68 & 54\%   & 98.0\% & 116   & & \$3.17 & 20\%   & 88.7\% & 138 \\
+Zero-shot Decider               & \$1.80 & 51\%   & 97.6\% & 1     & & \$3.93 & 1\%    & 89.0\% & 71 \\
+\midrule
+T5, labels only                 & \textbf{\$1.44} & \textbf{61\%} & 96.6\% & 204 & & \textbf{\$3.09} & \textbf{22\%} & 88.0\% & 319 \\
+T5, labels + reasoning          & \$1.70 & 54\%   & 97.6\% & 406   & & \$3.93 & 1\%    & 87.9\% & 2,896 \\
+T5 + reasoning, Haiku-filtered  & \$2.44 & 34\%   & 97.7\% & 1,531 & & \$6.02 & $-51$\% & 89.0\% & never \\
+T5 + reasoning, AgentPex-filtered$^\dagger$ & \$5.53 & $-50$\% & 98.0\% & never & & n/r & n/r & 88.9\% & n/r \\
+\bottomrule
+\multicolumn{10}{@{}l}{\footnotesize $^\dagger$GPU time on an L40S; the others at H100 rates. n/r: not recorded, because
+the triage AgentPex GPU time was only partly saved (Section~\ref{sec:limits}).}
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{cumulative_cost_spam.png}\hfill
+\includegraphics[width=0.49\textwidth]{cumulative_cost_triage.png}
+\caption{Cumulative cost over the stream ($\tau=0.90$). Steps are recompiles (training cost) and, for the filtered
+setups, the filter's checking cost.}
+\label{fig:cost}
+\end{figure*}
+
+\subsection{Compiling pays off within a few hundred calls}
+Table~\ref{tab:main} and Fig.~\ref{fig:cost} show the full system, including every call sent back to the teacher.
+The labels-only student is the cheapest strategy on both tasks: it saves 61\% on spam and 22\% on triage, breaks
+even after 204 and 319 calls, and loses 1.3 and 1.0 points of accuracy against the teacher. In the last 1,000 calls
+it sends 14.9\% of spam and 44.2\% of triage calls to the teacher, and answers the rest in a median 0.04\,s instead
+of 3.5--4.4\,s. When it does answer, it is right 97.1\% (spam) and 91.9\% (triage) of the time.
+
+Logistic regression on sentence embeddings is a strong baseline: almost the same savings (54\% and 20\%) with
+slightly higher accuracy. On spam it even matches the teacher. The zero-shot Decider saves 51\% on spam but almost
+nothing on triage, where it is rarely confident enough to answer.
+
+\subsection{Reasoning helps the student, but does not pay for itself}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{sample_efficiency_triage.png}
+\caption{Part A, triage: accuracy of the student alone, trained on the first $N$ traces and scored on calls
+2,000--2,999. \confirm{Add the spam panel if space allows.}}
+\label{fig:sample}
+\end{figure}
+
+Part A isolates the student (Fig.~\ref{fig:sample}). Reasoning helps on spam with 10 traces (+3.1 points, $p=0.004$)
+and on triage with 1,000 traces (+2.0 points, $p=0.01$), but hurts at 100 traces on both tasks ($-2.2$ and $-3.3$
+points, $p\le0.003$). With so few examples the explanation task competes with the label task. In the full system
+the gains do not cover the costs: a teacher call with reasoning costs about 25\% more than a label-only call, and
+training on reasoning takes about twice as long. Recompiling on more labels also erases the early head start, so on
+triage the reasoning student saves only 1\% and breaks even after 2,896 calls.
+
+\subsection{The calibration guard matters}
+Without the guard, the first student (trained on 10 traces) is fitted on two held-out labels and is often wrongly
+certain. At $\tau=0.90$ accuracy falls from 96.6\% to 94.4\% (spam) and from 88.0\% to 82.4\% (triage) for the
+labels-only student, and by 4.3 and 5.3 points for the reasoning student: the guard adds 2.2--5.6 points. A higher
+threshold alone does not fix the trap: without the guard, accuracy stays at 91.7--93.8\% on spam and 82.1--83.0\%
+on triage for $\tau=0.95$ and $0.99$, because the problem is the confidence estimate, not the threshold.
+
+\subsection{Trace filters reject mostly correct traces}
+
+\begin{table}[t]
+\centering
+\caption{Trace filters on the first 1,500 traces, against ground truth. Precision: share of rejected traces that were
+teacher errors. Recall: share of teacher errors rejected.}
+\label{tab:filters}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Spam (35 errors)} & \multicolumn{2}{c}{Triage (159 errors)} \\
+\cmidrule{2-3}\cmidrule{4-5}
+& Haiku & AgentPex & Haiku & AgentPex \\
+\midrule
+Rejected         & 2.3\%  & 16.9\% & 26.5\% & 21.7\% \\
+Precision        & 41.2\% & 7.9\%  & 24.4\% & 18.5\% \\
+Recall           & 40.0\% & 57.1\% & 61.0\% & 37.7\% \\
+Error rate after & 1.4\%  & 1.2\%  & 5.6\%  & 8.4\% \\
+Score AUC        & --     & 0.74   & --     & 0.60 \\
+Cost             & \$2.17 & \$4.50 & \$2.52 & n/r \\
+\bottomrule
+\multicolumn{5}{@{}l}{\footnotesize Error rate before filtering: 2.3\% (spam), 10.6\% (triage).}
+\end{tabular}
+\end{table}
+
+Both filters lower the error rate of the training set (Table~\ref{tab:filters}), but most traces they reject are
+correct. On spam only 7.9\% of AgentPex's rejections are teacher errors, and its score separates errors from
+correct traces only weakly (AUC 0.74 on spam, 0.60 on triage). On triage the cheap Haiku checker catches more errors
+than AgentPex with better precision. The filters are also expensive relative to what they protect: checking 1,500
+spam traces took 2.4 L40S-hours (\$4.50), more than sending all 3,000 spam calls to the teacher (\$3.70). In Part A,
+the AgentPex-filtered student is 5.7 points \emph{worse} than the unfiltered one on triage at $N=1{,}000$
+($p<0.001$), and the Haiku-filtered student is 1.7 points worse ($p=0.06$). In the full replay (Table~\ref{tab:main})
+the filtered students keep the teacher's accuracy, but at a higher cost than always calling the LLM.
+
+\subsection{Noise experiment: false drops, not misses, are the problem}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{noise_experiment.png}
+\caption{Noise experiment. Student accuracy on the last 1,000 calls after training on the first 1,000 traces, 30\% of
+them corrupted. $n$ is the number of traces left after filtering.}
+\label{fig:noise}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Noise experiment: accuracy on the last 1,000 calls (traces used).}
+\label{tab:noise}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Training set (labels + reasoning) & Spam & Triage \\
+\midrule
+Clean traces                     & 97.8\% (1,000) & 86.6\% (1,000) \\
+Noisy traces                     & 96.0\% (1,000) & 84.2\% (1,000) \\
+Noisy minus AgentPex rejects     & 94.9\% (305)   & 75.4\% (292) \\
+Noisy minus injected (oracle)    & 95.6\% (700)   & \textbf{87.9\%} (700) \\
+\midrule
+Labels only, clean               & 96.9\%         & 84.6\% \\
+Labels only, noisy               & 94.3\%         & 85.4\% \\
+\midrule
+AgentPex: injected traces dropped & 95.3\%        & 88.3\% \\
+AgentPex: clean traces dropped    & 58.4\%        & 63.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:noise} and Fig.~\ref{fig:noise} show the results. Noise hurts the student: $-1.8$ points on spam
+($p=0.004$) and $-2.4$ on triage ($p=0.05$). A perfect filter helps on triage (+3.7 points over the noisy student,
+$p<0.001$) but not on spam ($-0.4$, $p=0.68$), where losing 300 traces costs about as much as the noise does. So
+filtering \emph{can} pay off on the harder task.
+
+AgentPex finds the corrupted traces well: it drops 88--95\% of them, including 98--99\% of the consistent-but-wrong
+\emph{swap\_trace} kind. But it also drops 58--63\% of the clean traces, leaving about 300 of 1,000. The student
+then does worse than with no filter: $-1.1$ points on spam ($p=0.20$) and $-8.8$ on triage ($p<0.001$), 12.5 points
+below the oracle. With a 14B judge, AgentPex is a high-recall, low-precision filter, and for training data the lost
+good traces cost more than the removed bad ones.
+
+Reasoning makes the student more robust to noise on spam (96.0\% vs.\ 94.3\% for labels only, $p=0.016$), but not
+on triage (84.2\% vs.\ 85.4\%, $p=0.17$).
+
+% ---------------------------------------------------------------------------
+\section{Discussion}
+
+\textbf{Why reasoning and filtering did not pay off.} Our teacher is accurate on these tasks, so there are few bad
+bits to remove, and the simple labels already carry most of the information the student can use. Reasoning adds
+information per example~\cite{hsieh2023}: it helped at 10 traces on spam and at 1,000 on triage. But a gated loop
+keeps adding labels, and more labels are cheaper than longer ones. The noise experiment shows the other side: when
+the log does contain bad traces, removing them helps the harder task, provided the filter keeps the good ones.
+
+\textbf{Course connections.} Rationales as extra information about the hidden mechanism per example (Lecture~4);
+filtering as removing ``bad bits'' from the teacher's errors (Lecture~4); distillation as compression trained with
+cross-entropy (Lecture~3); turning per-call LLM work into one trained model, from transductive to inductive
+(Lecture~8); and the confidence gate as economic-aware execution that pays for the LLM only when needed (Lectures~2
+and~8). \confirm{Check lecture numbers against the syllabus.}
+
+\textbf{Practical advice.} For a function called a few hundred times or more, compile it to a labels-only student
+with a calibrated gate and a calibration guard, and compare it with logistic regression on embeddings before
+building anything heavier. Train on reasoning when traces are scarce and the task needs multi-step rules. Filter
+traces only with a filter whose false-drop rate is measured.
+
+% ---------------------------------------------------------------------------
+\section{Limitations}
+\label{sec:limits}
+\begin{itemize}
+\item Two tasks, one of them synthetic (LLM-written emails with labels from our own rules); one teacher and one
+student. A harder task or a weaker student might favour reasoning more.
+\item A simulated stream replayed from one teacher log, not a live deployment.
+\item Each setup was trained once with one seed; differences of about one point may be noise. We report exact
+McNemar tests on paired predictions, which capture test-set but not training variance.
+\item Triage AgentPex scores were rebuilt by hand. Parallel AgentPex workers wrote to the same
+\texttt{test\_eval\_*} file names and overwrote or corrupted about 400 of them, and the collection step read only the
+latest run (939 usable rows). The rows were rebuilt by merging three runs (newest first) with lenient JSON parsing,
+giving 1,498 of 1,500 scores. A merged row could mix output from different runs. The bug is fixed in our code (files
+are now named by trace id), but triage was not rescored.
+\item The triage AgentPex GPU time was not fully recorded (only the last 12-second restart was saved), so we do not
+report its cost, savings or $N^*$.
+\item Costs mix GPU types and depend on their prices: most students at H100 rates, AgentPex and its students on an
+L40S. On a cheaper GPU the reasoning student would save more.
+\item The noise experiment uses synthetic corruptions and one seed, and a smaller AgentPex judge (14B) than the main
+run (32B), which may explain part of its high false-drop rate.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Conclusion}
+Just-in-time compilation of an AI Function into a small calibrated student pays off within a few hundred calls,
+saving 61\% on spam and 22\% on triage at about one point of accuracy. Training on reasoning helps the student in
+some regimes but does not pay for its extra cost in a loop that keeps collecting labels. Trace filtering can help when
+the log is noisy, but only if the filter keeps the good traces: AgentPex catches most bad traces and drops most good
+ones, and the student ends up worse.
+
+\section*{Team Contributions}
+\confirm{Team to confirm.} Yiwen Cao ran the AgentPex filter, the AgentPex students and the noise experiment on AWS
+EC2, and rebuilt the triage AgentPex scores. Gezheng Kang built the pipeline (teacher functions, streams, students,
+replay, baselines and the EC2 job scripts) and ran the missing stream replays. Ruiyang Wang analysed the results
+(paired tests, noise experiment analysis, fixes to the report script), wrote this report and prepared the
+presentation.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
