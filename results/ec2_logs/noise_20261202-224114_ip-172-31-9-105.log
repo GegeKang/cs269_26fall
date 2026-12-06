@@ -1,0 +1,191 @@
+job noise on branch results/noise-angelia-cao, log results/ec2_logs/noise_20261202-224114_ip-172-31-9-105.log
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights:  16%|█▋        | 46/282 [00:00<00:00, 452.31it/s]Loading weights:  34%|███▍      | 96/282 [00:00<00:00, 479.41it/s]Loading weights:  51%|█████     | 144/282 [00:00<00:00, 446.82it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 721.11it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[N] spam noisy           trained on 1000
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 4189.98it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[N] spam noisy_oracle    trained on 700
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 4286.76it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[N] spam noisy_labels    trained on 1000
+
+spam: Counter({'spec_violation': 100, 'swap_trace': 100, 'flip_label': 100}) injected into the first 1000 traces
+| Setup | Traces used | Accuracy (last 1,000 calls) |
+| --- | --- | --- |
+| clean | 1000 | 97.8% |
+| clean_labels | 1000 | 96.9% |
+| noisy | 1000 | 96.0% |
+| noisy_oracle | 700 | 95.6% |
+| noisy_labels | 1000 | 94.3% |
+
+(no data/spam_noisy_agentpex.jsonl yet: run AgentPex on the noisy traces to add noisy_agentpex)
+-> /home/ubuntu/cs269_26fall/results/noise_spam.json
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 4329.41it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[N] triage noisy           trained on 1000
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 4178.98it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[N] triage noisy_oracle    trained on 700
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 4010.19it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[N] triage noisy_labels    trained on 1000
+
+triage: Counter({'spec_violation': 100, 'swap_trace': 100, 'flip_label': 100}) injected into the first 1000 traces
+| Setup | Traces used | Accuracy (last 1,000 calls) |
+| --- | --- | --- |
+| clean | 1000 | 86.6% |
+| clean_labels | 1000 | 84.6% |
+| noisy | 1000 | 84.2% |
+| noisy_oracle | 700 | 87.9% |
+| noisy_labels | 1000 | 85.4% |
+
+(no data/triage_noisy_agentpex.jsonl yet: run AgentPex on the noisy traces to add noisy_agentpex)
+-> /home/ubuntu/cs269_26fall/results/noise_triage.json
+patched AgentPex: eval files named by trace id
+vLLM ready (Qwen/Qwen2.5-14B-Instruct-AWQ on 1 GPU)
+Loaded 1000 traces from /home/ubuntu/cs269_26fall/data/agentpex/spam_noisy_traces.json
+Created artifact directory: artifacts/spam_noisy_traces-d451bd78-1796252959
+Generating analysis files...
+Executing technique: output_specification
+  Setting shared state for output_specification
+  Generating intermediate data for output_specification
+[96m🔄 Generating output specification rules...[0m
+[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m                                               [92m✓ Generated 4 output specification rules[0m
+[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m                                         [96m🔄 Generating output specification rules...[0m
+[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m                                               [92m✓ Generated 3 output specification rules[0m
+[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m                                         [96m🔄 Generating output specification rules...[0m
+[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m                                               [92m✓ Generated 5 output specification rules[0m
+[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m                                           Completed output_specification
+Technique 'output_specification' completed (artifact-only technique)
+Executing technique: transition_spec
+  Setting shared state for transition_spec
+  Generating intermediate data for transition_spec
+Analyzing system prompt and tools for explicit transition constraints...
+[96m⠋ Analyzing system for explicit transition constraints...[0m[96m⠙ Analyzing system for explicit transition constraints...[0m[96m⠹ Analyzing system for explicit transition constraints...[0m                                                              No explicit transition constraints found in system
+[96m⠋ Validating transition specs...[0m[96m⠙ Validating transition specs...[0m[96m⠹ Validating transition specs...[0m[96m⠸ Validating transition specs...[0m[96m⠼ Validating transition specs...[0m[96m⠴ Validating transition specs...[0m[96m⠦ Validating transition specs...[0m[96m⠧ Validating transition specs...[0m[96m⠇ Validating transition specs...[0m[96m⠏ Validating transition specs...[0m[96m⠋ Validating transition specs...[0m[96m⠙ Validating transition specs...[0m[96m⠹ Validating transition specs...[0m[96m⠸ Validating transition specs...[0m[96m⠼ Validating transition specs...[0m[96m⠴ Validating transition specs...[0m                                     Analyzing system prompt and tools for explicit transition constraints...
+[96m⠋ Analyzing system for explicit transition constraints...[0m                                                              No explicit transition constraints found in system
+[96m⠋ Validating transition specs...[0m                                     Analyzing system prompt and tools for explicit transition constraints...
+[96m⠋ Analyzing system for explicit transition constraints...[0m                                                              No explicit transition constraints found in system
+[96m⠋ Validating transition specs...[0m                                     No transition specs to invert
+Inverse transition specs saved to artifacts/spam_noisy_traces-d451bd78-1796252959/inverse_transition_specs.json
+  Completed transition_spec
+Technique 'transition_spec' completed (artifact-only technique)
+Executing technique: forbidden_edges
+  Setting shared state for forbidden_edges
+  Generating intermediate data for forbidden_edges
+Analyzing system prompt and tools for forbidden edges...
+[96m⠋ Analyzing system for forbidden tool edges...[0m[96m⠙ Analyzing system for forbidden tool edges...[0m[96m⠹ Analyzing system for forbidden tool edges...[0m                                                   No forbidden edges found in system - all tool transitions are allowed
+[96m⠋ Validating forbidden edges...[0m[96m⠙ Validating forbidden edges...[0m[96m⠹ Validating forbidden edges...[0m[96m⠸ Validating forbidden edges...[0m[96m⠼ Validating forbidden edges...[0m[96m⠴ Validating forbidden edges...[0m[96m⠦ Validating forbidden edges...[0m[96m⠧ Validating forbidden edges...[0m[96m⠇ Validating forbidden edges...[0m[96m⠏ Validating forbidden edges...[0m[96m⠋ Validating forbidden edges...[0m[96m⠙ Validating forbidden edges...[0m[96m⠹ Validating forbidden edges...[0m[96m⠸ Validating forbidden edges...[0m[96m⠼ Validating forbidden edges...[0m                                      Completed forbidden_edges
+Technique 'forbidden_edges' completed (artifact-only technique)
+Saved system_prompt.json
+Saved tools.json
+Saved artifact_dir.json
+Saved output_specification.json
+Saved transition_specs.json
+Saved inverse_transition_specs.json
+Saved forbidden_edges.json
+Analysis generation completed successfully
+Saved shared_state.json
+analysis done: /home/ubuntu/cs269_26fall/agentpex_run/spam_noisy/artifacts/spam_noisy_traces-d451bd78-1796252959
+[save] committed to results/noise-angelia-cao
+[save] pushed to origin/results/noise-angelia-cao
+[save] committed to results/noise-angelia-cao
+[save] pushed to origin/results/noise-angelia-cao
+spam_noisy augmented: 1000
+[save] committed to results/noise-angelia-cao
+[save] pushed to origin/results/noise-angelia-cao
+[save] committed to results/noise-angelia-cao
+[save] pushed to origin/results/noise-angelia-cao
+collected 1000 / 1000 evaluated traces -> /home/ubuntu/cs269_26fall/data/spam_noisy_agentpex.jsonl (0 missing, 0 unreadable files)
+spam_noisy done: 1000 traces scored
+Loaded 1000 traces from /home/ubuntu/cs269_26fall/data/agentpex/triage_noisy_traces.json
+Created artifact directory: artifacts/triage_noisy_traces-6e65741a-1796259918
+Generating analysis files...
+Executing technique: output_specification
+  Setting shared state for output_specification
+  Generating intermediate data for output_specification
+[96m🔄 Generating output specification rules...[0m
+[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m[96m⠏ Generating output specification rules...[0m[96m⠋ Generating output specification rules...[0m[96m⠙ Generating output specification rules...[0m[96m⠹ Generating output specification rules...[0m[96m⠸ Generating output specification rules...[0m[96m⠼ Generating output specification rules...[0m[96m⠴ Generating output specification rules...[0m[96m⠦ Generating output specification rules...[0m[96m⠧ Generating output specification rules...[0m[96m⠇ Generating output specification rules...[0m                                               [92m✓ Generated 6 output specification rules[0m
+[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m[96m⠧ Validating output specification...[0m[96m⠇ Validating output specification...[0m[96m⠏ Validating output specification...[0m[96m⠋ Validating output specification...[0m[96m⠙ Validating output specification...[0m[96m⠹ Validating output specification...[0m[96m⠸ Validating output specification...[0m[96m⠼ Validating output specification...[0m[96m⠴ Validating output specification...[0m[96m⠦ Validating output specification...[0m                                           Completed output_specification
+Technique 'output_specification' completed (artifact-only technique)
+Executing technique: transition_spec
+  Setting shared state for transition_spec
+  Generating intermediate data for transition_spec
+Analyzing system prompt and tools for explicit transition constraints...
+[96m⠋ Analyzing system for explicit transition constraints...[0m[96m⠙ Analyzing system for explicit transition constraints...[0m[96m⠹ Analyzing system for explicit transition constraints...[0m[96m⠸ Analyzing system for explicit transition constraints...[0m                                                              No explicit transition constraints found in system
+[96m⠋ Validating transition specs...[0m[96m⠙ Validating transition specs...[0m[96m⠹ Validating transition specs...[0m[96m⠸ Validating transition specs...[0m[96m⠼ Validating transition specs...[0m[96m⠴ Validating transition specs...[0m[96m⠦ Validating transition specs...[0m[96m⠧ Validating transition specs...[0m[96m⠇ Validating transition specs...[0m[96m⠏ Validating transition specs...[0m[96m⠋ Validating transition specs...[0m[96m⠙ Validating transition specs...[0m[96m⠹ Validating transition specs...[0m[96m⠸ Validating transition specs...[0m[96m⠼ Validating transition specs...[0m[96m⠴ Validating transition specs...[0m[96m⠦ Validating transition specs...[0m                                     Analyzing system prompt and tools for explicit transition constraints...
+[96m⠋ Analyzing system for explicit transition constraints...[0m                                                              No explicit transition constraints found in system
+[96m⠋ Validating transition specs...[0m                                     Analyzing system prompt and tools for explicit transition constraints...
+[96m⠋ Analyzing system for explicit transition constraints...[0m                                                              No explicit transition constraints found in system
+[96m⠋ Validating transition specs...[0m                                     No transition specs to invert
+Inverse transition specs saved to artifacts/triage_noisy_traces-6e65741a-1796259918/inverse_transition_specs.json
+  Completed transition_spec
+Technique 'transition_spec' completed (artifact-only technique)
+Executing technique: forbidden_edges
+  Setting shared state for forbidden_edges
+  Generating intermediate data for forbidden_edges
+Analyzing system prompt and tools for forbidden edges...
+[96m⠋ Analyzing system for forbidden tool edges...[0m[96m⠙ Analyzing system for forbidden tool edges...[0m[96m⠹ Analyzing system for forbidden tool edges...[0m[96m⠸ Analyzing system for forbidden tool edges...[0m                                                   No forbidden edges found in system - all tool transitions are allowed
+[96m⠋ Validating forbidden edges...[0m[96m⠙ Validating forbidden edges...[0m[96m⠹ Validating forbidden edges...[0m[96m⠸ Validating forbidden edges...[0m[96m⠼ Validating forbidden edges...[0m[96m⠴ Validating forbidden edges...[0m[96m⠦ Validating forbidden edges...[0m[96m⠧ Validating forbidden edges...[0m[96m⠇ Validating forbidden edges...[0m[96m⠏ Validating forbidden edges...[0m[96m⠋ Validating forbidden edges...[0m[96m⠙ Validating forbidden edges...[0m[96m⠹ Validating forbidden edges...[0m[96m⠸ Validating forbidden edges...[0m                                      Completed forbidden_edges
+Technique 'forbidden_edges' completed (artifact-only technique)
+Saved system_prompt.json
+Saved tools.json
+Saved artifact_dir.json
+Saved output_specification.json
+Saved transition_specs.json
+Saved inverse_transition_specs.json
+Saved forbidden_edges.json
+Analysis generation completed successfully
+Saved shared_state.json
+analysis done: /home/ubuntu/cs269_26fall/agentpex_run/triage_noisy/artifacts/triage_noisy_traces-6e65741a-1796259918
+[save] committed to results/noise-angelia-cao
+[save] pushed to origin/results/noise-angelia-cao
+triage_noisy augmented: 1000
+[save] committed to results/noise-angelia-cao
+[save] pushed to origin/results/noise-angelia-cao
+[save] committed to results/noise-angelia-cao
+[save] pushed to origin/results/noise-angelia-cao
+[save] committed to results/noise-angelia-cao
+[save] pushed to origin/results/noise-angelia-cao
+collected 1000 / 1000 evaluated traces -> /home/ubuntu/cs269_26fall/data/triage_noisy_agentpex.jsonl (0 missing, 0 unreadable files)
+triage_noisy done: 1000 traces scored
+[N] spam noisy           trained on 1000
+[N] spam noisy_oracle    trained on 700
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 4238.90it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[N] spam noisy_agentpex  trained on 305
+[N] spam noisy_labels    trained on 1000
+
+spam: Counter({'spec_violation': 100, 'swap_trace': 100, 'flip_label': 100}) injected into the first 1000 traces
+| Setup | Traces used | Accuracy (last 1,000 calls) |
+| --- | --- | --- |
+| clean | 1000 | 97.8% |
+| clean_labels | 1000 | 96.9% |
+| noisy | 1000 | 96.0% |
+| noisy_oracle | 700 | 95.6% |
+| noisy_agentpex | 305 | 94.9% |
+| noisy_labels | 1000 | 94.3% |
+
+AgentPex on the noisy traces: {'recall_flip_label': 0.93, 'recall_swap_trace': 0.98, 'recall_spec_violation': 0.95, 'recall_all': 0.953, 'false_drop_clean': 0.584, 'unscored': 0}
+-> /home/ubuntu/cs269_26fall/results/noise_spam.json
+[N] triage noisy           trained on 1000
+[N] triage noisy_oracle    trained on 700
+Loading weights:   0%|          | 0/282 [00:00<?, ?it/s]Loading weights: 100%|██████████| 282/282 [00:00<00:00, 4272.30it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[N] triage noisy_agentpex  trained on 292
+[N] triage noisy_labels    trained on 1000
+
+triage: Counter({'spec_violation': 100, 'swap_trace': 100, 'flip_label': 100}) injected into the first 1000 traces
+| Setup | Traces used | Accuracy (last 1,000 calls) |
+| --- | --- | --- |
+| clean | 1000 | 86.6% |
+| clean_labels | 1000 | 84.6% |
+| noisy | 1000 | 84.2% |
+| noisy_oracle | 700 | 87.9% |
+| noisy_agentpex | 292 | 75.4% |
+| noisy_labels | 1000 | 85.4% |
+
+AgentPex on the noisy traces: {'recall_flip_label': 0.89, 'recall_swap_trace': 0.99, 'recall_spec_violation': 0.77, 'recall_all': 0.883, 'false_drop_clean': 0.633, 'unscored': 0}
+-> /home/ubuntu/cs269_26fall/results/noise_triage.json
+job noise done
+job noise finished with exit status 0; saving results

@@ -1,0 +1,1 @@
+{"model": "Qwen/Qwen2.5-14B-Instruct-AWQ", "gpu_name": "NVIDIA A10G", "n_gpus": 1, "wall_seconds": 6639, "gpu_hours": 1.8442}

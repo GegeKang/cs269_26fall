@@ -18,7 +18,8 @@ def ece(conf: np.ndarray, correct: np.ndarray, n_bins: int = 10) -> float:
 
 def risk_coverage(conf: np.ndarray, correct: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Answer the most confident calls first: error rate among answered calls vs. fraction answered."""
-    order = np.argsort(-np.asarray(conf))
+    # Stable sort: many calls share a confidence of ~1.0, and an unstable sort made AURC differ between machines
+    order = np.argsort(-np.asarray(conf), kind="stable")
     c = np.asarray(correct, float)[order]
     answered = np.arange(1, len(c) + 1)
     coverage = answered / len(c)
@@ -45,3 +46,16 @@ def formula_break_even(c_collect: float, c_train: float, c_llm: float, fallback_
     """N* = (C_collect + C_train) / (c_LLM (1 - f) - c_student); None when the denominator is not positive."""
     saving = c_llm * (1 - fallback_rate) - c_student
     return (c_collect + c_train) / saving if saving > 0 else None
+
+
+def mcnemar_exact(correct_a: np.ndarray, correct_b: np.ndarray) -> dict:
+    """Paired comparison of two classifiers on the same calls: exact two-sided McNemar (binomial) test.
+
+    b = calls only A gets right, c = calls only B gets right; p = P(as uneven a split | each discordant call is a coin flip).
+    """
+    from math import comb
+    a, bb = np.asarray(correct_a, bool), np.asarray(correct_b, bool)
+    b, c = int((a & ~bb).sum()), int((~a & bb).sum())
+    n, k = b + c, min(b, c)
+    p = 1.0 if n == 0 else min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n)
+    return {"only_a_right": b, "only_b_right": c, "diff_points": float(100 * (a.mean() - bb.mean())), "p_value": float(p)}

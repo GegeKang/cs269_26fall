@@ -8,6 +8,7 @@ Teacher: 97.9% vs ground truth, $0.00155/call (labels-only call: 0.79x), median 
 | Filter | Traces checked | Teacher errors | Rejected | Precision | Recall | Error rate before -> after | AUC (score) | Cost |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Haiku checker (AI Function) | 1500 | 35 | 34 (2.3%) | 41.2% | 40.0% | 2.3% -> 1.4% | - | $2.17 |
+| AgentPex (Qwen2.5-32B-Instruct-AWQ, L40S) | 1500 | 35 | 253 (16.9%) | 7.9% | 57.1% | 2.3% -> 1.2% | 0.742 | $4.50 |
 
 ### Stream replay (tau = 0.90, semantic threshold = 0.90, calibration guard = 20)
 
@@ -21,6 +22,7 @@ Teacher: 97.9% vs ground truth, $0.00155/call (labels-only call: 0.79x), median 
 | T5 labels only | $1.44 | 61% | 96.6% | 97.6% | 14.9% | 1.08s / 0.04s | 0.014 | 204 | 689 |
 | T5 labels + reasoning | $1.70 | 54% | 97.6% | 98.6% | 13.6% | 1.11s / 0.04s | 0.003 | 406 | 821 |
 | T5 + reasoning, filtered (Haiku checker) | $2.44 | 34% | 97.7% | 98.9% | 3.3% | 0.25s / 0.04s | 0.000 | 1531 | 980 |
+| T5 + reasoning, filtered (AgentPex) | $5.53 | -50% | 98.0% | 99.5% | 7.3% | 0.54s / 0.06s | 0.002 | never | 3661 |
 
 ### Without the calibration guard (cold-start overconfidence trap)
 
@@ -37,18 +39,57 @@ Teacher: 97.9% vs ground truth, $0.00155/call (labels-only call: 0.79x), median 
 
 | Setup | N | Acc. vs GT | Agree w/ teacher | ECE | AURC | Train |
 | --- | --- | --- | --- | --- | --- | --- |
-| Reasoning, filtered (Haiku checker) | 10 | 90.5% | 90.0% | 0.096 | 0.080 | 56s ($0.107) |
+| Reasoning, filtered (Haiku checker) | 10 | 90.5% | 90.0% | 0.096 | 0.083 | 56s ($0.107) |
 | Reasoning, filtered (Haiku checker) | 100 | 94.4% | 93.9% | 0.016 | 0.007 | 57s ($0.109) |
 | Reasoning, filtered (Haiku checker) | 1000 | 98.2% | 97.9% | 0.006 | 0.001 | 222s ($0.424) |
-| Labels only | 10 | 87.4% | 86.7% | 0.123 | 0.087 | 30s ($0.057) |
-| Labels only | 100 | 95.2% | 94.9% | 0.048 | 0.037 | 29s ($0.055) |
+| Reasoning, filtered (AgentPex) | 10 | 90.4% | 89.5% | 0.095 | 0.104 | 61s ($0.031) |
+| Reasoning, filtered (AgentPex) | 100 | 94.4% | 94.1% | 0.041 | 0.008 | 60s ($0.031) |
+| Reasoning, filtered (AgentPex) | 1000 | 97.1% | 97.0% | 0.009 | 0.002 | 195s ($0.101) |
+| Labels only | 10 | 87.4% | 86.7% | 0.123 | 0.111 | 30s ($0.057) |
+| Labels only | 100 | 95.2% | 94.9% | 0.048 | 0.060 | 29s ($0.055) |
 | Labels only | 1000 | 96.9% | 96.8% | 0.007 | 0.002 | 118s ($0.226) |
-| Labels + reasoning | 10 | 90.5% | 90.0% | 0.096 | 0.080 | 57s ($0.108) |
+| Labels + reasoning | 10 | 90.5% | 90.0% | 0.096 | 0.083 | 57s ($0.108) |
 | Labels + reasoning | 100 | 93.0% | 92.5% | 0.015 | 0.009 | 56s ($0.108) |
 | Labels + reasoning | 1000 | 97.8% | 97.7% | 0.004 | 0.001 | 222s ($0.425) |
 | Logistic regression | 10 | 87.1% | 86.8% | 0.264 | 0.034 | - |
 | Logistic regression | 100 | 92.9% | 92.4% | 0.134 | 0.010 | - |
 | Logistic regression | 1000 | 96.1% | 95.6% | 0.040 | 0.004 | - |
+
+### Paired tests on the Part A window (exact McNemar, one seed)
+
+| N | A | B | A - B (points) | Only A right / only B right | p |
+| --- | --- | --- | --- | --- | --- |
+| 10 | Labels + reasoning | Labels only | +3.1 | 71 / 40 | 0.004 |
+| 10 | Reasoning, filtered (Haiku checker) | Labels + reasoning | +0.0 | 0 / 0 | 1.000 |
+| 10 | Reasoning, filtered (AgentPex) | Labels + reasoning | -0.1 | 31 / 32 | 1.000 |
+| 100 | Labels + reasoning | Labels only | -2.2 | 11 / 33 | 0.001 |
+| 100 | Reasoning, filtered (Haiku checker) | Labels + reasoning | +1.4 | 35 / 21 | 0.081 |
+| 100 | Reasoning, filtered (AgentPex) | Labels + reasoning | +1.4 | 37 / 23 | 0.092 |
+| 1000 | Labels + reasoning | Labels only | +0.9 | 20 / 11 | 0.150 |
+| 1000 | Reasoning, filtered (Haiku checker) | Labels + reasoning | +0.4 | 5 / 1 | 0.219 |
+| 1000 | Reasoning, filtered (AgentPex) | Labels + reasoning | -0.7 | 8 / 15 | 0.210 |
+
+### Noise experiment (30% of the first 1000 traces corrupted, seed 0; student trained on the first 1000 calls, scored on the last 1,000)
+
+| Training set | Traces used | Acc. vs GT |
+| --- | --- | --- |
+| Labels only, clean traces | 1000 | 96.9% |
+| Labels + reasoning, clean traces | 1000 | 97.8% |
+| Labels only, noisy traces | 1000 | 94.3% |
+| Labels + reasoning, noisy traces | 1000 | 96.0% |
+| Labels + reasoning, noisy minus AgentPex rejects | 305 | 94.9% |
+| Labels + reasoning, noisy minus injected (oracle) | 700 | 95.6% |
+
+AgentPex on the noisy traces (Qwen2.5-14B-Instruct-AWQ on A10G, 1.93 GPU-hours): drops 93.0% of flip_label, 98.0% of swap_trace, 95.0% of spec_violation (95.3% of all injected), and 58.4% of the clean traces.
+
+| A | B | A - B (points) | Only A right / only B right | p |
+| --- | --- | --- | --- | --- |
+| Labels + reasoning, noisy traces | Labels + reasoning, clean traces | -1.8 | 9 / 27 | 0.004 |
+| Labels + reasoning, noisy minus injected (oracle) | Labels + reasoning, noisy traces | -0.4 | 24 / 28 | 0.678 |
+| Labels + reasoning, noisy minus AgentPex rejects | Labels + reasoning, noisy traces | -1.1 | 25 / 36 | 0.200 |
+| Labels + reasoning, noisy minus AgentPex rejects | Labels + reasoning, noisy minus injected (oracle) | -0.7 | 34 / 41 | 0.489 |
+| Labels only, noisy traces | Labels only, clean traces | -2.6 | 22 / 48 | 0.003 |
+| Labels only, noisy traces | Labels + reasoning, noisy traces | -1.7 | 14 / 31 | 0.016 |
 
 ## triage
 Teacher: 89.0% vs ground truth, $0.00164/call (labels-only call: 0.81x), median latency 4.44s.
@@ -58,6 +99,7 @@ Teacher: 89.0% vs ground truth, $0.00164/call (labels-only call: 0.81x), median 
 | Filter | Traces checked | Teacher errors | Rejected | Precision | Recall | Error rate before -> after | AUC (score) | Cost |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Haiku checker (AI Function) | 1500 | 159 | 397 (26.5%) | 24.4% | 61.0% | 10.6% -> 5.6% | - | $2.52 |
+| AgentPex (Qwen2.5-32B-Instruct-AWQ, L40S) | 1498 | 159 | 325 (21.7%) | 18.5% | 37.7% | 10.6% -> 8.4% | 0.602 | not recorded |
 
 ### Stream replay (tau = 0.90, semantic threshold = 0.90, calibration guard = 20)
 
@@ -66,11 +108,12 @@ Teacher: 89.0% vs ground truth, $0.00164/call (labels-only call: 0.81x), median 
 | Always LLM | $3.99 | 0% | 89.0% | 100.0% | 100.0% | 7.17s / 3.93s | - | - | - |
 | Exact-match cache | $3.99 | 0% | 89.0% | 100.0% | 100.0% | 7.17s / 3.93s | - | never | - |
 | Semantic cache | $3.69 | 7% | 88.5% | 98.7% | 88.1% | 6.29s / 3.09s | - | 155 | - |
-| Logistic regression | $3.17 | 20% | 88.7% | 99.4% | 68.3% | 4.77s / 1.68s | 0.028 | 138 | 50 |
+| Logistic regression | $3.17 | 20% | 88.7% | 99.4% | 68.3% | 4.77s / 1.67s | 0.028 | 138 | 57 |
 | Zero-shot Decider | $3.93 | 1% | 89.0% | 100.0% | 90.1% | 6.49s / 3.36s | 0.069 | 71 | - |
 | T5 labels only | $3.09 | 22% | 88.0% | 97.6% | 44.2% | 3.42s / 0.04s | 0.045 | 319 | 1775 |
 | T5 labels + reasoning | $3.93 | 1% | 87.9% | 96.2% | 37.3% | 2.70s / 0.04s | 0.062 | 2896 | 2094 |
 | T5 + reasoning, filtered (Haiku checker) | $6.02 | -51% | 89.0% | 97.5% | 27.9% | 1.83s / 0.04s | 0.062 | never | 4476 |
+| T5 + reasoning, filtered (AgentPex) | not recorded | - | 88.9% | 98.0% | 25.4% | 1.94s / 0.05s | 0.054 | - | - |
 
 ### Without the calibration guard (cold-start overconfidence trap)
 
@@ -89,14 +132,53 @@ Teacher: 89.0% vs ground truth, $0.00164/call (labels-only call: 0.81x), median 
 | --- | --- | --- | --- | --- | --- | --- |
 | Reasoning, filtered (Haiku checker) | 10 | 74.0% | 74.7% | 0.402 | 0.196 | 55s ($0.105) |
 | Reasoning, filtered (Haiku checker) | 100 | 74.6% | 76.6% | 0.050 | 0.110 | 56s ($0.107) |
-| Reasoning, filtered (Haiku checker) | 1000 | 84.9% | 89.0% | 0.121 | 0.077 | 165s ($0.315) |
-| Labels only | 10 | 63.4% | 68.8% | 0.363 | 0.334 | 29s ($0.055) |
+| Reasoning, filtered (Haiku checker) | 1000 | 84.9% | 89.0% | 0.121 | 0.071 | 165s ($0.315) |
+| Reasoning, filtered (AgentPex) | 10 | 65.8% | 68.2% | 0.306 | 0.203 | 59s ($0.030) |
+| Reasoning, filtered (AgentPex) | 100 | 64.7% | 66.6% | 0.121 | 0.242 | 58s ($0.030) |
+| Reasoning, filtered (AgentPex) | 1000 | 80.9% | 84.9% | 0.089 | 0.109 | 183s ($0.095) |
+| Labels only | 10 | 63.4% | 68.8% | 0.363 | 0.348 | 29s ($0.055) |
 | Labels only | 100 | 76.4% | 81.1% | 0.064 | 0.143 | 28s ($0.054) |
 | Labels only | 1000 | 84.6% | 90.6% | 0.057 | 0.073 | 114s ($0.217) |
-| Labels + reasoning | 10 | 63.9% | 70.3% | 0.360 | 0.327 | 55s ($0.106) |
+| Labels + reasoning | 10 | 63.9% | 70.3% | 0.360 | 0.338 | 55s ($0.106) |
 | Labels + reasoning | 100 | 73.1% | 75.0% | 0.108 | 0.181 | 55s ($0.106) |
 | Labels + reasoning | 1000 | 86.6% | 91.9% | 0.077 | 0.089 | 219s ($0.419) |
 | Logistic regression | 10 | 56.2% | 61.3% | 0.072 | 0.325 | - |
 | Logistic regression | 100 | 66.6% | 71.2% | 0.048 | 0.260 | - |
 | Logistic regression | 1000 | 75.4% | 78.5% | 0.022 | 0.131 | - |
+
+### Paired tests on the Part A window (exact McNemar, one seed)
+
+| N | A | B | A - B (points) | Only A right / only B right | p |
+| --- | --- | --- | --- | --- | --- |
+| 10 | Labels + reasoning | Labels only | +0.5 | 24 / 19 | 0.542 |
+| 10 | Reasoning, filtered (Haiku checker) | Labels + reasoning | +10.1 | 176 / 75 | 0.000 |
+| 10 | Reasoning, filtered (AgentPex) | Labels + reasoning | +1.9 | 119 / 100 | 0.224 |
+| 100 | Labels + reasoning | Labels only | -3.3 | 41 / 74 | 0.003 |
+| 100 | Reasoning, filtered (Haiku checker) | Labels + reasoning | +1.5 | 77 / 62 | 0.235 |
+| 100 | Reasoning, filtered (AgentPex) | Labels + reasoning | -8.4 | 137 / 221 | 0.000 |
+| 1000 | Labels + reasoning | Labels only | +2.0 | 39 / 19 | 0.012 |
+| 1000 | Reasoning, filtered (Haiku checker) | Labels + reasoning | -1.7 | 28 / 45 | 0.060 |
+| 1000 | Reasoning, filtered (AgentPex) | Labels + reasoning | -5.7 | 38 / 95 | 0.000 |
+
+### Noise experiment (30% of the first 1000 traces corrupted, seed 0; student trained on the first 1000 calls, scored on the last 1,000)
+
+| Training set | Traces used | Acc. vs GT |
+| --- | --- | --- |
+| Labels only, clean traces | 1000 | 84.6% |
+| Labels + reasoning, clean traces | 1000 | 86.6% |
+| Labels only, noisy traces | 1000 | 85.4% |
+| Labels + reasoning, noisy traces | 1000 | 84.2% |
+| Labels + reasoning, noisy minus AgentPex rejects | 292 | 75.4% |
+| Labels + reasoning, noisy minus injected (oracle) | 700 | 87.9% |
+
+AgentPex on the noisy traces (Qwen2.5-14B-Instruct-AWQ on A10G, 1.84 GPU-hours): drops 89.0% of flip_label, 99.0% of swap_trace, 77.0% of spec_violation (88.3% of all injected), and 63.3% of the clean traces.
+
+| A | B | A - B (points) | Only A right / only B right | p |
+| --- | --- | --- | --- | --- |
+| Labels + reasoning, noisy traces | Labels + reasoning, clean traces | -2.4 | 57 / 81 | 0.050 |
+| Labels + reasoning, noisy minus injected (oracle) | Labels + reasoning, noisy traces | +3.7 | 69 / 32 | 0.000 |
+| Labels + reasoning, noisy minus AgentPex rejects | Labels + reasoning, noisy traces | -8.8 | 45 / 133 | 0.000 |
+| Labels + reasoning, noisy minus AgentPex rejects | Labels + reasoning, noisy minus injected (oracle) | -12.5 | 22 / 147 | 0.000 |
+| Labels only, noisy traces | Labels only, clean traces | +0.8 | 75 / 67 | 0.557 |
+| Labels only, noisy traces | Labels + reasoning, noisy traces | +1.2 | 38 / 26 | 0.169 |
 

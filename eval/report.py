@@ -20,7 +20,7 @@ from baselines.logreg import make_logreg_compiler
 from common.config import (COMPILE_POINTS, DATA_DIR, DEFAULT_TAU, FIGURES_DIR, RESULTS_DIR, TASKS, TAU_GRID,
                            gpu_price_per_second)
 from common.io import read_jsonl, total_spend
-from eval.metrics import aurc, ece, empirical_break_even, formula_break_even, risk_coverage
+from eval.metrics import aurc, ece, empirical_break_even, formula_break_even, mcnemar_exact, risk_coverage
 from eval.simulate import (GPU_PER_SECOND, labels_only_cost, load_task, recost_compiled, replay_always_llm, replay_compiled,
                            replay_exact_cache, replay_semantic_cache, replay_zero_shot)
 
@@ -28,6 +28,13 @@ CACHE = RESULTS_DIR / "cache"
 SETUPS = ("labels", "labels_reasoning", "filtered", "filtered_agentpex")
 GUARD = 20  # calibration guard used for the main stream results (min held-out labels)
 SEM_THRESHOLDS = (0.80, 0.85, 0.90, 0.95)
+# Setups whose teacher calls ask only for the label (the cheaper call); all others pay for the reasoning too
+LABELS_ONLY_KEYS = ("t5_labels", "logreg")
+NOISE_ORDER = ("clean_labels", "clean", "noisy_labels", "noisy", "noisy_agentpex", "noisy_oracle")
+NOISE_NICE = {"clean_labels": "Labels only, clean traces", "clean": "Labels + reasoning, clean traces",
+              "noisy_labels": "Labels only, noisy traces", "noisy": "Labels + reasoning, noisy traces",
+              "noisy_agentpex": "Labels + reasoning, noisy minus AgentPex rejects",
+              "noisy_oracle": "Labels + reasoning, noisy minus injected (oracle)"}
 DEFAULT_SEM = 0.90
 
 # Fixed color per entity (reference categorical palette, light mode); always-LLM is the neutral reference
@@ -108,6 +115,11 @@ def filter_stats(task: str, log) -> dict:
              "recall_of_teacher_errors": float((rej & w).sum() / max(1, w.sum())),
              "error_rate_before": float(w.mean()), "error_rate_after": float(w[~rej].mean()) if (~rej).any() else None,
              "share_discarded": float(rej.mean()), "cost_usd": float(cost[checked].sum())}
+        if name == "agentpex":
+            m = log.agentpex_meta or {}
+            d["model"], d["gpu_name"] = m.get("model"), m.get("gpu_name")
+            if not log.agentpex_cost_recorded:
+                d["cost_usd"] = None
         if score is not None and 0 < w.sum() < len(w):
             d["auc_score_detects_error"] = float(roc_auc_score(w, -score[checked]))  # low score = likely wrong
         out[name] = d
@@ -182,16 +194,21 @@ def summarize_replay(r, log, always) -> dict:
         "train_cost_usd": train_cost,
         "n_compiles": len(r.compiles),
         "empirical_break_even_calls": empirical_break_even(r.cum_cost, always.cum_cost),
+        "cost_known": not (base_key(r.name) == "t5_filtered_agentpex" and not log.agentpex_cost_recorded),
     }
     # Formula N*: C_collect = teacher cost before the first compile (+ verification), c_LLM mean teacher cost,
     # f = fallback rate after the first compile, c_student = mean student serving cost
     if r.compiles:
         c_collect = float((r.cost[:first] + r.extra_cost[:first]).sum())
-        c_llm = float(labels_only_cost(log).mean() if base_key(r.name) != "t5_labels_reasoning" and base_key(r.name) != "t5_filtered" else log.llm_cost.mean())
+        c_llm = float(labels_only_cost(log).mean() if base_key(r.name) in LABELS_ONLY_KEYS else log.llm_cost.mean())
         stud = r.cost[first:][~r.used_llm[first:]]
         c_student = float(stud.mean()) if len(stud) else 0.0
         s["formula_break_even_calls"] = formula_break_even(c_collect, train_cost, c_llm, s["escalation_rate_after_first_compile"], c_student)
         s["c_student_usd"] = c_student
+    if not s["cost_known"]:
+        # The AgentPex GPU time was not recorded for this task: every cost-derived number would be wrong
+        for k in ("total_cost_usd", "savings_pct", "empirical_break_even_calls", "formula_break_even_calls"):
+            s[k] = None
     return s
 
 
@@ -242,12 +259,14 @@ def stream_replays(task: str, log, emb, emb_seconds, student_seconds, student_gp
 
 # ---------------------------------------------------------------- figures
 
-def fig_cumulative_cost(task, replays, always):
+def fig_cumulative_cost(task, replays, always, cost_known=True):
     fig, ax = plt.subplots(figsize=(7.5, 4.6))
     x = np.arange(1, len(always.cost) + 1)
     ends = []
     for r in replays:
         k = base_key(r.name)
+        if k == "t5_filtered_agentpex" and not cost_known:
+            continue
         lw, ls = (1.5, (0, (4, 3))) if k == "always_llm" else (2, "-")
         ax.plot(x, r.cum_cost, color=COLORS[k], lw=lw, ls=ls, label=NICE[k])
         ends.append((r.cum_cost[-1], NICE[k], COLORS[k]))
@@ -277,6 +296,8 @@ def fig_cost_accuracy(task, summaries, sweep_summaries, teacher_acc):
     fig, ax = plt.subplots(figsize=(6.5, 4.4))
     groups: dict[str, list] = {}
     for s in sweep_summaries:
+        if s["total_cost_usd"] is None:
+            continue
         groups.setdefault(base_key(s["name"]), []).append(s)
     for k, ss in groups.items():
         ss = sorted(ss, key=lambda s: s["total_cost_usd"])
@@ -284,7 +305,7 @@ def fig_cost_accuracy(task, summaries, sweep_summaries, teacher_acc):
                 marker="o", ms=5, mec="white", mew=1.5, label=f"{NICE[k]} (sweep)")
     for s in summaries:
         k = base_key(s["name"])
-        if k in groups:
+        if k in groups or s["total_cost_usd"] is None:
             continue
         ax.plot(s["total_cost_usd"], s["accuracy_vs_gt"], "o", ms=9, color=COLORS[k], mec="white", mew=2, label=NICE[k])
     ax.axhline(teacher_acc, color="#999999", lw=0.8, ls=":")
@@ -338,6 +359,77 @@ def fig_risk_coverage(task, a):
     plt.close(fig)
 
 
+# ---------------------------------------------------------------- paired tests and the noise experiment
+
+def _correct(path, log):
+    a = pickle.load(open(path, "rb"))
+    return a["probs"].argmax(1) == log.gt[np.array(a["eval_idx"])]
+
+
+def paired_tests(task, log) -> list[dict]:
+    """Exact McNemar tests on the Part A window (same 1,000 calls, one seed): is a setup's gain more than noise?"""
+    pairs = [("labels_reasoning", "labels"), ("filtered", "labels_reasoning"), ("filtered_agentpex", "labels_reasoning")]
+    out = []
+    for n in COMPILE_POINTS:
+        for a, b in pairs:
+            pa, pb = CACHE / f"A_{task}_{a}_{n}.pkl", CACHE / f"A_{task}_{b}_{n}.pkl"
+            if pa.exists() and pb.exists():
+                out.append(dict(mcnemar_exact(_correct(pa, log), _correct(pb, log)), a=a, b=b, n=n))
+    return out
+
+
+def noise_experiment(task, log) -> dict | None:
+    """results/noise_{task}.json (eval/noise_experiment.py) plus paired tests from the cached predictions."""
+    p = RESULTS_DIR / f"noise_{task}.json"
+    if not p.exists():
+        return None
+    res = json.loads(p.read_text())
+    inj = res["injection"]
+    n, tag = inj["n"], f"r{inj['rate']}_s{inj['seed']}"
+    paths = {"clean": CACHE / f"A_{task}_labels_reasoning_{n}.pkl", "clean_labels": CACHE / f"A_{task}_labels_{n}.pkl",
+             **{k: CACHE / f"N_{task}_{k}_{n}_{tag}.pkl" for k in ("noisy", "noisy_oracle", "noisy_agentpex", "noisy_labels")}}
+    corr = {k: _correct(v, log) for k, v in paths.items() if v.exists()}
+    tests = []
+    for a, b in [("noisy", "clean"), ("noisy_oracle", "noisy"), ("noisy_agentpex", "noisy"), ("noisy_agentpex", "noisy_oracle"),
+                 ("noisy_labels", "clean_labels"), ("noisy_labels", "noisy")]:
+        if a in corr and b in corr:
+            tests.append(dict(mcnemar_exact(corr[a], corr[b]), a=a, b=b))
+    meta_p = DATA_DIR / f"{task}_noisy_agentpex_meta.json"
+    res["agentpex_meta"] = json.loads(meta_p.read_text()) if meta_p.exists() else None
+    res["paired_tests"] = tests
+    return res
+
+
+def fig_noise(noise: dict):
+    tasks = [t for t in TASKS if noise.get(t)]
+    if not tasks:
+        return
+    color = {"clean_labels": COLORS["t5_labels"], "noisy_labels": COLORS["t5_labels"],
+             "clean": COLORS["t5_labels_reasoning"], "noisy": COLORS["t5_labels_reasoning"],
+             "noisy_agentpex": COLORS["t5_filtered_agentpex"], "noisy_oracle": COLORS["t5_filtered"]}
+    fig, axes = plt.subplots(1, len(tasks), figsize=(4.2 * len(tasks) + 2.2, 3.4), sharey=True)
+    axes = np.atleast_1d(axes)
+    for ax, task in zip(axes, tasks):
+        rows = noise[task]["setups"]
+        keys = [k for k in NOISE_ORDER if k in rows]
+        y = np.arange(len(keys))[::-1]
+        for yi, k in zip(y, keys):
+            acc = rows[k]["accuracy"]
+            hollow = k.startswith("clean")
+            ax.plot(acc, yi, "o", ms=8, color=color[k], mfc="white" if hollow else color[k], mew=2)
+            ax.annotate(f"{100 * acc:.1f}%  (n={rows[k]['n_train_pool']})", (acc, yi), xytext=(7, 0), textcoords="offset points",
+                        va="center", fontsize=8, color="#191919")
+        ax.set_yticks(y, [NOISE_NICE[k] for k in keys])
+        lo = min(r["accuracy"] for r in rows.values())
+        ax.set_xlim(lo - 0.02, 1.0)
+        ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+        ax.set_title(f"{task.capitalize()}", loc="left", fontsize=11)
+        ax.set_xlabel("Accuracy vs. ground truth (last 1,000 calls)")
+    fig.suptitle("Noise experiment: 30% of the first 1,000 traces corrupted (hollow = clean traces)", x=0.01, ha="left", fontsize=11, y=1.03)
+    fig.savefig(FIGURES_DIR / "noise_experiment.png")
+    plt.close(fig)
+
+
 # ---------------------------------------------------------------- tables
 
 def md_table(rows, cols) -> str:
@@ -351,7 +443,7 @@ def pct(x):
 
 def main():
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    summary, md = {"total_bedrock_spend_usd": total_spend()}, []
+    summary, md, noise = {"total_bedrock_spend_usd": total_spend()}, [], {}
     for task in TASKS:
         log = load_task(task)
         emb, emb_s = stream_embeddings(task)
@@ -371,7 +463,7 @@ def main():
             m = ~np.isnan(r.conf) & ~r.used_llm
             if m.any() and base_key(r.name) != "semantic_cache":
                 s["ece_on_answered"] = ece(r.conf[m], r.pred[m] == log.gt[m])
-        fig_cumulative_cost(task, replays, always)
+        fig_cumulative_cost(task, replays, always, log.agentpex_cost_recorded)
         fig_cost_accuracy(task, sums, sweep_sums, t["accuracy_vs_gt"])
         if a:
             fig_sample_efficiency(task, a, t["accuracy_vs_gt"])
@@ -381,6 +473,10 @@ def main():
                          "sample_efficiency": {k: {kk: vv for kk, vv in x.items() if not kk.startswith("_")} for k, x in a.items()},
                          "stream": sums, "sweeps": sweep_sums, "stream_unguarded": unguarded_sums, "filters": filt,
                          "compiles": {r.name: r.compiles for r in replays if r.compiles}}
+        tests = paired_tests(task, log)
+        noise[task] = noise_experiment(task, log)
+        summary[task]["paired_tests_part_a"] = tests
+        summary[task]["noise_experiment"] = noise[task]
 
         md.append(f"## {task}\n")
         md.append(f"Teacher: {pct(t['accuracy_vs_gt'])} vs ground truth, ${t['cost_per_call_usd']:.5f}/call "
@@ -388,25 +484,26 @@ def main():
         if filt:
             md.append("\n### Trace filters vs. ground truth\n\n")
             md.append(md_table([dict(v, name=k) for k, v in filt.items()], [
-                ("Filter", lambda x: {"haiku_checker": "Haiku checker (AI Function)", "agentpex": "AgentPex (Qwen2.5-72B, local)"}[x["name"]]),
+                ("Filter", lambda x: "Haiku checker (AI Function)" if x["name"] == "haiku_checker" else
+                 f"AgentPex ({(x.get('model') or 'local model').split('/')[-1]}, {(x.get('gpu_name') or '').replace('NVIDIA ', '')})"),
                 ("Traces checked", lambda x: str(x["n_checked"])), ("Teacher errors", lambda x: str(x["teacher_errors"])),
                 ("Rejected", lambda x: f"{x['rejected']} ({pct(x['share_discarded'])})"),
                 ("Precision", lambda x: pct(x["precision_of_rejections"])), ("Recall", lambda x: pct(x["recall_of_teacher_errors"])),
                 ("Error rate before -> after", lambda x: f"{pct(x['error_rate_before'])} -> {pct(x['error_rate_after'])}"),
                 ("AUC (score)", lambda x: f"{x['auc_score_detects_error']:.3f}" if "auc_score_detects_error" in x else "-"),
-                ("Cost", lambda x: f"${x['cost_usd']:.2f}"),
+                ("Cost", lambda x: "not recorded" if x["cost_usd"] is None else f"${x['cost_usd']:.2f}"),
             ]))
         md.append("\n### Stream replay (tau = %.2f, semantic threshold = %.2f, calibration guard = %d)\n\n" % (DEFAULT_TAU, DEFAULT_SEM, GUARD))
         md.append(md_table(sums, [
             ("Strategy", lambda s: NICE[base_key(s["name"])]),
-            ("Total cost", lambda s: f"${s['total_cost_usd']:.2f}"),
-            ("Savings", lambda s: f"{s['savings_pct']:.0f}%"),
+            ("Total cost", lambda s: "not recorded" if s["total_cost_usd"] is None else f"${s['total_cost_usd']:.2f}"),
+            ("Savings", lambda s: "-" if s["savings_pct"] is None else f"{s['savings_pct']:.0f}%"),
             ("Acc. vs GT", lambda s: pct(s["accuracy_vs_gt"])),
             ("Agree w/ teacher", lambda s: pct(s["agreement_with_teacher"])),
             ("Escalation (last 1k)", lambda s: pct(s["escalation_rate_last_1000"])),
             ("Latency mean / median (last 1k)", lambda s: f"{s['mean_latency_last_1000_s']:.2f}s / {s['median_latency_last_1000_s']:.2f}s"),
             ("ECE", lambda s: "-" if s.get("ece_on_answered") is None else f"{s['ece_on_answered']:.3f}"),
-            ("N* empirical", lambda s: "-" if s["name"] == "always_llm" else ("never" if s["empirical_break_even_calls"] is None else str(s["empirical_break_even_calls"]))),
+            ("N* empirical", lambda s: "-" if s["name"] == "always_llm" or not s["cost_known"] else ("never" if s["empirical_break_even_calls"] is None else str(s["empirical_break_even_calls"]))),
             ("N* formula", lambda s: "-" if s.get("formula_break_even_calls") is None else f"{s['formula_break_even_calls']:.0f}"),
         ]))
         if unguarded_sums:
@@ -424,8 +521,38 @@ def main():
                 ("ECE", lambda x: f"{x['ece']:.3f}"), ("AURC", lambda x: f"{x['aurc']:.3f}"),
                 ("Train", lambda x: "-" if "train_seconds" not in x else f"{x['train_seconds']:.0f}s (${x['train_cost_usd']:.3f})"),
             ]))
+        if tests:
+            md.append("\n### Paired tests on the Part A window (exact McNemar, one seed)\n\n")
+            md.append(md_table(tests, [
+                ("N", lambda x: str(x["n"])), ("A", lambda x: NICE[x["a"]]), ("B", lambda x: NICE[x["b"]]),
+                ("A - B (points)", lambda x: f"{x['diff_points']:+.1f}"),
+                ("Only A right / only B right", lambda x: f"{x['only_a_right']} / {x['only_b_right']}"),
+                ("p", lambda x: f"{x['p_value']:.3f}"),
+            ]))
+        nz = noise[task]
+        if nz:
+            inj, m = nz["injection"], nz.get("agentpex_meta") or {}
+            md.append(f"\n### Noise experiment ({inj['rate']:.0%} of the first {inj['n']} traces corrupted, seed {inj['seed']}; "
+                      f"student trained on the first {inj['n']} calls, scored on the last 1,000)\n\n")
+            md.append(md_table([dict(nz["setups"][k], key=k) for k in NOISE_ORDER if k in nz["setups"]], [
+                ("Training set", lambda x: NOISE_NICE[x["key"]]), ("Traces used", lambda x: str(x["n_train_pool"])),
+                ("Acc. vs GT", lambda x: pct(x["accuracy"])),
+            ]))
+            f = nz.get("agentpex_filter")
+            if f:
+                md.append(f"\nAgentPex on the noisy traces ({(m.get('model') or '?').split('/')[-1]} on {(m.get('gpu_name') or '?').replace('NVIDIA ', '')}, "
+                          f"{m.get('gpu_hours', float('nan')):.2f} GPU-hours): drops {pct(f['recall_flip_label'])} of flip_label, "
+                          f"{pct(f['recall_swap_trace'])} of swap_trace, {pct(f['recall_spec_violation'])} of spec_violation "
+                          f"({pct(f['recall_all'])} of all injected), and {pct(f['false_drop_clean'])} of the clean traces.\n")
+            md.append("\n" + md_table(nz["paired_tests"], [
+                ("A", lambda x: NOISE_NICE[x["a"]]), ("B", lambda x: NOISE_NICE[x["b"]]),
+                ("A - B (points)", lambda x: f"{x['diff_points']:+.1f}"),
+                ("Only A right / only B right", lambda x: f"{x['only_a_right']} / {x['only_b_right']}"),
+                ("p", lambda x: f"{x['p_value']:.3f}"),
+            ]))
         md.append("\n")
 
+    fig_noise(noise)
     (RESULTS_DIR / "summary.json").write_text(json.dumps(summary, indent=2, default=float))
     (RESULTS_DIR / "tables.md").write_text("# Results tables (generated by eval/report.py)\n\n" + "".join(md))
     print("".join(md))
