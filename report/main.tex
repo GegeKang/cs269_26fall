@@ -72,7 +72,9 @@ it is confident about. We ask four questions:
 Our contributions are: (i) a closed-loop compile pipeline with a calibrated confidence gate, periodic recompiles
 and a calibration guard that fixes a cold-start failure; (ii) a cost-complete offline evaluation on two tasks
 against five baselines, with every LLM call and GPU second priced; and (iii) a controlled noise experiment that
-separates what a trace filter catches from what it wrongly throws away.
+separates what a trace filter catches from what it wrongly throws away. Our code, data and logged results are
+publicly available,\footnote{\url{https://github.com/GegeKang/cs269_26fall}} and a single command
+(\texttt{python -m eval.report}) regenerates our tables and figures from the logs.
 
 % ---------------------------------------------------------------------------
 \section{Related Work}
