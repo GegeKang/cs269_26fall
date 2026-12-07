@@ -208,10 +208,11 @@ Zero-shot Decider               & \$1.80 & 51\%   & 97.6\% & 1     & & \$3.93 & 
 T5, labels only                 & \textbf{\$1.44} & \textbf{61\%} & 96.6\% & 204 & & \textbf{\$3.09} & \textbf{22\%} & 88.0\% & 319 \\
 T5, labels + reasoning          & \$1.70 & 54\%   & 97.6\% & 406   & & \$3.93 & 1\%    & 87.9\% & 2,896 \\
 T5 + reasoning, Haiku-filtered  & \$2.44 & 34\%   & 97.7\% & 1,531 & & \$6.02 & $-51$\% & 89.0\% & never \\
-T5 + reasoning, AgentPex-filtered$^\dagger$ & \$5.53 & $-50$\% & 98.0\% & never & & n/r & n/r & 88.9\% & n/r \\
+T5 + reasoning, AgentPex-filtered$^\dagger$ & \$5.53 & $-50$\% & 98.0\% & never & & $\geq$\$3.09$^\ddagger$ & $\leq$23\%$^\ddagger$ & 88.9\% & $\geq$1,707$^\ddagger$ \\
 \bottomrule
-\multicolumn{10}{@{}l}{\footnotesize $^\dagger$GPU time on an L40S; the others at H100 rates. n/r: not recorded, because
-the triage AgentPex GPU time was only partly saved (Section~\ref{sec:limits}).}
+\multicolumn{10}{@{}l}{\footnotesize $^\dagger$AgentPex and its students ran on an L40S and are priced at L40S rates; the other students at H100 rates.}\\
+\multicolumn{10}{@{}l}{\footnotesize $^\ddagger$Bounds that leave out the triage AgentPex GPU time, which was only partly saved. With spam's GPU time per}\\
+\multicolumn{10}{@{}l}{\footnotesize \phantom{$^\ddagger$}trace, the estimate is \$6.60 ($-65$\%), never breaking even (Section~\ref{sec:limits}).}
 \end{tabular}
 \end{table*}
 
@@ -278,9 +279,10 @@ Precision        & 41.2\% & 7.9\%  & 24.4\% & 18.5\% \\
 Recall           & 40.0\% & 57.1\% & 61.0\% & 37.7\% \\
 Error rate after & 1.4\%  & 1.2\%  & 5.6\%  & 8.4\% \\
 Score AUC        & --     & 0.74   & --     & 0.60 \\
-Cost             & \$2.17 & \$4.50 & \$2.52 & n/r \\
+Cost             & \$2.17 & \$4.50 & \$2.52 & $\approx$\$4.49$^\ddagger$ \\
 \bottomrule
-\multicolumn{5}{@{}l}{\footnotesize Error rate before filtering: 2.3\% (spam), 10.6\% (triage).}
+\multicolumn{5}{@{}l}{\footnotesize Error rate before filtering: 2.3\% (spam), 10.6\% (triage).}\\
+\multicolumn{5}{@{}l}{\footnotesize $^\ddagger$Estimated from spam's GPU time per trace (same model and GPU); see Section~\ref{sec:limits}.}
 \end{tabular}
 \end{table}
 
@@ -374,8 +376,11 @@ McNemar tests on paired predictions, which capture test-set but not training var
 latest run (939 usable rows). The rows were rebuilt by merging three runs (newest first) with lenient JSON parsing,
 giving 1,498 of 1,500 scores. A merged row could mix output from different runs. The bug is fixed in our code (files
 are now named by trace id), but triage was not rescored.
-\item The triage AgentPex GPU time was not fully recorded (only the last 12-second restart was saved), so we do not
-report its cost, savings or $N^*$.
+\item The triage AgentPex GPU time was not fully recorded (only the last 12-second restart was saved). Table~\ref{tab:main}
+therefore gives bounds that leave this time out: cost at least \$3.09, savings at most 23\%, and $N^*$ at least 1,707
+calls. Assuming the same GPU time per trace as on spam (the same 32B judge on the same L40S, 2.4 GPU-hours for 1,500
+traces), the filter would cost about \$4.49, and the student \$6.60 in total ($-65$\%), never breaking even within
+3,000 calls. Triage traces could take longer or shorter to judge, so this is an estimate, not a measurement.
 \item Costs mix GPU types and depend on their prices: most students at H100 rates, AgentPex and its students on an
 L40S. On a cheaper GPU the reasoning student would save more.
 \item The noise experiment uses synthetic corruptions and one seed, and a smaller AgentPex judge (14B) than the main
